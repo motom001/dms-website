@@ -120,21 +120,8 @@ nav .innen{display:flex;align-items:center;gap:20px;padding-block:12px;flex-wrap
 .schritt code{font-family:var(--schrift-zahl);font-size:14px;background:var(--band);padding:1px 6px;border-radius:5px}
 
 /* Einblick */
-.einblick{background:var(--flaeche);border:1px solid var(--linie);border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(20,40,70,.08)}
-.leiste{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--linie);font-size:14px;color:var(--text-leise)}
-.leiste .punkt{width:10px;height:10px;border-radius:50%;background:var(--linie)}
-.app{display:grid;grid-template-columns:200px 1fr 1.2fr;min-height:330px;font-size:15px}
-.app>div{padding:16px;min-width:0}
-.app .links{border-right:1px solid var(--linie);display:flex;flex-direction:column;gap:4px}
-.app .links span{padding:6px 10px;border-radius:8px;color:var(--text-leise)}
-.app .links span.an{background:var(--band);color:var(--text);font-weight:600}
-.app .mitte{border-right:1px solid var(--linie);display:flex;flex-direction:column;gap:8px}
-.zeile{padding:10px 12px;border:1px solid var(--linie);border-radius:10px;display:flex;justify-content:space-between;gap:8px}
-.zeile.an{border-color:var(--blau)}
-.frist{font-size:13px;color:var(--akzent-text);font-weight:700;white-space:nowrap}
-.app .rechts{display:flex;flex-direction:column;gap:10px}
-.feld{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--linie);padding-bottom:6px}
-.feld span:first-child{color:var(--text-leise)}
+.einblick-bilder img{display:block;width:100%;height:auto;border:1px solid var(--linie);border-radius:14px;box-shadow:0 20px 50px rgba(20,40,70,.08);background:var(--flaeche)}
+.einblick-klein{display:grid;grid-template-columns:3fr 1fr;gap:16px;margin-top:16px;align-items:start}
 .zahl{font-variant-numeric:tabular-nums}
 .erinnerung{background:var(--band);border-radius:10px;padding:10px 12px;font-size:14px}
 
@@ -195,7 +182,7 @@ footer a{color:var(--text-leise)}
   .bild{order:-1}.bild svg{width:180px}
   .einstiege,.versprechen,.schritte{grid-template-columns:1fr}
   .offen{grid-template-columns:1fr}
-  .app{grid-template-columns:1fr}.app .links{display:none}.app .mitte{border-right:0;border-bottom:1px solid var(--linie)}
+  .einblick-klein{grid-template-columns:1fr}
   footer .innen{grid-template-columns:1fr 1fr}
   .navlinks{gap:14px;font-size:15px}
 }
@@ -269,7 +256,7 @@ footer a{color:var(--text-leise)}
         <article class="einstieg">
           <div class="symbol"><svg aria-hidden="true"><use href="#i-haus"/></svg></div>
           <h3>Für zu Hause</h3>
-          <ul><li>Verträge, Rechnungen und Briefe an einem Ort</li><li>Fristen wie Kündigung oder TÜV im Blick</li><li>Die ganze Familie findet, was sie braucht</li></ul>
+          <ul><li>Verträge, Rechnungen und Briefe an einem Ort</li><li>Fristen wie Kündigung oder HU im Blick</li><li>Die ganze Familie findet, was sie braucht</li></ul>
           <a href="#lebenslagen">Für zu Hause ›</a>
         </article>
         <article class="einstieg">
@@ -297,7 +284,7 @@ footer a{color:var(--text-leise)}
       <div class="versprechen">
         <div class="vp"><h3>Du entscheidest, was deine Ablage verlässt</h3><p>Ablago läuft auf deinem eigenen Gerät. Dokumente gehen nur nach draußen, wenn du es ausdrücklich willst.</p></div>
         <div class="vp"><h3>Schnell startklar, schnell im Alltag</h3><p>Fertige Pakete für das, was dich betrifft, vom Auto über die Vermietung bis zur Buchhaltung. In Minuten eingerichtet und flott auch auf kleiner Hardware.</p></div>
-        <div class="vp"><h3>Denkt mit, auf deinem Gerät</h3><p>Ablago erkennt Fristen und Zusammenhänge und erinnert dich rechtzeitig, ohne fremde Dienste.</p></div>
+        <div class="vp"><h3>Denkt mit, auf deinem Gerät</h3><p>Ablago erkennt Fristen und Zusammenhänge und erinnert dich rechtzeitig. Das rechnet es selbst aus, ohne fremde Dienste. KI-Helfer im Netz nutzt es nur, wenn du sie unter <a href="https://help.ablago.app/admin/aktuell/was-ablago-darf/">Was Ablago darf</a> erlaubst.</p></div>
         <div class="vp"><h3>Offen</h3><p>Offener Code, offene Schnittstellen, offene Formate. Du kannst jederzeit alles mitnehmen.</p></div>
         <div class="vp"><h3>Kein Abo, keine Telemetrie</h3><p>Dauerhaft kostenlos. Ablago sendet keine Daten über dich.</p></div>
         <div class="vp"><h3>Verlässlich auf Dauer</h3><p>Updates ändern nichts heimlich, und deine Unterlagen bleiben auch in 20 Jahren lesbar.</p></div>
@@ -315,7 +302,7 @@ footer a{color:var(--text-leise)}
       <div class="chips" role="group" aria-label="Lebenslagen">
         <button class="chip" type="button" data-lage="alltag" aria-pressed="true">Haushalt und Verträge</button>
         <button class="chip" type="button" data-lage="auto" aria-pressed="false">Ich habe ein Auto</button>
-        <button class="chip" type="button" data-lage="haus" aria-pressed="false">Haus oder PV-Anlage</button>
+        <button class="chip" type="button" data-lage="haus" aria-pressed="false">Eigenes Haus</button>
         <button class="chip" type="button" data-lage="vermieten" aria-pressed="false">Ich vermiete</button>
         <button class="chip" type="button" data-lage="betrieb" aria-pressed="false">Buchhaltung im Betrieb</button>
         <button class="chip" type="button" data-lage="scannen" aria-pressed="false">Viel Papier zum Scannen</button>
@@ -333,7 +320,7 @@ footer a{color:var(--text-leise)}
       </div>
       <div class="schritte">
         <div class="schritt"><span class="nr">Schritt 1</span><h3>Gerät wählen</h3><p>Ein NAS, ein kleiner Mini-PC oder ein Raspberry Pi 4 oder 5 genügt. Was wir selbst geprüft haben, steht auf der Seite <a href="https://help.ablago.app/installieren/aktuell/plattformen/">„Geprüfte Plattformen“</a>.</p></div>
-        <div class="schritt"><span class="nr">Schritt 2</span><h3>Installieren</h3><p>Aus dem App-Store deines Heimservers (umbrelOS, ZimaOS, CasaOS) oder mit Docker Compose. Für den Raspberry Pi gibt es eine <a href="https://help.ablago.app/installieren/aktuell/raspberry-pi/">Anleitung Schritt für Schritt</a>.</p></div>
+        <div class="schritt"><span class="nr">Schritt 2</span><h3>Installieren</h3><p>Aus dem App-Store deines Heimservers (umbrelOS, ZimaOS, CasaOS), mit einer fertigen Vorlage für dein NAS oder mit Docker Compose. Für den Anfang reicht ein einziger Container. Für den Raspberry Pi gibt es eine <a href="https://help.ablago.app/installieren/aktuell/raspberry-pi/">Anleitung Schritt für Schritt</a>.</p></div>
         <div class="schritt"><span class="nr">Schritt 3</span><h3>Pakete auswählen</h3><p>Der Einrichtungsassistent fragt, was dich betrifft, und holt die passenden Pakete. Alle Fragen auf einmal, ein Knopf, fertig.</p></div>
       </div>
       <div class="knoepfe"><a class="knopf haupt" href="https://help.ablago.app/installieren/aktuell/">Zur Installationsanleitung</a></div>
@@ -347,27 +334,14 @@ footer a{color:var(--text-leise)}
         <h2 id="hinein">Wählen, überblicken, bearbeiten</h2>
         <p class="leise">Am Computer liegt alles nebeneinander: links wählst du, in der Mitte siehst du die Liste, rechts bearbeitest du. Am Handy steht alles untereinander. Die Oberfläche passt sich deinem Gerät an – nicht du dich der Oberfläche.</p>
       </div>
-      <div class="einblick" role="img" aria-label="Vereinfachte Darstellung der Ablago-Oberfläche mit Beispieldaten von Lena">
-        <div class="leiste"><span class="punkt"></span><span class="punkt"></span><span class="punkt"></span><span style="margin-left:8px">Ablago · Haushalt Lena</span></div>
-        <div class="app">
-          <div class="links"><span>Start</span><span>Zu erledigen</span><span>Neue Post</span><span class="an">Anstehend</span><span>Favoriten</span><span>Verträge</span><span>Fahrzeuge</span></div>
-          <div class="mitte">
-            <div class="zeile an"><span>Handyvertrag</span><span class="frist">kündbar bis 30.11.</span></div>
-            <div class="zeile"><span>Kfz-Versicherung Kombi</span><span class="frist">Wechsel bis 30.11.</span></div>
-            <div class="zeile"><span>Waschmaschine – Garantie</span><span class="frist">endet 14.03.</span></div>
-            <div class="zeile"><span>Heizung – Wartung</span><span class="frist">fällig im April</span></div>
-          </div>
-          <div class="rechts">
-            <h3 style="font-size:18px">Handyvertrag</h3>
-            <div class="feld"><span>Anbieter</span><span>Mobilfunk Beispiel</span></div>
-            <div class="feld"><span>Monatlich</span><span class="zahl">24,99 €</span></div>
-            <div class="feld"><span>Laufzeit bis</span><span class="zahl">31.01.2027</span></div>
-            <div class="feld"><span>Kündigungsfrist</span><span>2 Monate</span></div>
-            <div class="erinnerung">Ablago erinnert dich am 16.11. an die Kündigung und legt dir eine Aufgabe an.</div>
-          </div>
+      <div class="einblick-bilder">
+        <a href="https://help.ablago.app/benutzer/aktuell/bilder/readme.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://help.ablago.app/benutzer/aktuell/bilder/readme-dunkel.png"><img src="https://help.ablago.app/benutzer/aktuell/bilder/readme.png" width="1536" height="864" alt="Die Ablage von Ablago am Computer: links die Ansichten, in der Mitte die Liste, rechts eine geöffnete Mappe – mit Beispieldaten" loading="lazy"></picture></a>
+        <div class="einblick-klein">
+          <a href="https://help.ablago.app/benutzer/aktuell/bilder/anstehend-monat.png"><img src="https://help.ablago.app/benutzer/aktuell/bilder/anstehend-monat.png" alt="Zu erledigen als Monatsübersicht: Fristen und Aufgaben je Tag" loading="lazy"></a>
+          <a href="https://help.ablago.app/benutzer/aktuell/bilder/anstehend-handy.png"><img src="https://help.ablago.app/benutzer/aktuell/bilder/anstehend-handy.png" alt="Zu erledigen am Handy" loading="lazy"></a>
         </div>
       </div>
-      <p class="hinweis">Vereinfachte Darstellung mit Beispieldaten.</p>
+      <p class="hinweis">Bildschirmfotos aus dem Handbuch, mit Beispieldaten. Ein Klick zeigt sie groß. Alles, was Ablago kann, steht auf einer Seite: <a href="https://help.ablago.app/benutzer/aktuell/kann/">Was Ablago kann</a>.</p>
     </div>
   </section>
 
@@ -385,7 +359,7 @@ footer a{color:var(--text-leise)}
         </div>
         <div class="netz-rahmen"><p class="netz-erklaerung">Jeder Kasten ist eine <b>Mappe</b>. Oben steht die Art der Mappe (Person, Haus, Vertrag …), darunter ihr Name. Die Zahl zeigt, wie viele Dokumente darin liegen.</p><svg class="netz" viewBox="0 0 1000 520" role="img" aria-labelledby="netz-titel netz-text">
 <title id="netz-titel">Beispiel: verbundene Mappen rund um das Haus</title>
-<desc id="netz-text">Die Mappe Unser Haus ist mit der Heizung verbunden, die Heizung mit dem Wartungsvertrag, der Wartungsvertrag mit der Rechnung. Die Gebäudeversicherung gehört zum Haus, Lena ist Versicherungsnehmerin. Die Rechnung stammt vom Heizungsbau Beispiel.</desc>
+<desc id="netz-text">Die Mappe Unser Haus ist mit der Heizung verbunden, die Heizung mit dem Wartungsvertrag, der Wartungsvertrag mit der Rechnung. Die Gebäudeversicherung betrifft das Haus, Lena ist Kundin. Die Rechnung stammt vom Heizungsbau Beispiel.</desc>
 <path class="v" d="M700 72 C 620 72, 620 190, 600 190"/>
 <path class="v" d="M805 175 L805 104"/>
 <path class="v" d="M805 310 L805 239"/>
@@ -395,13 +369,13 @@ footer a{color:var(--text-leise)}
 <text class="vt" x="606" y="140" text-anchor="end">gehört zum Haus</text>
 <text class="vt" x="815" y="145">für die Heizung</text>
 <text class="vt" x="815" y="280">zum Vertrag</text>
-<text class="vt" x="338" y="306">versichert</text>
-<text class="vt" x="155" y="230">Versicherungs-</text><text class="vt" x="155" y="247">nehmerin</text>
+<text class="vt" x="338" y="306">betrifft</text>
+<text class="vt" x="155" y="238">Kundin</text>
 <text class="vt" x="560" y="416">Absender</text>
 <g class="k"><path class="reiter" d="M54 74V66q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="40" y="72" width="210" height="64" rx="12"/><text class="art" x="56" y="96">Person</text><text class="name" x="56" y="120">Lena</text></g>
-<g class="k"><path class="reiter" d="M54 312V304q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="40" y="310" width="210" height="64" rx="12"/><text class="art" x="56" y="334">Versicherung</text><text class="name" x="56" y="358">Gebäudeversicherung</text></g>
-<g class="k haupt"><path class="reiter" d="M404 192V184q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="390" y="190" width="210" height="64" rx="12"/><text class="art" x="406" y="214">Haus</text><text class="name" x="406" y="238">Unser Haus</text></g>
-<g class="k"><path class="reiter" d="M714 42V34q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="700" y="40" width="210" height="64" rx="12"/><text class="art" x="716" y="64">Anlage</text><text class="name" x="716" y="88">Heizung</text></g>
+<g class="k"><path class="reiter" d="M54 312V304q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="40" y="310" width="210" height="64" rx="12"/><text class="art" x="56" y="334">Vertrag</text><text class="name" x="56" y="358">Gebäudeversicherung</text></g>
+<g class="k haupt"><path class="reiter" d="M404 192V184q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="390" y="190" width="210" height="64" rx="12"/><text class="art" x="406" y="214">Immobilie</text><text class="name" x="406" y="238">Unser Haus</text></g>
+<g class="k"><path class="reiter" d="M714 42V34q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="700" y="40" width="210" height="64" rx="12"/><text class="art" x="716" y="64">Wartung</text><text class="name" x="716" y="88">Heizung</text></g>
 <g class="k"><path class="reiter" d="M714 177V169q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="700" y="175" width="210" height="64" rx="12"/><text class="art" x="716" y="199">Vertrag</text><text class="name" x="716" y="223">Wartungsvertrag</text></g>
 <g class="k"><path class="reiter" d="M714 312V304q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="700" y="310" width="210" height="64" rx="12"/><text class="art" x="716" y="334">Rechnung</text><text class="name" x="716" y="358">Wartung 2026</text></g>
 <g class="k"><path class="reiter" d="M324 362V354q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="310" y="360" width="210" height="64" rx="12"/><text class="art" x="326" y="384">Organisation</text><text class="name" x="326" y="408">Heizungsbau Beispiel</text></g>
@@ -409,16 +383,16 @@ footer a{color:var(--text-leise)}
 <g class="liste"><path class="v" d="M805 374 L805 392"/><rect x="700" y="392" width="210" height="118" rx="12"/><path d="M716 405h6l3 3v8h-9Z" class="mini"/><text x="732" y="416">Rechnung.pdf</text><path d="M716 425h6l3 3v8h-9Z" class="mini"/><text x="732" y="436">Lieferschein.pdf</text><path d="M716 445h6l3 3v8h-9Z" class="mini"/><text x="732" y="456">Abnahmeprotokoll.pdf</text><path d="M716 465h6l3 3v8h-9Z" class="mini"/><text x="732" y="476">Foto Typenschild.jpg</text><text x="732" y="496" class="mehr">+ 3 weitere</text></g>
 </svg>
 <ul class="baum" aria-label="Beispiel: verbundene Mappen rund um das Haus">
-<li><span><small>Haus</small>Unser Haus</span>
+<li><span><small>Immobilie</small>Unser Haus</span>
 <ul>
-<li><span><small>Anlage</small>Heizung</span>
+<li><span><small>Wartung</small>Heizung</span>
 <ul><li><span><small>Vertrag</small>Wartungsvertrag</span>
 <ul><li><span><small>Rechnung · 7 Dokumente</small>Wartung 2026</span> <span><small>Organisation · Absender</small>Heizungsbau Beispiel</span></li></ul></li></ul></li>
-<li><span><small>Versicherung</small>Gebäudeversicherung</span>
-<ul><li><span><small>Person · Versicherungsnehmerin</small>Lena</span></li></ul></li>
+<li><span><small>Vertrag</small>Gebäudeversicherung</span>
+<ul><li><span><small>Person · Kundin</small>Lena</span></li></ul></li>
 </ul></li></ul></div>
       </div>
-      <p class="hinweis netz-legende">Durchgezogene Linie: gehört dazu. Gestrichelt: hat Bezug zu. Orange Zahl: so viele Dokumente liegen in der Mappe, beliebig viele.</p>
+      <p class="hinweis netz-legende">Vereinfachtes Beispiel. Durchgezogene Linie: gehört dazu. Gestrichelt: hat Bezug zu. Orange Zahl: so viele Dokumente liegen in der Mappe, beliebig viele.</p>
     </div>
   </section>
 
@@ -439,7 +413,7 @@ footer a{color:var(--text-leise)}
       </div>
       <div class="ehrlich">
         <strong>Über diese Seite</strong>
-        <p>Diese Seite setzt keine Cookies, nutzt kein Tracking und keine Statistik und lädt nichts von anderen Anbietern. Bilder liegen hier auf der Seite, Schriften kommen von deinem Gerät.</p>
+        <p>Diese Seite setzt keine Cookies, nutzt kein Tracking und keine Statistik und lädt nichts von anderen Anbietern. Die Bildschirmfotos kommen aus dem Handbuch unter help.ablago.app, das ebenfalls bei GitHub Pages liegt; alle anderen Bilder liegen hier auf der Seite, Schriften kommen von deinem Gerät.</p>
         <p>Sie liegt bei GitHub Pages. GitHub verarbeitet beim Aufruf technisch notwendige Daten wie deine IP-Adresse. Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
         <p>Auch der <a href="https://github.com/motom001/dms-website">Quellcode dieser Seite</a> ist offen (Apache-2.0). Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
       </div>
@@ -497,16 +471,19 @@ footer a{color:var(--text-leise)}
   el.addEventListener('click',function(){zeigt=!zeigt});
 
   var I=function(n){return '<svg aria-hidden="true"><use href="#i-'+n+'"/></svg>'};
+  /* pakete:anfang */
   var pakete={
-    alltag:[['haus','Haushalt','Verträge, Versicherungen, Konten und Fristen für die ganze Familie'],['dokument','Basis','Personen, Organisationen und Verweise, auf denen alles aufbaut'],['text','Texterkennung','Macht Scans und Fotos durchsuchbar, Deutsch und Englisch, weitere Sprachen dazu']],
-    auto:[['auto','Fahrzeuge','Halter, Versicherung, TÜV, Werkstatt und Tankbelege'],['text','Texterkennung','Findet die Rechnung der Werkstatt per Suche']],
-    haus:[['sonne','Haus','Haus, Heizung, Wartungsverträge, Handwerker und Anlagen wie die PV-Anlage'],['archiv','PDF/A','Wandelt Unterlagen in ein Format für die Langzeitaufbewahrung']],
-    vermieten:[['schluessel','Vermietung','Mietobjekte, Wohnungen, Mietverträge, Nebenkostenabrechnung mit Fristen'],['dokument','Office und E-Mail','Liest den Text aus Word-, Excel- und E-Mail-Dateien']],
-    betrieb:[['dokument','Office und E-Mail','Durchsuchbare Angebote, Rechnungen und E-Mails'],['archiv','PDF/A','Archivfassung für die Aufbewahrung über viele Jahre'],['sicherung','Sicherungsziel WebDAV','Kopie der Sicherung außer Haus, verschlüsselt']],
-    scannen:[['text','Texterkennung','Erkennt Text auf Scans und Fotos, auch mehrsprachig'],['dokument','Trennblatt','Ein Stapel scannen, Ablago trennt in einzelne Briefe'],['archiv','Bildformate','Nimmt auch TIFF, WebP, GIF und BMP an']]
+    alltag:[["haus","Haushalt","Die typischen Unterlagen eines Haushalts – Arbeit, Vorsorge, Anschaffungen und mehr – mit Fristen, Ansichten und Beispielen."],["dokument","Verträge","Ein Mappentyp für alle Verträge, zu Hause und im Betrieb."],["dokument","Rechnungen und Bestellungen","Rechnungen, Quittungen, Gutschriften und Bestellungen – eingehend und ausgehend, mit Lieferscheinen und Positionen."],["text","Texterkennung (Deutsch und Englisch)","Macht gescannte PDFs und Fotos durchsuchbar, auf Deutsch und Englisch."]],
+    auto:[["auto","Fahrzeuge","Auto, Motorrad, Wohnmobil und Anhänger mit HU-Termin, Halter, Fahrzeugbrief, Versicherung und allen Rechnungen – dazu die Vertragsarten Pkw-Kaufvertrag (mit Vorlage) und Leasing."],["auto","Fahrzeuge – Abruf beim KBA","Holt auf Knopfdruck Daten beim Kraftfahrt-Bundesamt: den Digitalen Untersuchungsbericht zur Hauptuntersuchung (mit dem Link aus dem QR-Code) und den elektronischen CoC zur Fahrzeug-Identnummer."],["text","Barcodes","Liest QR-Codes und Strichcodes auf deinen Dokumenten – etwa den Link zum digitalen HU-Bericht oder die Nummer auf einem Paketschein – und trägt sie in passende Felder ein."]],
+    haus:[["sonne","Haus","Immobilie, Wartungen und Zählerstände – damit Heizung, Schornstein und Rauchmelder rechtzeitig gewartet werden und der Verbrauch im Blick bleibt."],["dokument","Verträge","Ein Mappentyp für alle Verträge, zu Hause und im Betrieb."],["archiv","PDF/A","Legt zu jedem Dokument eine Archivfassung als PDF/A ab – durchsuchbar und auch in vielen Jahren noch lesbar, für E-Mails genauso."]],
+    vermieten:[["schluessel","Vermietung","Mietobjekte, Wohnungen und Nebenkostenabrechnungen – für Vermieter mit wenigen Wohnungen."],["dokument","Rechnungen und Bestellungen","Rechnungen, Quittungen, Gutschriften und Bestellungen – eingehend und ausgehend, mit Lieferscheinen und Positionen."],["dokument","Office und E-Mail","Macht Word-, Excel-, PowerPoint- und OpenDocument-Dateien, Textdateien und E-Mails (.eml, .msg) durchsuchbar."]],
+    betrieb:[["dokument","Rechnungen und Bestellungen","Rechnungen, Quittungen, Gutschriften und Bestellungen – eingehend und ausgehend, mit Lieferscheinen und Positionen."],["betrieb","Kontierung","Kostenstellen, Kostenträger, Sachkonten und Steuerschlüssel für den Betrieb – damit Rechnungen gleich richtig zugeordnet sind und die Buchhaltung weiß, wohin sie gehören."],["archiv","PDF/A","Legt zu jedem Dokument eine Archivfassung als PDF/A ab – durchsuchbar und auch in vielen Jahren noch lesbar, für E-Mails genauso."],["sicherung","Sicherungsziel WebDAV","Bringt jede Sicherung von Ablago außer Haus – auf eine Nextcloud, ein NAS oder einen Speicher beim Hoster (WebDAV) – und prüft, dass sie heil angekommen ist."]],
+    scannen:[["text","Texterkennung (Deutsch und Englisch)","Macht gescannte PDFs und Fotos durchsuchbar, auf Deutsch und Englisch."],["dokument","Trennblatt","Teilt einen Stapel Briefe, die du in einem Rutsch gescannt hast, an ausgedruckten Trennblättern in einzelne Post auf; die Trennblätter fallen weg."],["dokument","Leerseiten","Erkennt leere Seiten in neuer Post, etwa die Rückseiten beidseitiger Scans, und markiert sie."],["archiv","Bildformate","Macht TIFF-Scans (auch mehrseitig), WebP, GIF und BMP in Ablago sichtbar – mit Vorschaubild."]]
   };
+  /* pakete:ende */
   var box=document.getElementById('pakete');
-  function zeige(l){box.innerHTML=pakete[l].map(function(p){return '<div class="paket"><div class="ic">'+I(p[0])+'</div><div><h3>'+p[1]+'</h3><p>'+p[2]+'</p></div></div>'}).join('')}
+  function E(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+  function zeige(l){box.innerHTML=pakete[l].map(function(p){return '<div class="paket"><div class="ic">'+I(p[0])+'</div><div><h3>'+E(p[1])+'</h3><p>'+E(p[2])+'</p></div></div>'}).join('')}
   document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});c.setAttribute('aria-pressed','true');zeige(c.dataset.lage)})});
   zeige('alltag');
 })();
