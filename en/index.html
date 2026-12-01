@@ -120,21 +120,8 @@ nav .innen{display:flex;align-items:center;gap:20px;padding-block:12px;flex-wrap
 .schritt code{font-family:var(--schrift-zahl);font-size:14px;background:var(--band);padding:1px 6px;border-radius:5px}
 
 /* Einblick */
-.einblick{background:var(--flaeche);border:1px solid var(--linie);border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(20,40,70,.08)}
-.leiste{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--linie);font-size:14px;color:var(--text-leise)}
-.leiste .punkt{width:10px;height:10px;border-radius:50%;background:var(--linie)}
-.app{display:grid;grid-template-columns:200px 1fr 1.2fr;min-height:330px;font-size:15px}
-.app>div{padding:16px;min-width:0}
-.app .links{border-right:1px solid var(--linie);display:flex;flex-direction:column;gap:4px}
-.app .links span{padding:6px 10px;border-radius:8px;color:var(--text-leise)}
-.app .links span.an{background:var(--band);color:var(--text);font-weight:600}
-.app .mitte{border-right:1px solid var(--linie);display:flex;flex-direction:column;gap:8px}
-.zeile{padding:10px 12px;border:1px solid var(--linie);border-radius:10px;display:flex;justify-content:space-between;gap:8px}
-.zeile.an{border-color:var(--blau)}
-.frist{font-size:13px;color:var(--akzent-text);font-weight:700;white-space:nowrap}
-.app .rechts{display:flex;flex-direction:column;gap:10px}
-.feld{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--linie);padding-bottom:6px}
-.feld span:first-child{color:var(--text-leise)}
+.einblick-bilder img{display:block;width:100%;height:auto;border:1px solid var(--linie);border-radius:14px;box-shadow:0 20px 50px rgba(20,40,70,.08);background:var(--flaeche)}
+.einblick-klein{display:grid;grid-template-columns:3fr 1fr;gap:16px;margin-top:16px;align-items:start}
 .zahl{font-variant-numeric:tabular-nums}
 .erinnerung{background:var(--band);border-radius:10px;padding:10px 12px;font-size:14px}
 
@@ -195,7 +182,7 @@ footer a{color:var(--text-leise)}
   .bild{order:-1}.bild svg{width:180px}
   .einstiege,.versprechen,.schritte{grid-template-columns:1fr}
   .offen{grid-template-columns:1fr}
-  .app{grid-template-columns:1fr}.app .links{display:none}.app .mitte{border-right:0;border-bottom:1px solid var(--linie)}
+  .einblick-klein{grid-template-columns:1fr}
   footer .innen{grid-template-columns:1fr 1fr}
   .navlinks{gap:14px;font-size:15px}
 }
@@ -297,7 +284,7 @@ footer a{color:var(--text-leise)}
       <div class="versprechen">
         <div class="vp"><h3>You decide what leaves your archive</h3><p>Ablago runs on your own device. Documents only go out when you explicitly want them to.</p></div>
         <div class="vp"><h3>Quick to set up, quick every day</h3><p>Ready-made packages for what matters to you, from your car to rentals to bookkeeping. Set up in minutes and fast even on small hardware.</p></div>
-        <div class="vp"><h3>Thinks ahead, on your device</h3><p>Ablago recognises deadlines and connections and reminds you in good time, without outside services.</p></div>
+        <div class="vp"><h3>Thinks ahead, on your device</h3><p>Ablago recognises deadlines and connections and reminds you in good time. It works this out itself, without outside services. It only uses AI helpers on the internet if you allow them under <a href="https://help.ablago.app/admin/aktuell/en/was-ablago-darf/">What Ablago may do</a>.</p></div>
         <div class="vp"><h3>Open</h3><p>Open code, open interfaces, open formats. You can take everything with you at any time.</p></div>
         <div class="vp"><h3>No subscription, no telemetry</h3><p>Free for good. Ablago sends no data about you.</p></div>
         <div class="vp"><h3>Reliable for the long run</h3><p>Updates never change anything behind your back, and your documents stay readable for 20 years and more.</p></div>
@@ -315,7 +302,7 @@ footer a{color:var(--text-leise)}
       <div class="chips" role="group" aria-label="Life situations">
         <button class="chip" type="button" data-lage="alltag" aria-pressed="true">Household and contracts</button>
         <button class="chip" type="button" data-lage="auto" aria-pressed="false">I have a car</button>
-        <button class="chip" type="button" data-lage="haus" aria-pressed="false">House or solar panels</button>
+        <button class="chip" type="button" data-lage="haus" aria-pressed="false">I own a house</button>
         <button class="chip" type="button" data-lage="vermieten" aria-pressed="false">I rent out property</button>
         <button class="chip" type="button" data-lage="betrieb" aria-pressed="false">Business bookkeeping</button>
         <button class="chip" type="button" data-lage="scannen" aria-pressed="false">Lots of paper to scan</button>
@@ -333,7 +320,7 @@ footer a{color:var(--text-leise)}
       </div>
       <div class="schritte">
         <div class="schritt"><span class="nr">Step 1</span><h3>Pick a device</h3><p>A NAS, a small mini PC or a Raspberry Pi 4 or 5 is enough. What we have tested ourselves is listed on the page <a href="https://help.ablago.app/installieren/aktuell/plattformen/">“Tested platforms”</a> (German).</p></div>
-        <div class="schritt"><span class="nr">Step 2</span><h3>Install</h3><p>From the app store of your home server (umbrelOS, ZimaOS, CasaOS) or with Docker Compose. For the Raspberry Pi there is a <a href="https://help.ablago.app/installieren/aktuell/raspberry-pi/">step-by-step guide</a>.</p></div>
+        <div class="schritt"><span class="nr">Step 2</span><h3>Install</h3><p>From the app store of your home server (umbrelOS, ZimaOS, CasaOS), with a ready-made template for your NAS or with Docker Compose. A single container is enough to get started. For the Raspberry Pi there is a <a href="https://help.ablago.app/installieren/aktuell/raspberry-pi/">step-by-step guide</a>.</p></div>
         <div class="schritt"><span class="nr">Step 3</span><h3>Choose packages</h3><p>The setup assistant asks what applies to you and fetches the matching packages. All questions at once, one button, done.</p></div>
       </div>
       <div class="knoepfe"><a class="knopf haupt" href="https://help.ablago.app/installieren/aktuell/">Installation guide</a></div>
@@ -347,27 +334,14 @@ footer a{color:var(--text-leise)}
         <h2 id="hinein">Choose, overview, edit</h2>
         <p class="leise">On a computer everything sits side by side: choose on the left, see the list in the middle, edit on the right. On a phone everything is stacked. The interface adapts to your device – not you to the interface.</p>
       </div>
-      <div class="einblick" role="img" aria-label="Simplified view of the Ablago interface with sample data (German interface)">
-        <div class="leiste"><span class="punkt"></span><span class="punkt"></span><span class="punkt"></span><span style="margin-left:8px">Ablago · Haushalt Lena</span></div>
-        <div class="app">
-          <div class="links"><span>Start</span><span>Zu erledigen</span><span>Neue Post</span><span class="an">Anstehend</span><span>Favoriten</span><span>Verträge</span><span>Fahrzeuge</span></div>
-          <div class="mitte">
-            <div class="zeile an"><span>Handyvertrag</span><span class="frist">kündbar bis 30.11.</span></div>
-            <div class="zeile"><span>Kfz-Versicherung Kombi</span><span class="frist">Wechsel bis 30.11.</span></div>
-            <div class="zeile"><span>Waschmaschine – Garantie</span><span class="frist">endet 14.03.</span></div>
-            <div class="zeile"><span>Heizung – Wartung</span><span class="frist">fällig im April</span></div>
-          </div>
-          <div class="rechts">
-            <h3 style="font-size:18px">Handyvertrag</h3>
-            <div class="feld"><span>Anbieter</span><span>Mobilfunk Beispiel</span></div>
-            <div class="feld"><span>Monatlich</span><span class="zahl">24,99 €</span></div>
-            <div class="feld"><span>Laufzeit bis</span><span class="zahl">31.01.2027</span></div>
-            <div class="feld"><span>Kündigungsfrist</span><span>2 Monate</span></div>
-            <div class="erinnerung">Ablago erinnert dich am 16.11. an die Kündigung und legt dir eine Aufgabe an.</div>
-          </div>
+      <div class="einblick-bilder">
+        <a href="https://help.ablago.app/benutzer/aktuell/en/bilder/readme.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://help.ablago.app/benutzer/aktuell/en/bilder/readme-dunkel.png"><img src="https://help.ablago.app/benutzer/aktuell/en/bilder/readme.png" width="1536" height="864" alt="The Ablago library on a computer: views on the left, the list in the middle, an open folder on the right – with sample data" loading="lazy"></picture></a>
+        <div class="einblick-klein">
+          <a href="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-monat.png"><img src="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-monat.png" alt="To do as a monthly overview: deadlines and tasks per day" loading="lazy"></a>
+          <a href="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-handy.png"><img src="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-handy.png" alt="To do on a phone" loading="lazy"></a>
         </div>
       </div>
-      <p class="hinweis">Simplified view with sample data. The interface is in German for now; English is planned.</p>
+      <p class="hinweis">Screenshots from the manual, with sample data. Click to enlarge. Everything Ablago can do is on one page: <a href="https://help.ablago.app/benutzer/aktuell/en/kann/">What Ablago can do</a>.</p>
     </div>
   </section>
 
@@ -383,42 +357,42 @@ footer a{color:var(--text-leise)}
           <div class="punkt"><span class="marke-nr">2</span><p><b>Folders refer to each other.</b>The invoice belongs to the maintenance contract, the contract to the heating, the heating to the house. No document is stored twice.</p></div>
           <div class="punkt"><span class="marke-nr">3</span><p><b>Find everything from anywhere.</b>Open the house and you see the heating, contracts and invoices. Open Lena and you see everything that concerns her.</p></div>
         </div>
-        <div class="netz-rahmen"><p class="netz-erklaerung">Each box is a <b>folder</b> (in Ablago: <i lang="de">Mappe</i>). The small label on top is the kind of folder (person, house, contract …), below it its name. The number shows how many documents it holds.</p><svg class="netz" viewBox="0 0 1000 520" role="img" aria-labelledby="netz-titel netz-text">
-<title id="netz-titel">Beispiel: verbundene Mappen rund um das Haus</title>
-<desc id="netz-text">Die Mappe Unser Haus ist mit der Heizung verbunden, die Heizung mit dem Wartungsvertrag, der Wartungsvertrag mit der Rechnung. Die Gebäudeversicherung gehört zum Haus, Lena ist Versicherungsnehmerin. Die Rechnung stammt vom Heizungsbau Beispiel.</desc>
+        <div class="netz-rahmen"><p class="netz-erklaerung">Each box is a <b>folder</b> (in Ablago: <i lang="de">Mappe</i>). The small label on top is the kind of folder (person, property, contract …), below it its name. The number shows how many documents it holds.</p><svg class="netz" viewBox="0 0 1000 520" role="img" aria-labelledby="netz-titel netz-text">
+<title id="netz-titel">Example: linked folders around the house</title>
+<desc id="netz-text">The folder Our house is linked to the heating, the heating to the maintenance contract, the maintenance contract to the invoice. The buildings insurance concerns the house, Lena is the customer. The invoice comes from Example Heating Co.</desc>
 <path class="v" d="M700 72 C 620 72, 620 190, 600 190"/>
 <path class="v" d="M805 175 L805 104"/>
 <path class="v" d="M805 310 L805 239"/>
 <path class="v" d="M250 330 C 330 330, 330 222, 390 222"/>
 <path class="v bezug" d="M145 310 L145 136"/>
 <path class="v bezug" d="M700 358 C 560 358, 560 392, 520 392"/>
-<text class="vt" x="606" y="140" text-anchor="end">gehört zum Haus</text>
-<text class="vt" x="815" y="145">für die Heizung</text>
-<text class="vt" x="815" y="280">zum Vertrag</text>
-<text class="vt" x="338" y="306">versichert</text>
-<text class="vt" x="155" y="230">Versicherungs-</text><text class="vt" x="155" y="247">nehmerin</text>
-<text class="vt" x="560" y="416">Absender</text>
+<text class="vt" x="606" y="140" text-anchor="end">belongs to the property</text>
+<text class="vt" x="815" y="145">for the heating</text>
+<text class="vt" x="815" y="280">for the contract</text>
+<text class="vt" x="338" y="306">concerns</text>
+<text class="vt" x="155" y="238">customer</text>
+<text class="vt" x="560" y="416">from</text>
 <g class="k"><path class="reiter" d="M54 74V66q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="40" y="72" width="210" height="64" rx="12"/><text class="art" x="56" y="96">Person</text><text class="name" x="56" y="120">Lena</text></g>
-<g class="k"><path class="reiter" d="M54 312V304q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="40" y="310" width="210" height="64" rx="12"/><text class="art" x="56" y="334">Versicherung</text><text class="name" x="56" y="358">Gebäudeversicherung</text></g>
-<g class="k haupt"><path class="reiter" d="M404 192V184q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="390" y="190" width="210" height="64" rx="12"/><text class="art" x="406" y="214">Haus</text><text class="name" x="406" y="238">Unser Haus</text></g>
-<g class="k"><path class="reiter" d="M714 42V34q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="700" y="40" width="210" height="64" rx="12"/><text class="art" x="716" y="64">Anlage</text><text class="name" x="716" y="88">Heizung</text></g>
-<g class="k"><path class="reiter" d="M714 177V169q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="700" y="175" width="210" height="64" rx="12"/><text class="art" x="716" y="199">Vertrag</text><text class="name" x="716" y="223">Wartungsvertrag</text></g>
-<g class="k"><path class="reiter" d="M714 312V304q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="700" y="310" width="210" height="64" rx="12"/><text class="art" x="716" y="334">Rechnung</text><text class="name" x="716" y="358">Wartung 2026</text></g>
-<g class="k"><path class="reiter" d="M324 362V354q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="310" y="360" width="210" height="64" rx="12"/><text class="art" x="326" y="384">Organisation</text><text class="name" x="326" y="408">Heizungsbau Beispiel</text></g>
+<g class="k"><path class="reiter" d="M54 312V304q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="40" y="310" width="210" height="64" rx="12"/><text class="art" x="56" y="334">Contract</text><text class="name" x="56" y="358">Buildings insurance</text></g>
+<g class="k haupt"><path class="reiter" d="M404 192V184q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="390" y="190" width="210" height="64" rx="12"/><text class="art" x="406" y="214">Property</text><text class="name" x="406" y="238">Our house</text></g>
+<g class="k"><path class="reiter" d="M714 42V34q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="700" y="40" width="210" height="64" rx="12"/><text class="art" x="716" y="64">Maintenance</text><text class="name" x="716" y="88">Heating</text></g>
+<g class="k"><path class="reiter" d="M714 177V169q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="700" y="175" width="210" height="64" rx="12"/><text class="art" x="716" y="199">Contract</text><text class="name" x="716" y="223">Maintenance contract</text></g>
+<g class="k"><path class="reiter" d="M714 312V304q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="700" y="310" width="210" height="64" rx="12"/><text class="art" x="716" y="334">Invoice</text><text class="name" x="716" y="358">Maintenance 2026</text></g>
+<g class="k"><path class="reiter" d="M324 362V354q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="310" y="360" width="210" height="64" rx="12"/><text class="art" x="326" y="384">Organisation</text><text class="name" x="326" y="408">Example Heating Co.</text></g>
 <g class="doc"><rect x="860" y="185" width="40" height="22" rx="6"/><path d="M868 190h7l3 3v9h-10Z" fill="none" stroke="#1A2433" stroke-width="1.6" stroke-linejoin="round"/><text x="883" y="201">2</text></g><g class="doc"><rect x="860" y="320" width="40" height="22" rx="6"/><path d="M868 325h7l3 3v9h-10Z" fill="none" stroke="#1A2433" stroke-width="1.6" stroke-linejoin="round"/><text x="883" y="336">7</text></g><g class="doc"><rect x="200" y="320" width="40" height="22" rx="6"/><path d="M208 325h7l3 3v9h-10Z" fill="none" stroke="#1A2433" stroke-width="1.6" stroke-linejoin="round"/><text x="223" y="336">3</text></g>
 <g class="liste"><path class="v" d="M805 374 L805 392"/><rect x="700" y="392" width="210" height="118" rx="12"/><path d="M716 405h6l3 3v8h-9Z" class="mini"/><text x="732" y="416">Rechnung.pdf</text><path d="M716 425h6l3 3v8h-9Z" class="mini"/><text x="732" y="436">Lieferschein.pdf</text><path d="M716 445h6l3 3v8h-9Z" class="mini"/><text x="732" y="456">Abnahmeprotokoll.pdf</text><path d="M716 465h6l3 3v8h-9Z" class="mini"/><text x="732" y="476">Foto Typenschild.jpg</text><text x="732" y="496" class="mehr">+ 3 weitere</text></g>
 </svg>
 <ul class="baum" aria-label="Beispiel: verbundene Mappen rund um das Haus">
-<li><span><small>Haus</small>Unser Haus</span>
+<li><span><small>Property</small>Our house</span>
 <ul>
-<li><span><small>Anlage</small>Heizung</span>
-<ul><li><span><small>Vertrag</small>Wartungsvertrag</span>
-<ul><li><span><small>Rechnung · 7 Dokumente</small>Wartung 2026</span> <span><small>Organisation · Absender</small>Heizungsbau Beispiel</span></li></ul></li></ul></li>
-<li><span><small>Versicherung</small>Gebäudeversicherung</span>
-<ul><li><span><small>Person · Versicherungsnehmerin</small>Lena</span></li></ul></li>
+<li><span><small>Maintenance</small>Heating</span>
+<ul><li><span><small>Contract</small>Maintenance contract</span>
+<ul><li><span><small>Invoice · 7 documents</small>Maintenance 2026</span> <span><small>Organisation · from</small>Example Heating Co.</span></li></ul></li></ul></li>
+<li><span><small>Contract</small>Buildings insurance</span>
+<ul><li><span><small>Person · customer</small>Lena</span></li></ul></li>
 </ul></li></ul></div>
       </div>
-      <p class="hinweis netz-legende">Solid line: belongs to. Dashed: relates to. Orange number: how many documents are in the folder – as many as you like. Labels in the diagram are shown in German.</p>
+      <p class="hinweis netz-legende">Simplified example. Solid line: belongs to. Dashed: relates to. Orange number: how many documents are in the folder – as many as you like.</p>
     </div>
   </section>
 
@@ -439,7 +413,7 @@ footer a{color:var(--text-leise)}
       </div>
       <div class="ehrlich">
         <strong>About this site</strong>
-        <p>This site sets no cookies, uses no tracking or analytics and loads nothing from third parties. Images are hosted here, fonts come from your device.</p>
+        <p>This site sets no cookies, uses no tracking or analytics and loads nothing from third parties. The screenshots come from the manual at help.ablago.app, which is also hosted on GitHub Pages; all other images are hosted here, fonts come from your device.</p>
         <p>It is hosted on GitHub Pages. GitHub processes technically necessary data such as your IP address. More in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
         <p>The <a href="https://github.com/motom001/dms-website">source code of this site</a> is open too (Apache-2.0). More in the <a href="../datenschutz.html">privacy notice</a>.</p>
       </div>
@@ -488,16 +462,19 @@ footer a{color:var(--text-leise)}
   el.addEventListener('click',function(){zeigt=!zeigt});
 
   var I=function(n){return '<svg aria-hidden="true"><use href="#i-'+n+'"/></svg>'};
+  /* pakete:anfang */
   var pakete={
-    alltag:[['haus','Household','Contracts, insurance, accounts and deadlines for the whole family'],['dokument','Basis','People, organisations and links that everything builds on'],['text','Text recognition','Makes scans and photos searchable – German and English, more languages available']],
-    auto:[['auto','Vehicles','Owner, insurance, inspection, garage and fuel receipts'],['text','Text recognition','Finds the garage invoice by search']],
-    haus:[['sonne','House','House, heating, maintenance contracts, tradespeople and systems such as solar panels'],['archiv','PDF/A','Converts documents into a format for long-term archiving']],
-    vermieten:[['schluessel','Rentals','Properties, flats, tenancy agreements, service charge statements with deadlines'],['dokument','Office and e-mail','Reads the text from Word, Excel and e-mail files']],
-    betrieb:[['dokument','Office and e-mail','Searchable quotes, invoices and e-mails'],['archiv','PDF/A','Archive copy for keeping documents for many years'],['sicherung','WebDAV backup target','Encrypted off-site copy of your backup']],
-    scannen:[['text','Text recognition','Recognises text on scans and photos, in several languages too'],['dokument','Separator sheet','Scan one stack, Ablago splits it into individual letters'],['archiv','Image formats','Also reads TIFF, WebP, GIF and BMP']]
+    alltag:[["haus","Household","The typical documents of a household – work, pensions, purchases and more – with deadlines, views and examples."],["dokument","Contracts","One folder type for all contracts, at home and at work."],["dokument","Invoices and orders","Invoices, receipts, credit notes and orders – incoming and outgoing, with delivery notes and line items."],["text","Text recognition","Makes scanned PDFs and photos searchable, in German and English; more languages as add-ons."]],
+    auto:[["auto","Vehicles","Car, motorbike, motorhome and trailer with inspection date, keeper, registration, insurance and all invoices."],["auto","Vehicles – KBA lookup","Fetches data from the German Federal Motor Transport Authority at the push of a button."],["text","Barcodes","Reads QR codes and barcodes on your documents."]],
+    haus:[["sonne","House","Property, maintenance and meter readings – so heating, chimney and smoke alarms are serviced on time."],["dokument","Contracts","One folder type for all contracts, at home and at work."],["archiv","PDF/A","Stores an archive version as PDF/A with every document – searchable and readable for many years."]],
+    vermieten:[["schluessel","Letting","Rental properties, flats and service charge statements – for landlords with a few flats."],["dokument","Invoices and orders","Invoices, receipts, credit notes and orders – incoming and outgoing, with delivery notes and line items."],["dokument","Office and email","Makes Word, Excel, PowerPoint and OpenDocument files, text files and emails searchable."]],
+    betrieb:[["dokument","Invoices and orders","Invoices, receipts, credit notes and orders – incoming and outgoing, with delivery notes and line items."],["betrieb","Account assignment","Cost centres, cost units, ledger accounts and tax codes for the business."],["archiv","PDF/A","Stores an archive version as PDF/A with every document – searchable and readable for many years."],["sicherung","Backup target WebDAV","Takes every Ablago backup off-site – to a Nextcloud, a NAS or storage at a hosting provider."]],
+    scannen:[["text","Text recognition","Makes scanned PDFs and photos searchable, in German and English; more languages as add-ons."],["dokument","Separator sheet","Splits a pile of letters scanned in one go into single posts at printed separator sheets."],["dokument","Blank pages","Recognises blank pages in new post, such as the back sides of double-sided scans, and marks them."],["archiv","Image formats","Makes TIFF scans (also multi-page), WebP, GIF and BMP visible in Ablago – with a thumbnail."]]
   };
+  /* pakete:ende */
   var box=document.getElementById('pakete');
-  function zeige(l){box.innerHTML=pakete[l].map(function(p){return '<div class="paket"><div class="ic">'+I(p[0])+'</div><div><h3>'+p[1]+'</h3><p>'+p[2]+'</p></div></div>'}).join('')}
+  function E(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+  function zeige(l){box.innerHTML=pakete[l].map(function(p){return '<div class="paket"><div class="ic">'+I(p[0])+'</div><div><h3>'+E(p[1])+'</h3><p>'+E(p[2])+'</p></div></div>'}).join('')}
   document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});c.setAttribute('aria-pressed','true');zeige(c.dataset.lage)})});
   zeige('alltag');
 })();

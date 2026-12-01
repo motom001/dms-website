@@ -10,7 +10,7 @@ Source of the website of **Ablago**, the document archive for homes and small bu
 ## Principles
 
 - **Plain static HTML**, no build step and no dependencies.
-- **No cookies, no tracking, no analytics.** The page loads nothing from third parties: images live in this repository, fonts come from the visitor's device.
+- **No cookies, no tracking, no analytics.** The page loads nothing from third parties: the screenshots come from the manual (help.ablago.app, also on GitHub Pages), all other images live in this repository, fonts come from the visitor's device.
 - **GitHub Pages**, as the host, processes technically necessary data such as the IP address. The page says so openly.
 - **Accessible** and **light/dark** following the device setting.
 
@@ -20,7 +20,7 @@ The folder [`marke/`](marke/README.en.md) holds all logo files, colours and usag
 
 ## Status
 
-Live at **https://ablago.app** (German) and **https://ablago.app/en/** (English), with legal notice, privacy notice and `/.well-known/security.txt`. Planned: pages per audience and packages loaded live from the catalog.
+Live at **https://ablago.app** (German) and **https://ablago.app/en/** (English), with legal notice, privacy notice and `/.well-known/security.txt`. The package boxes come from the catalog (`werkzeuge/aktualisieren.py`), the screenshots from the manual. Planned: pages per audience.
 
 ## License
 
