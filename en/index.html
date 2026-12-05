@@ -70,7 +70,7 @@ nav .innen{display:flex;align-items:center;gap:20px;padding-block:12px;flex-wrap
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{border:1.5px solid var(--linie);background:var(--flaeche);color:var(--text);border-radius:999px;padding:9px 16px;font:inherit;font-size:16px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--kachel);border-color:var(--kachel);color:var(--auf-kachel)}
-.pakete{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:28px}
+.pakete{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:28px}
 .paket{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:flex-start}
 .paket .ic{flex:none;width:40px;height:40px;border-radius:10px;background:var(--kachel);color:var(--auf-kachel);display:grid;place-items:center}
 .paket .ic svg{width:22px;height:22px}
@@ -204,6 +204,9 @@ body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
 }
 @media (max-width:520px){.navlinks a.optional{display:none} footer .innen{grid-template-columns:1fr} .einblick{grid-template-columns:1fr} .einblick a:last-child{max-width:240px;justify-self:center}}
 @media (prefers-reduced-motion:reduce){.ablauf *{animation:none!important}.akronym-text{transition:none}}
+.paket>div:last-child{min-width:0;hyphens:auto;overflow-wrap:break-word}
+.paket .lage{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--akzent-text);margin:0 0 2px}
+.chip[aria-pressed="true"]::before{content:"✓ "}
 </style>
 </head>
 <body>
@@ -379,20 +382,22 @@ body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
   <section id="lebenslagen" aria-labelledby="betrifft">
     <div class="innen">
       <div class="kopfzeile">
-        <p class="vorspann">What matters to you</p>
-        <h2 id="betrifft">Tap what applies to you</h2>
-        <p class="leise">Ablago grows with packages. Each brings ready-made folders, fields, deadlines and examples – nothing to set up yourself.</p>
+        <p class="vorspann">Your everyday life</p>
+        <h2 id="betrifft">What applies to you?</h2>
+        <p class="leise">Tap what is true for you, several if you like. Below you see what Ablago then does for you. Nothing to set up yourself.</p>
       </div>
       <div class="chips" role="group" aria-label="Life situations">
-        <button class="chip" type="button" data-lage="alltag" aria-pressed="true">Household and contracts</button>
+        <button class="chip" type="button" data-lage="miete" aria-pressed="true">I rent my home</button>
         <button class="chip" type="button" data-lage="auto" aria-pressed="false">I have a car</button>
-        <button class="chip" type="button" data-lage="haus" aria-pressed="false">Own a house</button>
+        <button class="chip" type="button" data-lage="arbeit" aria-pressed="false">I'm employed</button>
+        <button class="chip" type="button" data-lage="kinder" aria-pressed="false">We have children</button>
+        <button class="chip" type="button" data-lage="haus" aria-pressed="false">We own a house</button>
         <button class="chip" type="button" data-lage="vermieten" aria-pressed="false">I let property</button>
-        <button class="chip" type="button" data-lage="betrieb" aria-pressed="false">Business bookkeeping</button>
-        <button class="chip" type="button" data-lage="scannen" aria-pressed="false">Lots of paper to scan</button>
+        <button class="chip" type="button" data-lage="selbstaendig" aria-pressed="false">I'm self-employed</button>
+        <button class="chip" type="button" data-lage="papier" aria-pressed="false">I have lots of paper</button>
       </div>
-      <div class="pakete" id="pakete" aria-live="polite"></div>
-      <p class="hinweis">A selection. All packages with descriptions are in the <a href="https://catalog.ablago.app">package catalog</a> (German for now).</p>
+      <div class="pakete" id="pakete"></div>
+      <p class="hinweis"><span id="pakete-unter" aria-live="polite"></span> If you are curious: the <a href="https://catalog.ablago.app">package catalog</a> (German for now).</p>
     </div>
   </section>
 
@@ -405,7 +410,7 @@ body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
       <div class="schritte">
         <div class="schritt"><span class="nr">Step 1</span><h3>Pick a device</h3><p>A NAS, a small mini PC or a Raspberry Pi 4 or 5 is enough. What we have tested ourselves is listed under <a href="https://help.ablago.app/installieren/aktuell/plattformen/">“Tested platforms”</a> (German).</p></div>
         <div class="schritt"><span class="nr">Step 2</span><h3>Install</h3><p>From the app store of your home server (umbrelOS, ZimaOS, CasaOS), with a ready-made template for your NAS or with Docker Compose. A single container is enough.</p></div>
-        <div class="schritt"><span class="nr">Step 3</span><h3>Choose packages</h3><p>The setup assistant asks what applies to you and fetches the matching packages. All questions at once, one button, done.</p></div>
+        <div class="schritt"><span class="nr">Step 3</span><h3>Say what applies to you</h3><p>The setup assistant asks what you use Ablago for and suggests the matching packages. One button, done.</p></div>
       </div>
       <div class="ausprobieren"><p><strong>Just want to look around first?</strong> The setup assistant can create an <a href="https://help.ablago.app/admin/aktuell/en/beispielablage/">example archive</a>: a made-up family with contracts, invoices, deadlines and post. One click removes it again, your own documents stay.</p></div>
       <div class="knoepfe"><a class="knopf haupt" href="https://help.ablago.app/installieren/aktuell/">Installation guide</a></div>
@@ -478,19 +483,34 @@ body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
   var I=function(n){return '<svg aria-hidden="true"><use href="#i-'+n+'"/></svg>'};
   /* pakete:anfang */
   var pakete={
-    alltag:[["haus","Household","The typical documents of a household – work, pensions, purchases and more – with deadlines, views and examples."],["dokument","Contracts","One folder type for all contracts, at home and at work."],["dokument","Invoices and orders","Invoices, receipts, credit notes and orders – incoming and outgoing, with delivery notes and line items."],["text","Text recognition","Makes scanned PDFs and photos searchable, in German and English; more languages as add-ons."]],
-    auto:[["auto","Vehicles","Car, motorbike, motorhome and trailer with inspection date, keeper, registration, insurance and all invoices."],["auto","Vehicles – KBA lookup","Fetches data from the German Federal Motor Transport Authority at the push of a button."],["text","Barcodes","Reads QR codes and barcodes on your documents."]],
-    haus:[["sonne","House","Property, maintenance and meter readings – so heating, chimney and smoke alarms are serviced on time."],["dokument","Contracts","One folder type for all contracts, at home and at work."],["archiv","PDF/A","Stores an archive version as PDF/A with every document – searchable and readable for many years."]],
-    vermieten:[["schluessel","Letting","Rental properties, flats and service charge statements – for landlords with a few flats."],["dokument","Invoices and orders","Invoices, receipts, credit notes and orders – incoming and outgoing, with delivery notes and line items."],["dokument","Office and email","Makes Word, Excel, PowerPoint and OpenDocument files, text files and emails searchable."]],
-    betrieb:[["dokument","Invoices and orders","Invoices, receipts, credit notes and orders – incoming and outgoing, with delivery notes and line items."],["betrieb","Account assignment","Cost centres, cost units, ledger accounts and tax codes for the business."],["archiv","PDF/A","Stores an archive version as PDF/A with every document – searchable and readable for many years."],["sicherung","Backup target WebDAV","Takes every Ablago backup off-site – to a Nextcloud, a NAS or storage at a hosting provider."]],
-    scannen:[["text","Text recognition","Makes scanned PDFs and photos searchable, in German and English; more languages as add-ons."],["dokument","Separator sheet","Splits a pile of letters scanned in one go into single posts at printed separator sheets."],["dokument","Blank pages","Recognises blank pages in new post, such as the back sides of double-sided scans, and marks them."],["archiv","Image formats","Makes TIFF scans (also multi-page), WebP, GIF and BMP visible in Ablago – with a thumbnail."]]
+    miete:["Household","Contracts","Invoices and orders"],
+    auto:["Vehicles","Vehicles – KBA lookup","Barcodes"],
+    arbeit:["Household","Finances","Health"],
+    kinder:["Authorities and papers","Health"],
+    haus:["House","Contracts","Invoices and orders"],
+    vermieten:["Letting","Contracts","Invoices and orders"],
+    selbstaendig:["Invoices and orders","Account assignment","PDF/A"],
+    papier:["Text recognition","Separator sheet","Blank pages"]
   };
   /* pakete:ende */
-  var box=document.getElementById('pakete');
+  /* Lebenslagen: was Ablago in jeder Lage tut (Text von Hand). Die Pakete darunter schreibt werkzeuge/aktualisieren.py. */
+  var lagen={"miete": [["haus", "Tenancy and service charges", "Tenancy agreement, rent increases and service charge statements in one place. Last year's back payment is found in seconds."], ["dokument", "Contracts and insurance", "Phone, electricity, contents insurance: Ablago works out the notice deadline and reminds you in good time."], ["haken", "Warranty and receipt", "The washing machine receipt is filed before it fades. Ablago speaks up before the warranty ends."]], "auto": [["auto", "Never miss the inspection", "Ablago knows when the vehicle inspection is due and reminds you in good time."], ["dokument", "Everything about the car", "Registration, insurance and garage invoices are attached to the car."], ["text", "Inspection report by QR code", "Ablago reads the code on the inspection report and fetches the report at the push of a button."]], "arbeit": [["betrieb", "Work in one place", "Employment contract, payslips and company pension in one folder."], ["archiv", "For your tax return", "Tax certificates, donation receipts and annual bank statements land in the right tax year."], ["haken", "Sick notes and check-ups", "Sick notes and appointments with the company doctor are filed and quick to find."]], "kinder": [["dokument", "Certificates at hand", "Birth certificate, ID cards and school certificates are there when an office asks."], ["glocke", "Notices with deadlines", "When a notice arrives, for child benefit for example, Ablago keeps track of the objection deadline."], ["haken", "Health records", "Doctor's letters, check-up booklet and vaccinations for each child in their folder."]], "haus": [["sonne", "Servicing on time", "Heating, chimney and smoke alarms: Ablago reminds you before the next service is due."], ["archiv", "Meter readings", "Record electricity, gas and water and see consumption over the years."], ["dokument", "Tradespeople and warranties", "Invoices and warranties are attached to the house and the heating they belong to."]], "vermieten": [["schluessel", "Service charges per flat", "Service charge statements per flat, with the deadline for each statement."], ["dokument", "Tenancies and deadlines", "Rent increases and notice: Ablago works out the deadlines."], ["archiv", "Expenses per property", "Assign invoices to the flat they were for."]], "selbstaendig": [["dokument", "Invoices under control", "Incoming and outgoing, with open, paid and overdue, VAT split by rate."], ["betrieb", "Booked right away", "Cost centres and ledger accounts, so bookkeeping knows where an invoice belongs."], ["archiv", "An archive for years", "A PDF/A archive copy of every receipt, readable for many years."]], "papier": [["text", "Whole piles at once", "Scan letters in one go; separator sheets split them into single posts."], ["dokument", "Blank backs recognised", "When scanning both sides, Ablago marks blank pages."], ["text", "Search scanned text", "Ablago reads the text on every scan, so you find every word again."]]};
+  var T={"leer": "Tap what applies to you above – several if you like.", "vor": "For this the setup assistant suggests the packages ", "und": " and ", "nach": ". You don't need to know them."};
+  var box=document.getElementById('pakete'), unter=document.getElementById('pakete-unter');
   function E(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
-  function zeige(l){box.innerHTML=pakete[l].map(function(p){return '<div class="paket"><div class="ic">'+I(p[0])+'</div><div><h3>'+E(p[1])+'</h3><p>'+E(p[2])+'</p></div></div>'}).join('')}
-  document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});c.setAttribute('aria-pressed','true');zeige(c.dataset.lage)})});
-  zeige('alltag');
+  function zeige(){
+    var an=[].slice.call(document.querySelectorAll('.chip[aria-pressed="true"]')).map(function(c){return c.dataset.lage});
+    var karten=[],namen=[];
+    an.forEach(function(l){var kn=document.querySelector('.chip[data-lage="'+l+'"]').textContent;
+      lagen[l].forEach(function(p){karten.push('<div class="paket"><div class="ic">'+I(p[0])+'</div><div><p class="lage">'+E(kn)+'</p><h3>'+E(p[1])+'</h3><p>'+E(p[2])+'</p></div></div>')});
+      pakete[l].forEach(function(n){if(namen.indexOf(n)<0)namen.push(n)})});
+    box.innerHTML=karten.join('');
+    if(!namen.length){unter.textContent=T.leer;return}
+    var liste=namen.length>1?namen.slice(0,-1).join(', ')+T.und+namen[namen.length-1]:namen[0];
+    unter.textContent=T.vor+liste+T.nach;
+  }
+  document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true');zeige()})});
+  zeige();
 })();
 </script>
 </body>

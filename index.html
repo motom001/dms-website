@@ -70,7 +70,7 @@ nav .innen{display:flex;align-items:center;gap:20px;padding-block:12px;flex-wrap
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{border:1.5px solid var(--linie);background:var(--flaeche);color:var(--text);border-radius:999px;padding:9px 16px;font:inherit;font-size:16px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--kachel);border-color:var(--kachel);color:var(--auf-kachel)}
-.pakete{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:28px}
+.pakete{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:28px}
 .paket{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:flex-start}
 .paket .ic{flex:none;width:40px;height:40px;border-radius:10px;background:var(--kachel);color:var(--auf-kachel);display:grid;place-items:center}
 .paket .ic svg{width:22px;height:22px}
@@ -204,6 +204,9 @@ body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
 }
 @media (max-width:520px){.navlinks a.optional{display:none} footer .innen{grid-template-columns:1fr} .einblick{grid-template-columns:1fr} .einblick a:last-child{max-width:240px;justify-self:center}}
 @media (prefers-reduced-motion:reduce){.ablauf *{animation:none!important}.akronym-text{transition:none}}
+.paket>div:last-child{min-width:0;hyphens:auto;overflow-wrap:break-word}
+.paket .lage{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--akzent-text);margin:0 0 2px}
+.chip[aria-pressed="true"]::before{content:"✓ "}
 </style>
 </head>
 <body>
@@ -379,20 +382,22 @@ body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
   <section id="lebenslagen" aria-labelledby="betrifft">
     <div class="innen">
       <div class="kopfzeile">
-        <p class="vorspann">Was dich betrifft</p>
-        <h2 id="betrifft">Tipp an, was auf dich zutrifft</h2>
-        <p class="leise">Ablago wächst mit Paketen. Jedes bringt fertige Mappen, Felder, Fristen und Beispiele mit, du musst nichts selbst einrichten.</p>
+        <p class="vorspann">Dein Alltag</p>
+        <h2 id="betrifft">Was trifft auf dich zu?</h2>
+        <p class="leise">Tipp an, was für dich gilt, auch mehreres. Darunter siehst du, was Ablago dann für dich tut. Einrichten musst du dafür nichts.</p>
       </div>
       <div class="chips" role="group" aria-label="Lebenslagen">
-        <button class="chip" type="button" data-lage="alltag" aria-pressed="true">Haushalt und Verträge</button>
+        <button class="chip" type="button" data-lage="miete" aria-pressed="true">Ich wohne zur Miete</button>
         <button class="chip" type="button" data-lage="auto" aria-pressed="false">Ich habe ein Auto</button>
-        <button class="chip" type="button" data-lage="haus" aria-pressed="false">Eigenes Haus</button>
+        <button class="chip" type="button" data-lage="arbeit" aria-pressed="false">Ich bin angestellt</button>
+        <button class="chip" type="button" data-lage="kinder" aria-pressed="false">Wir haben Kinder</button>
+        <button class="chip" type="button" data-lage="haus" aria-pressed="false">Wir haben ein Haus</button>
         <button class="chip" type="button" data-lage="vermieten" aria-pressed="false">Ich vermiete</button>
-        <button class="chip" type="button" data-lage="betrieb" aria-pressed="false">Buchhaltung im Betrieb</button>
-        <button class="chip" type="button" data-lage="scannen" aria-pressed="false">Viel Papier zum Scannen</button>
+        <button class="chip" type="button" data-lage="selbstaendig" aria-pressed="false">Ich bin selbständig</button>
+        <button class="chip" type="button" data-lage="papier" aria-pressed="false">Ich habe viel Papier</button>
       </div>
-      <div class="pakete" id="pakete" aria-live="polite"></div>
-      <p class="hinweis">Eine Auswahl. Alle Pakete mit Beschreibung findest du im <a href="https://catalog.ablago.app">Paketkatalog</a>.</p>
+      <div class="pakete" id="pakete"></div>
+      <p class="hinweis"><span id="pakete-unter" aria-live="polite"></span> Für Neugierige: der <a href="https://catalog.ablago.app">Paketkatalog</a>.</p>
     </div>
   </section>
 
@@ -405,7 +410,7 @@ body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
       <div class="schritte">
         <div class="schritt"><span class="nr">Schritt 1</span><h3>Gerät wählen</h3><p>Ein NAS, ein kleiner Mini-PC oder ein Raspberry Pi 4 oder 5 genügt. Was wir selbst geprüft haben, steht unter <a href="https://help.ablago.app/installieren/aktuell/plattformen/">„Geprüfte Plattformen“</a>.</p></div>
         <div class="schritt"><span class="nr">Schritt 2</span><h3>Installieren</h3><p>Aus dem App-Store deines Heimservers (umbrelOS, ZimaOS, CasaOS), mit einer fertigen Vorlage für dein NAS oder mit Docker Compose. Ein einziger Container reicht.</p></div>
-        <div class="schritt"><span class="nr">Schritt 3</span><h3>Pakete auswählen</h3><p>Der Einrichtungsassistent fragt, was dich betrifft, und holt die passenden Pakete. Alle Fragen auf einmal, ein Knopf, fertig.</p></div>
+        <div class="schritt"><span class="nr">Schritt 3</span><h3>Sagen, was dich betrifft</h3><p>Der Einrichtungsassistent fragt, wofür du Ablago nutzt, und schlägt die passenden Pakete vor. Ein Knopf, fertig.</p></div>
       </div>
       <div class="ausprobieren"><p><strong>Erst mal nur schauen?</strong> Der Einrichtungsassistent legt auf Wunsch eine <a href="https://help.ablago.app/admin/aktuell/beispielablage/">Beispiel-Ablage</a> an: eine erfundene Familie mit Verträgen, Rechnungen, Fristen und Post. Mit einem Klick ist sie wieder weg, deine eigenen Unterlagen bleiben.</p></div>
       <div class="knoepfe"><a class="knopf haupt" href="https://help.ablago.app/installieren/aktuell/">Zur Installationsanleitung</a></div>
@@ -487,19 +492,34 @@ body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
   var I=function(n){return '<svg aria-hidden="true"><use href="#i-'+n+'"/></svg>'};
   /* pakete:anfang */
   var pakete={
-    alltag:[["haus","Haushalt","Die typischen Unterlagen eines Haushalts – Arbeit, Vorsorge, Anschaffungen und mehr – mit Fristen, Ansichten und Beispielen."],["dokument","Verträge","Ein Mappentyp für alle Verträge, zu Hause und im Betrieb."],["dokument","Rechnungen und Bestellungen","Rechnungen, Quittungen, Gutschriften und Bestellungen – eingehend und ausgehend, mit Lieferscheinen und Positionen."],["text","Texterkennung (Deutsch und Englisch)","Macht gescannte PDFs und Fotos durchsuchbar, auf Deutsch und Englisch."]],
-    auto:[["auto","Fahrzeuge","Auto, Motorrad, Wohnmobil und Anhänger mit HU-Termin, Halter, Fahrzeugbrief, Versicherung und allen Rechnungen – dazu die Vertragsarten Pkw-Kaufvertrag (mit Vorlage) und Leasing."],["auto","Fahrzeuge – Abruf beim KBA","Holt auf Knopfdruck Daten beim Kraftfahrt-Bundesamt: den Digitalen Untersuchungsbericht zur Hauptuntersuchung (mit dem Link aus dem QR-Code) und den elektronischen CoC zur Fahrzeug-Identnummer."],["text","Barcodes","Liest QR-Codes und Strichcodes auf deinen Dokumenten – etwa den Link zum digitalen HU-Bericht oder die Nummer auf einem Paketschein – und trägt sie in passende Felder ein."]],
-    haus:[["sonne","Haus","Immobilie, Wartungen und Zählerstände – damit Heizung, Schornstein und Rauchmelder rechtzeitig gewartet werden und der Verbrauch im Blick bleibt."],["dokument","Verträge","Ein Mappentyp für alle Verträge, zu Hause und im Betrieb."],["archiv","PDF/A","Legt zu jedem Dokument eine Archivfassung als PDF/A ab – durchsuchbar und auch in vielen Jahren noch lesbar, für E-Mails genauso."]],
-    vermieten:[["schluessel","Vermietung","Mietobjekte, Wohnungen und Nebenkostenabrechnungen – für Vermieter mit wenigen Wohnungen."],["dokument","Rechnungen und Bestellungen","Rechnungen, Quittungen, Gutschriften und Bestellungen – eingehend und ausgehend, mit Lieferscheinen und Positionen."],["dokument","Office und E-Mail","Macht Word-, Excel-, PowerPoint- und OpenDocument-Dateien, Textdateien und E-Mails (.eml, .msg) durchsuchbar."]],
-    betrieb:[["dokument","Rechnungen und Bestellungen","Rechnungen, Quittungen, Gutschriften und Bestellungen – eingehend und ausgehend, mit Lieferscheinen und Positionen."],["betrieb","Kontierung","Kostenstellen, Kostenträger, Sachkonten und Steuerschlüssel für den Betrieb – damit Rechnungen gleich richtig zugeordnet sind und die Buchhaltung weiß, wohin sie gehören."],["archiv","PDF/A","Legt zu jedem Dokument eine Archivfassung als PDF/A ab – durchsuchbar und auch in vielen Jahren noch lesbar, für E-Mails genauso."],["sicherung","Sicherungsziel WebDAV","Bringt jede Sicherung von Ablago außer Haus – auf eine Nextcloud, ein NAS oder einen Speicher beim Hoster (WebDAV) – und prüft, dass sie heil angekommen ist."]],
-    scannen:[["text","Texterkennung (Deutsch und Englisch)","Macht gescannte PDFs und Fotos durchsuchbar, auf Deutsch und Englisch."],["dokument","Trennblatt","Teilt einen Stapel Briefe, die du in einem Rutsch gescannt hast, an ausgedruckten Trennblättern in einzelne Post auf; die Trennblätter fallen weg."],["dokument","Leerseiten","Erkennt leere Seiten in neuer Post, etwa die Rückseiten beidseitiger Scans, und markiert sie."],["archiv","Bildformate","Macht TIFF-Scans (auch mehrseitig), WebP, GIF und BMP in Ablago sichtbar – mit Vorschaubild."]]
+    miete:["Haushalt","Verträge","Rechnungen und Bestellungen"],
+    auto:["Fahrzeuge","Fahrzeuge – Abruf beim KBA","Barcodes"],
+    arbeit:["Haushalt","Finanzen","Gesundheit"],
+    kinder:["Ämter & Papiere","Gesundheit"],
+    haus:["Haus","Verträge","Rechnungen und Bestellungen"],
+    vermieten:["Vermietung","Verträge","Rechnungen und Bestellungen"],
+    selbstaendig:["Rechnungen und Bestellungen","Kontierung","PDF/A"],
+    papier:["Texterkennung (Deutsch und Englisch)","Trennblatt","Leerseiten"]
   };
   /* pakete:ende */
-  var box=document.getElementById('pakete');
+  /* Lebenslagen: was Ablago in jeder Lage tut (Text von Hand). Die Pakete darunter schreibt werkzeuge/aktualisieren.py. */
+  var lagen={"miete": [["haus", "Mietvertrag und Nebenkosten", "Mietvertrag, Mieterhöhung und Betriebskostenabrechnungen liegen beisammen. Die Nachzahlung vom letzten Jahr findest du sofort."], ["dokument", "Verträge und Versicherungen", "Handy, Strom, Hausrat: Ablago rechnet aus, bis wann du kündigen kannst, und erinnert dich rechtzeitig."], ["haken", "Garantie und Kassenbon", "Der Kassenbon der Waschmaschine ist abgelegt, bevor er verblasst. Bevor die Garantie endet, sagt Ablago Bescheid."]], "auto": [["auto", "HU nicht verpassen", "Ablago kennt den Termin der Hauptuntersuchung und erinnert dich rechtzeitig."], ["dokument", "Alles zum Auto an einem Ort", "Fahrzeugbrief, Versicherung und Werkstattrechnungen hängen am Auto."], ["text", "Prüfbericht per QR-Code", "Den Code auf dem HU-Bericht liest Ablago selbst und holt den Bericht auf Knopfdruck."]], "arbeit": [["betrieb", "Arbeit beisammen", "Arbeitsvertrag, Lohnabrechnungen und Betriebsrente liegen in einer Mappe."], ["archiv", "Für die Steuererklärung", "Lohnsteuerbescheinigung, Spendenquittungen und Jahresbelege der Bank landen im richtigen Steuerjahr."], ["haken", "Krankmeldung und Vorsorge", "Krankschreibungen und Termine beim Betriebsarzt sind abgelegt und schnell gefunden."]], "kinder": [["dokument", "Urkunden griffbereit", "Geburtsurkunde, Ausweise und Schulbescheinigungen findest du, wenn ein Amt danach fragt."], ["glocke", "Bescheide mit Frist", "Kommt ein Bescheid, etwa zum Kindergeld, merkt sich Ablago die Einspruchsfrist."], ["haken", "U-Heft und Impfungen", "Arztbriefe, U-Heft und Impfungen jedes Kindes in seiner Mappe."]], "haus": [["sonne", "Wartungen im Blick", "Heizung, Schornstein und Rauchmelder: Ablago erinnert, bevor die nächste Wartung fällig ist."], ["archiv", "Zählerstände", "Strom, Gas und Wasser ablesen und den Verbrauch über die Jahre sehen."], ["dokument", "Handwerker und Garantien", "Rechnungen und Garantien hängen am Haus und an der Heizung, zu der sie gehören."]], "vermieten": [["schluessel", "Nebenkosten je Wohnung", "Betriebskostenabrechnungen je Wohnung, mit Frist bis zur Abrechnung."], ["dokument", "Mietverträge und Fristen", "Mieterhöhung und Kündigung: Ablago rechnet die Fristen aus."], ["archiv", "Ausgaben je Objekt", "Rechnungen ordnest du der Wohnung zu, für die sie angefallen sind."]], "selbstaendig": [["dokument", "Rechnungen im Griff", "Eingehend und ausgehend, mit offen, bezahlt und überfällig, die Umsatzsteuer nach Sätzen aufgeteilt."], ["betrieb", "Gleich richtig kontiert", "Kostenstellen und Sachkonten, damit die Buchhaltung weiß, wohin eine Rechnung gehört."], ["archiv", "Archiv für Jahre", "Eine Archivfassung als PDF/A zu jedem Beleg, auch in vielen Jahren noch lesbar."]], "papier": [["text", "Ganze Stapel auf einmal", "Briefe in einem Rutsch scannen, Trennblätter teilen sie in einzelne Post."], ["dokument", "Leere Rückseiten erkannt", "Beim beidseitigen Scannen markiert Ablago leere Seiten."], ["text", "Suche im gescannten Text", "Ablago liest den Text auf jedem Scan, du findest jedes Wort wieder."]]};
+  var T={"leer": "Tipp oben an, was auf dich zutrifft – auch mehreres.", "vor": "Dafür schlägt der Einrichtungsassistent die Pakete ", "und": " und ", "nach": " vor. Du musst sie nicht kennen."};
+  var box=document.getElementById('pakete'), unter=document.getElementById('pakete-unter');
   function E(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
-  function zeige(l){box.innerHTML=pakete[l].map(function(p){return '<div class="paket"><div class="ic">'+I(p[0])+'</div><div><h3>'+E(p[1])+'</h3><p>'+E(p[2])+'</p></div></div>'}).join('')}
-  document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false')});c.setAttribute('aria-pressed','true');zeige(c.dataset.lage)})});
-  zeige('alltag');
+  function zeige(){
+    var an=[].slice.call(document.querySelectorAll('.chip[aria-pressed="true"]')).map(function(c){return c.dataset.lage});
+    var karten=[],namen=[];
+    an.forEach(function(l){var kn=document.querySelector('.chip[data-lage="'+l+'"]').textContent;
+      lagen[l].forEach(function(p){karten.push('<div class="paket"><div class="ic">'+I(p[0])+'</div><div><p class="lage">'+E(kn)+'</p><h3>'+E(p[1])+'</h3><p>'+E(p[2])+'</p></div></div>')});
+      pakete[l].forEach(function(n){if(namen.indexOf(n)<0)namen.push(n)})});
+    box.innerHTML=karten.join('');
+    if(!namen.length){unter.textContent=T.leer;return}
+    var liste=namen.length>1?namen.slice(0,-1).join(', ')+T.und+namen[namen.length-1]:namen[0];
+    unter.textContent=T.vor+liste+T.nach;
+  }
+  document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true');zeige()})});
+  zeige();
 })();
 </script>
 </body>
