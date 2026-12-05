@@ -24,4 +24,4 @@ Live at **https://ablago.app** (German) and **https://ablago.app/en/** (English)
 
 ## License
 
-The code is licensed under the [Apache License 2.0](LICENSE). The Ablago name and logo are not covered, see [NOTICE](NOTICE).
+The code is licensed under the [Apache License 2.0](LICENSE). The Ablago name and logo are not covered, see [NOTICE](NOTICE). Anyone opening their first pull request agrees once to our [Contributor License Agreement (CLA)](https://github.com/motom001/dms-grundlagen/blob/main/mitmachen/cla.md); a bot asks for it in the pull request.
