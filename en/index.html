@@ -69,6 +69,13 @@ nav .innen{display:flex;align-items:center;gap:20px;padding-block:12px;flex-wrap
 .held .innen{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
 .held h1{font-size:clamp(44px,6.5vw,76px);font-weight:700;letter-spacing:-1.5px;color:var(--blau-tief)}
 .slogan{font-size:clamp(21px,2.4vw,27px);line-height:1.35;margin-top:14px;max-width:30ch}
+.nutzen{font-size:17px;line-height:1.5;margin-top:14px;max-width:46ch;color:var(--text-leise)}
+.vorteile{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;max-width:560px;font-size:16px;font-weight:600}
+.vorteile li{display:flex;gap:8px;align-items:baseline}
+.vorteile li::before{content:"✓";color:var(--blau);font-weight:700}
+@media (max-width:520px){.vorteile{grid-template-columns:1fr}}
+.einblick-bilder figure{margin:0}
+.einblick-bilder figcaption{font-size:14px;color:var(--text-leise);margin-top:8px}
 .akronym{margin-top:22px;display:flex;align-items:center;gap:10px;min-height:2.6em}
 .akronym-text{font-size:17px;color:var(--text-leise);transition:opacity .9s ease}
 .akronym-text b{color:var(--blau);font-weight:700}
@@ -198,7 +205,7 @@ footer a{color:var(--text-leise)}
   footer .innen{grid-template-columns:1fr 1fr}
   .navlinks{gap:14px;font-size:15px}
 }
-@media (max-width:520px){.navlinks a.optional{display:none} footer .innen{grid-template-columns:1fr}}
+@media (max-width:520px){.navlinks a.optional{display:none} footer .innen{grid-template-columns:1fr} .held{padding-block:28px 40px} .bild svg{width:96px}}
 @media (prefers-reduced-motion:reduce){.blatt{animation:none}.akronym-text{transition:none}}
 </style>
 </head>
@@ -242,6 +249,13 @@ footer a{color:var(--text-leise)}
       <div>
         <h1>Ablago</h1>
         <p class="slogan">Your documents take care of themselves – and speak up when you need them.</p>
+        <p class="nutzen">Ablago is a document management system (DMS): a digital filing cabinet for letters, contracts and invoices. It does the sorting for you and tells you in good time what needs doing.</p>
+        <ul class="vorteile">
+          <li>Letters are recognized and filed</li>
+          <li>Deadlines and tasks at a glance</li>
+          <li>Stays with you, open and free</li>
+          <li>On your computer and your phone</li>
+        </ul>
         <div class="akronym">
           <p class="akronym-text" id="akronym" aria-live="off"><b>A</b>rchive, <b>B</b>reathe, <b>L</b>et go – <b>A</b>ll <b>G</b>ets <b>O</b>rganized</p>
           <button class="pause" id="pause" type="button" aria-label="Pause rotation"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
@@ -250,7 +264,6 @@ footer a{color:var(--text-leise)}
           <a class="knopf haupt" href="#startklar">Ready in minutes</a>
           <a class="knopf neben" href="#lebenslagen">What fits me?</a>
         </div>
-        <p class="leise" style="margin-top:18px;font-size:15px">Free · open source · runs at your home or business</p>
       </div>
       <div class="bild" aria-hidden="true">
         <svg viewBox="0 0 96 96"><rect width="96" height="96" rx="21" fill="var(--kachel)"/><path d="M12 60H28c4 8 11 12 20 12s16-4 20-12H84v16a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6Z" fill="#FFFFFF"/><g class="blatt" style="transform-origin:48px 32px"><g transform="rotate(-12 48 32)"><rect x="33" y="12" width="30" height="40" rx="4" fill="#E8A33D"/></g></g></svg>
@@ -347,10 +360,10 @@ footer a{color:var(--text-leise)}
         <p class="leise">On a computer everything sits side by side: <span data-bereich="links">choose on the left</span>, <span data-bereich="mitte">see the list in the middle</span>, <span data-bereich="rechts">edit on the right</span>. On a phone everything is stacked. The interface adapts to your device – not you to the interface.</p>
       </div>
       <div class="einblick-bilder">
-        <a class="einblick-gross" href="https://help.ablago.app/benutzer/aktuell/en/bilder/readme.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://help.ablago.app/benutzer/aktuell/en/bilder/readme-dunkel.png"><img src="https://help.ablago.app/benutzer/aktuell/en/bilder/readme.png" width="1536" height="864" alt="The Ablago library on a computer: views on the left, the list in the middle, an open folder on the right – with sample data" loading="lazy"></picture></a>
+        <figure><a class="einblick-gross" href="https://help.ablago.app/benutzer/aktuell/en/bilder/readme.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://help.ablago.app/benutzer/aktuell/en/bilder/readme-dunkel.png"><img src="https://help.ablago.app/benutzer/aktuell/en/bilder/readme.png" width="1536" height="864" alt="The Ablago library on a computer: views on the left, the list in the middle, an open folder on the right – with sample data" loading="lazy"></picture></a><figcaption>Pick a view on the left, click a folder in the list: it opens on the right</figcaption></figure>
         <div class="einblick-klein">
-          <a href="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-monat.png"><img src="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-monat.png" alt="To do as a monthly overview: deadlines and tasks per day" loading="lazy"></a>
-          <a href="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-handy.png"><img src="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-handy.png" alt="To do on a phone" loading="lazy"></a>
+          <figure><a href="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-monat.png"><img src="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-monat.png" alt="To do as a monthly overview: deadlines and tasks per day" loading="lazy"></a><figcaption>Pick the view with your tasks on the left, then “Month” at the top: deadlines and tasks in a calendar</figcaption></figure>
+          <figure><a href="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-handy.png"><img src="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-handy.png" alt="To do as a month on a phone" loading="lazy"></a><figcaption>On the phone: tap “View ▾” at the top, pick the view with your tasks, then “Month”</figcaption></figure>
         </div>
       </div>
       <script>
@@ -408,7 +421,7 @@ footer a{color:var(--text-leise)}
         <div class="mappen-text">
           <div class="punkt"><span class="marke-nr">1</span><p><b>Every thing gets a folder.</b>The house, the heating, the maintenance contract, the invoice. A folder holds as many documents as belong to it: invoice, delivery note, acceptance report, photos.</p></div>
           <div class="punkt"><span class="marke-nr">2</span><p><b>Folders refer to each other.</b>The invoice belongs to the maintenance contract, the contract to the heating, the heating to the house. No document is stored twice.</p></div>
-          <div class="punkt"><span class="marke-nr">3</span><p><b>Find everything from anywhere.</b>Open the house and you see the heating, contracts and invoices. Open Lena and you see everything that concerns her.</p></div>
+          <div class="punkt"><span class="marke-nr">3</span><p><b>Find everything from anywhere.</b>Open the house and you see the heating, contracts and invoices. Open a person, such as Lena in the diagram, and you see everything that concerns them.</p></div>
         </div>
         <div class="netz-rahmen"><p class="netz-erklaerung">Each box is a <b>folder</b> (in Ablago: <i lang="de">Mappe</i>). The small label on top is the kind of folder (person, property, contract …), below it its name. The number shows how many documents it holds.</p><svg class="netz" viewBox="0 0 1000 520" role="img" aria-labelledby="netz-titel netz-text">
 <title id="netz-titel">Example: linked folders around the house</title>
