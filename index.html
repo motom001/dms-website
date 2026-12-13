@@ -128,6 +128,18 @@ nav .innen{display:flex;align-items:center;gap:20px;padding-block:12px;flex-wrap
 
 /* Einblick */
 .einblick-bilder img{display:block;width:100%;height:auto;border:1px solid var(--linie);border-radius:14px;box-shadow:0 20px 50px rgba(20,40,70,.08);background:var(--flaeche)}
+/* „Ein Blick hinein“ (#19): links, Mitte und rechts im Satz sind Knöpfe; der Rahmen legt sich wie im Rundgang der App
+   um den Teil im Bild. Die Lage kommt mit dem Bild aus dem Handbuch (readme-bereiche.json). */
+.einblick-gross{display:block;position:relative}
+.einblick-flaeche{position:absolute;inset:1px;overflow:hidden;border-radius:13px;pointer-events:none}
+.einblick-rahmen{position:absolute;border-radius:10px;box-shadow:inset 0 0 0 2px var(--flaeche),0 0 0 4px var(--akzent),0 0 0 9999px rgba(10,18,28,.42);transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease}
+.einblick-rahmen[hidden]{display:none}
+button.bereich{font:inherit;color:var(--text);background:none;border:0;padding:0 2px;margin:0 -2px;border-radius:4px;cursor:pointer;text-decoration:underline dotted var(--akzent-text) 2px;text-underline-offset:4px}
+button.bereich:hover{color:var(--akzent-text)}
+button.bereich[aria-pressed="true"]{background:var(--akzent);color:#1d1406;text-decoration:none}
+.bereich-hinweis{font-size:15px;margin-top:6px}
+@media (prefers-reduced-motion:reduce){.einblick-rahmen{transition:none}}
+@media (prefers-color-scheme:dark){.einblick-rahmen{box-shadow:inset 0 0 0 2px var(--flaeche),0 0 0 4px var(--akzent),0 0 0 9999px rgba(0,0,0,.62)}}
 .einblick-klein{display:grid;grid-template-columns:3fr 1fr;gap:16px;margin-top:16px;align-items:start}
 .zahl{font-variant-numeric:tabular-nums}
 .erinnerung{background:var(--band);border-radius:10px;padding:10px 12px;font-size:14px}
@@ -345,15 +357,56 @@ footer a{color:var(--text-leise)}
       <div class="kopfzeile">
         <p class="vorspann">Ein Blick hinein</p>
         <h2 id="hinein">Wählen, überblicken, bearbeiten</h2>
-        <p class="leise">Am Computer liegt alles nebeneinander: links wählst du, in der Mitte siehst du die Liste, rechts bearbeitest du. Am Handy steht alles untereinander. Die Oberfläche passt sich deinem Gerät an – nicht du dich der Oberfläche.</p>
+        <p class="leise">Am Computer liegt alles nebeneinander: <span data-bereich="links">links wählst du</span>, <span data-bereich="mitte">in der Mitte siehst du die Liste</span>, <span data-bereich="rechts">rechts bearbeitest du</span>. Am Handy steht alles untereinander. Die Oberfläche passt sich deinem Gerät an – nicht du dich der Oberfläche.</p>
       </div>
       <div class="einblick-bilder">
-        <figure><a href="https://help.ablago.app/benutzer/aktuell/bilder/readme.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://help.ablago.app/benutzer/aktuell/bilder/readme-dunkel.png"><img src="https://help.ablago.app/benutzer/aktuell/bilder/readme.png" width="1536" height="864" alt="Die Ablage von Ablago am Computer: links die Ansichten, in der Mitte die Liste, rechts eine geöffnete Mappe – mit Beispieldaten" loading="lazy"></picture></a><figcaption>Links eine Ansicht wählen, in der Liste eine Mappe anklicken: Sie öffnet sich rechts</figcaption></figure>
+        <figure><a class="einblick-gross" href="https://help.ablago.app/benutzer/aktuell/bilder/readme.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://help.ablago.app/benutzer/aktuell/bilder/readme-dunkel.png"><img src="https://help.ablago.app/benutzer/aktuell/bilder/readme.png" width="1536" height="864" alt="Die Ablage von Ablago am Computer: links die Ansichten, in der Mitte die Liste, rechts eine geöffnete Mappe – mit Beispieldaten" loading="lazy"></picture></a><figcaption>Links eine Ansicht wählen, in der Liste eine Mappe anklicken: Sie öffnet sich rechts</figcaption></figure>
         <div class="einblick-klein">
           <figure><a href="https://help.ablago.app/benutzer/aktuell/bilder/anstehend-monat.png"><img src="https://help.ablago.app/benutzer/aktuell/bilder/anstehend-monat.png" alt="Zu erledigen als Monatsübersicht: Fristen und Aufgaben je Tag" loading="lazy"></a><figcaption>Links die Ansicht mit deinen Aufgaben wählen, oben auf „Monat“: Fristen und Aufgaben im Kalender</figcaption></figure>
           <figure><a href="https://help.ablago.app/benutzer/aktuell/bilder/anstehend-handy.png"><img src="https://help.ablago.app/benutzer/aktuell/bilder/anstehend-handy.png" alt="Zu erledigen als Monat am Handy" loading="lazy"></a><figcaption>Am Handy: oben auf „Ansicht ▾“ tippen, die Ansicht mit deinen Aufgaben wählen, dann „Monat“</figcaption></figure>
         </div>
       </div>
+      <script>
+      /* Bereiche im großen Bild (#19): nur wenn die Lage zum Bild geladen ist, werden die drei Satzteile zu Knöpfen. */
+      (function(){
+        var a=document.querySelector('.einblick-gross'), img=a&&a.querySelector('img');
+        if(!img||!window.fetch||!a.parentNode)return;
+        var adresse=img.getAttribute('src').replace(/readme\.png$/,'readme-bereiche.json');
+        function gut(l){return l&&[l.x,l.y,l.b,l.h].every(function(v){return typeof v==='number'&&v>=0&&v<=1})&&l.b>0&&l.h>0}
+        fetch(adresse).then(function(r){if(!r.ok)throw r;return r.json()}).then(function(d){
+          var lage=d&&d.bereiche, teile=document.querySelectorAll('[data-bereich]');
+          if(!lage||!teile.length)return;
+          for(var j=0;j<teile.length;j++)if(!gut(lage[teile[j].getAttribute('data-bereich')]))return;
+          var flaeche=document.createElement('span'), rahmen=document.createElement('span');
+          flaeche.className='einblick-flaeche';flaeche.setAttribute('aria-hidden','true');
+          rahmen.className='einblick-rahmen';rahmen.hidden=true;
+          flaeche.appendChild(rahmen);a.appendChild(flaeche);
+          var ruhig=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, knoepfe=[];
+          function waehle(k){
+            var an=k&&k.getAttribute('aria-pressed')!=='true';
+            knoepfe.forEach(function(x){x.setAttribute('aria-pressed',String(an&&x===k))});
+            if(!an){rahmen.hidden=true;return}
+            var l=lage[k.getAttribute('data-bereich')];
+            rahmen.style.left='calc('+(l.x*100)+'% + 5px)';rahmen.style.top='calc('+(l.y*100)+'% + 5px)';
+            rahmen.style.width='calc('+(l.b*100)+'% - 10px)';rahmen.style.height='calc('+(l.h*100)+'% - 10px)';
+            rahmen.hidden=false;
+            var r=img.getBoundingClientRect();
+            if(r.top<0||r.bottom>innerHeight)img.scrollIntoView({block:'nearest',behavior:ruhig?'auto':'smooth'});
+          }
+          Array.prototype.forEach.call(teile,function(t){
+            var k=document.createElement('button');
+            k.type='button';k.className='bereich';k.textContent=t.textContent;
+            k.setAttribute('data-bereich',t.getAttribute('data-bereich'));k.setAttribute('aria-pressed','false');
+            k.addEventListener('click',function(){waehle(k)});
+            k.addEventListener('keydown',function(e){if(e.key==='Escape'&&k.getAttribute('aria-pressed')==='true')waehle(k)});
+            t.parentNode.replaceChild(k,t);knoepfe.push(k);
+          });
+          var p=knoepfe[0].closest('.kopfzeile'), h=document.createElement('p');
+          h.className='leise bereich-hinweis';h.textContent='Tippe auf einen der drei Teile, und das Bild zeigt dir, wo er liegt.';
+          if(p)p.appendChild(h);
+        }).catch(function(){});
+      })();
+      </script>
       <p class="hinweis">Bildschirmfotos aus dem Handbuch, mit Beispieldaten. Ein Klick zeigt sie groß. Alles, was Ablago kann, steht auf einer Seite: <a href="https://help.ablago.app/benutzer/aktuell/kann/">Was Ablago kann</a>.</p>
     </div>
   </section>
