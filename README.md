@@ -21,7 +21,9 @@ Quellcode der Startseite von **Ablago**, der Dokumentenablage für zu Hause und 
 |---|---|
 | `index.html` | Startseite (Deutsch) |
 | `en/index.html` | Startseite (Englisch) |
-| `impressum.html`, `datenschutz.html` | Impressum und Datenschutz (mit kurzer englischer Fassung) |
+| `impressum.html`, `datenschutz.html`, `code-signatur.html` | Impressum, Datenschutz und Code-Signatur (Deutsch) |
+| `en/legal-notice.html`, `en/privacy.html`, `en/code-signing.html` | dieselben Seiten auf Englisch |
+| `unterseite.css` | Gestaltung der Unterseiten: Kopf und Fuß wie auf der Startseite, dazwischen eine Textspalte |
 | `.well-known/security.txt` | Kontakt für Sicherheitsmeldungen (RFC 9116) |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Symbole für Browser und Handy |
 | `bilder/` | Bilder der Startseite |
@@ -30,7 +32,7 @@ Quellcode der Startseite von **Ablago**, der Dokumentenablage für zu Hause und 
 
 ## Stand
 
-Online unter **https://ablago.app** (Deutsch) und **https://ablago.app/en/** (Englisch), mit Impressum, Datenschutz und `/.well-known/security.txt`. Die Paketkästen kommen aus dem Katalog (`werkzeuge/aktualisieren.py`), die Bildschirmfotos aus dem Handbuch. Geplant: Unterseiten je Zielgruppe.
+Online unter **https://ablago.app** (Deutsch) und **https://ablago.app/en/** (Englisch), mit Impressum, Datenschutz, Code-Signatur (für die Signatur der Windows-Programme über die SignPath Foundation) und `/.well-known/security.txt`. Die Paketkästen kommen aus dem Katalog (`werkzeuge/aktualisieren.py`), die Bildschirmfotos aus dem Handbuch. Geplant: Unterseiten je Zielgruppe.
 
 ## Lizenz
 
