@@ -27,6 +27,7 @@ Quellcode der Startseite von **Ablago**, der Dokumentenablage für zu Hause und 
 | `.well-known/security.txt` | Kontakt für Sicherheitsmeldungen (RFC 9116) |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Symbole für Browser und Handy |
 | `bilder/` | Bilder der Startseite |
+| `bilder/verzeichnisse/` | Abzeichen der Verzeichnisse, die Ablago führen (Zeile „Zu finden bei“ ganz unten); hier gespeichert, damit nichts von anderen Anbietern geladen wird |
 | `werkzeuge/aktualisieren.py` | Schreibt die Paketkästen aus dem Paketkatalog in beide Startseiten (nach neuen Paketversionen einmal laufen lassen) |
 | `marke/` | **Logo und Farben für alle Repositories** – Dateien, Regeln und Rechte, siehe [marke/README.md](marke/README.md) |
 
