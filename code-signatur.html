@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Code-Signatur – Ablago</title>
+<meta name="description" content="Code signing policy von Ablago: Wer die Windows-Programme von Ablago signiert und wie.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://ablago.app/code-signatur.html">
+<link rel="alternate" hreflang="de" href="https://ablago.app/code-signatur.html">
+<link rel="alternate" hreflang="en" href="https://ablago.app/en/code-signing.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="unterseite.css">
+</head>
+<body>
+<nav aria-label="Hauptnavigation">
+  <div class="innen">
+    <a class="marke" href="./"><svg width="34" height="34" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="21" fill="var(--kachel)"/><path d="M12 60H28c4 8 11 12 20 12s16-4 20-12H84v16a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6Z" fill="#FFFFFF"/><g transform="rotate(-12 48 32)"><rect x="33" y="12" width="30" height="40" rx="4" fill="#E8A33D"/></g></svg>Ablago</a>
+    <div class="navlinks">
+      <a href="./#startklar" class="optional">Installieren</a>
+      <a href="https://help.ablago.app">Hilfe</a>
+      <a href="https://catalog.ablago.app">Katalog</a>
+      <a href="https://github.com/motom001/dms" class="optional">GitHub</a>
+      <div class="sprache" role="group" aria-label="Sprache"><span aria-current="true">DE</span><a href="en/code-signing.html" hreflang="en" lang="en" title="English">EN</a></div>
+    </div>
+  </div>
+</nav>
+
+<main class="innen text">
+<h1>Code-Signatur <span class="leise" lang="en">(Code signing policy)</span></h1>
+<p class="hervor" lang="en">Free code signing provided by <a href="https://about.signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.</p>
+<p>Die Windows-Programme von Ablago, also der Installer und das Taskleisten-Programm, sollen eine Signatur tragen. Windows zeigt dann beim Installieren, von wem das Programm kommt, und warnt nicht vor einem unbekannten Herausgeber. <strong>Noch sind sie nicht signiert</strong>: Bis dahin zeigt Windows beim Installieren eine Warnung, und die Prüfsumme im Release zeigt, dass die Datei unverändert ist. Die Signatur soll Ablago kostenlos von der SignPath Foundation bekommen, die Open-Source-Projekte damit unterstützt.</p>
+<h2>Was signiert wird</h2>
+<ul>
+<li>Signiert werden nur Programme, die GitHub Actions aus dem <a href="https://github.com/motom001/dms">öffentlichen Quellcode von Ablago</a> baut. Nichts, was auf einem eigenen Rechner gebaut wurde.</li>
+<li>Jede Signatur gibt ein Mensch frei, für jede Version einzeln.</li>
+<li>Fremde Programme, die Ablago mitbringt (etwa PostgreSQL), behalten die Signatur ihrer Herausgeber oder werden nicht signiert.</li>
+</ul>
+<h2>Wer was darf</h2>
+<ul>
+<li><strong lang="en">Committers and reviewers:</strong> <a href="https://github.com/motom001">motom001</a>. Beiträge anderer kommen als Pull Request und werden vor dem Zusammenführen geprüft.</li>
+<li><strong lang="en">Approvers:</strong> <a href="https://github.com/motom001">motom001</a></li>
+</ul>
+<h2>Datenschutz</h2>
+<p lang="en">This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.</p>
+<p>Ablago baut von sich aus keine Verbindung ins Internet auf und sendet keine Nutzungsdaten. Was nur auf deinen Wunsch nach außen geht, steht im Handbuch unter <a href="https://help.ablago.app/admin/aktuell/datenschutz/#keine-telemetrie">Keine Telemetrie</a>. Für diese Webseite gilt die <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+<p class="leise"><a href="en/code-signing.html" hreflang="en" lang="en">Code signing policy in English</a></p>
+</main>
+
+<footer>
+  <div class="innen">
+    <div>
+      <a class="marke" href="./" style="font-size:18px"><svg width="28" height="28" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="21" fill="var(--kachel)"/><path d="M12 60H28c4 8 11 12 20 12s16-4 20-12H84v16a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6Z" fill="#FFFFFF"/><g transform="rotate(-12 48 32)"><rect x="33" y="12" width="30" height="40" rx="4" fill="#E8A33D"/></g></svg>Ablago</a>
+      <p style="margin-top:10px">Dokumentenablage für zu Hause und kleine Betriebe.</p>
+    </div>
+    <div><h3>Ablago</h3><ul><li><a href="https://help.ablago.app">Hilfe und Handbuch</a></li><li><a href="https://catalog.ablago.app">Paketkatalog</a></li><li><a href="https://github.com/motom001/dms">Quellcode</a></li><li><a href="https://github.com/sponsors/motom001">Spenden</a></li></ul></div>
+    <div><h3>Kontakt</h3><ul><li class="adresse"><a href="mailto:kontakt@ablago.app">kontakt@ablago.app</a></li><li>Sicherheitslücke melden:</li><li class="adresse"><a href="mailto:security@ablago.app">security@ablago.app</a></li></ul></div>
+    <div><h3>Rechtliches</h3><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="code-signatur.html" aria-current="page">Code-Signatur</a></li><li>Code: Apache-2.0</li></ul></div>
+  </div>
+</footer>
+</body>
+</html>

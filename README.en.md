@@ -20,8 +20,8 @@ The folder [`marke/`](marke/README.en.md) holds all logo files, colours and usag
 
 ## Status
 
-Live at **https://ablago.app** (German) and **https://ablago.app/en/** (English), with legal notice, privacy notice and `/.well-known/security.txt`. The package names per life situation come from the catalog (`werkzeuge/aktualisieren.py`), the screenshots from the manual. Planned: pages per audience.
+Live at **https://ablago.app** (German) and **https://ablago.app/en/** (English), with legal notice, privacy policy, code signing policy (for signing the Windows programs through SignPath Foundation) and `/.well-known/security.txt`, each in German and English. The package names per life situation come from the catalog (`werkzeuge/aktualisieren.py`), the screenshots from the manual. Planned: pages per audience.
 
 ## License
 
-The code is licensed under the [Apache License 2.0](LICENSE). The Ablago name and logo are not covered, see [NOTICE](NOTICE).
+The code is licensed under the [Apache License 2.0](LICENSE). The Ablago name and logo are not covered, see [NOTICE](NOTICE). Anyone opening their first pull request agrees once to our [Contributor License Agreement (CLA)](https://github.com/motom001/dms-grundlagen/blob/main/mitmachen/cla.md); a bot asks for it in the pull request.

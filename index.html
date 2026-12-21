@@ -207,6 +207,34 @@ body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
 .paket>div:last-child{min-width:0;hyphens:auto;overflow-wrap:break-word}
 .paket .lage{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--akzent-text);margin:0 0 2px}
 .chip[aria-pressed="true"]::before{content:"✓ "}
+
+/* Taken over from the start page of 13 and 16 Dec: advantages, "A look inside" (#19), directories */
+.vorteile{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;max-width:560px;font-size:16px;font-weight:600}
+.vorteile li{display:flex;gap:8px;align-items:baseline}
+.vorteile li::before{content:"✓";color:var(--blau);font-weight:700}
+@media (max-width:520px){.vorteile{grid-template-columns:1fr}}
+.einblick-bilder figure{margin:0}
+.einblick-bilder figcaption{font-size:14px;color:var(--text-leise);margin-top:8px}
+.einblick-bilder img{display:block;width:100%;height:auto;border:1px solid var(--linie);border-radius:14px;box-shadow:0 20px 50px rgba(20,40,70,.08);background:var(--flaeche)}
+.einblick-gross{display:block;position:relative}
+.einblick-flaeche{position:absolute;inset:1px;overflow:hidden;border-radius:13px;pointer-events:none}
+.einblick-rahmen{position:absolute;border-radius:10px;box-shadow:inset 0 0 0 2px var(--flaeche),0 0 0 4px var(--akzent),0 0 0 9999px rgba(10,18,28,.42);transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease}
+.einblick-rahmen[hidden]{display:none}
+button.bereich{font:inherit;color:var(--text);background:none;border:0;padding:0 2px;margin:0 -2px;border-radius:4px;cursor:pointer;text-decoration:underline dotted var(--akzent-text) 2px;text-underline-offset:4px}
+button.bereich:hover{color:var(--akzent-text)}
+button.bereich[aria-pressed="true"]{background:var(--akzent);color:#1d1406;text-decoration:none}
+.bereich-hinweis{font-size:15px;margin-top:6px}
+@media (prefers-reduced-motion:reduce){.einblick-rahmen{transition:none}}
+@media (prefers-color-scheme:dark){.einblick-rahmen{box-shadow:inset 0 0 0 2px var(--flaeche),0 0 0 4px var(--akzent),0 0 0 9999px rgba(0,0,0,.62)}}
+.einblick-klein{display:grid;grid-template-columns:3fr 1fr;gap:16px;margin-top:16px;align-items:start}
+footer .verzeichnisse{margin-top:28px;padding-top:20px;border-top:1px solid var(--linie);display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+footer .verzeichnisse h3{margin:0}
+footer .verzeichnisse ul{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 20px}
+footer .verzeichnisse img{display:block;height:22px;width:auto}
+.kopfband .vorteile{color:#fff;font-weight:600}
+.kopfband .vorteile li::before{color:var(--akzent)}
+.einblick-text{margin-top:28px}
+@media (max-width:900px){.einblick-klein{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -255,7 +283,13 @@ body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
         <div>
           <p class="vorspann">Dokumentenablage für zu Hause</p>
           <h1>Deine Unterlagen kümmern sich um sich selbst.</h1>
-          <p class="lead">Post kommt rein, Ablago schlägt vor, wohin sie gehört, du bestätigst. An Fristen erinnert es dich rechtzeitig. Alles läuft bei dir zu Hause, ohne Abo.</p>
+          <p class="lead">Ablago ist ein Dokumentenmanagementsystem (DMS), also eine digitale Ablage für Post, Verträge und Rechnungen. Es nimmt dir das Sortieren ab und sagt dir rechtzeitig, was zu tun ist.</p>
+          <ul class="vorteile">
+            <li>Post wird erkannt und abgelegt</li>
+            <li>Fristen und Aufgaben im Blick</li>
+            <li>Bleibt bei dir, offen und kostenlos</li>
+            <li>Am Rechner und am Handy</li>
+          </ul>
           <div class="akronym">
             <p class="akronym-text" id="akronym" aria-live="off"><b>A</b>blegen, <b>B</b>ehalten, <b>L</b>oslassen – <b>A</b>blago <b>G</b>ibt <b>O</b>rdnung</p>
             <button class="pause" id="pause" type="button" aria-label="Bewegung anhalten"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
@@ -264,7 +298,6 @@ body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
             <a class="knopf haupt" href="#startklar">In Minuten startklar</a>
             <a class="knopf neben" href="#lebenslagen">Was passt zu mir?</a>
           </div>
-          <p class="klein">Kostenlos · Open Source · auch für kleine Betriebe</p>
         </div>
         <svg class="ablauf" viewBox="0 0 460 350" role="img" aria-labelledby="ablauf-titel ablauf-text">
 <title id="ablauf-titel">So arbeitet Ablago: Post kommt, du bestätigst, Ablago erinnert dich</title>
@@ -322,12 +355,59 @@ body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
       <div class="alltag">
         <article class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#i-post"/></svg></div><h3>Post kommt rein</h3><p>Brief am Handy fotografieren, scannen oder per E-Mail schicken. Alles landet in <b>Neue Post</b>.</p></article>
         <article class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#i-haken"/></svg></div><h3>Ablago schlägt vor</h3><p>Es liest den Brief und schlägt die passende Mappe vor, mit Betrag und Datum. Du prüfst kurz und bestätigst.</p></article>
-        <article class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#i-glocke"/></svg></div><h3>Ablago erinnert dich</h3><p>Kündigungsfristen, HU, Garantien und Wartungen stehen unter <b>Zu erledigen</b>. Du erfährst es rechtzeitig.</p></article>
+        <article class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#i-glocke"/></svg></div><h3>Ablago erinnert dich</h3><p>Kündigungsfristen, die Hauptuntersuchung fürs Auto, Garantien und Wartungen stehen unter <b>Zu erledigen</b>. Du erfährst es rechtzeitig.</p></article>
       </div>
-      <div class="einblick">
-        <a href="https://help.ablago.app/benutzer/aktuell/bilder/readme.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://help.ablago.app/benutzer/aktuell/bilder/readme-dunkel.png"><img src="https://help.ablago.app/benutzer/aktuell/bilder/readme.png" width="1536" height="864" alt="Ablago am Computer: links die Ansichten, in der Mitte die Liste, rechts eine geöffnete Mappe – mit Beispieldaten" loading="lazy"></picture></a>
-        <a href="https://help.ablago.app/benutzer/aktuell/bilder/anstehend-handy.png"><img src="https://help.ablago.app/benutzer/aktuell/bilder/anstehend-handy.png" width="393" height="852" alt="Ablago am Handy: Kalender mit anstehenden Fristen und Wartungen" loading="lazy"></a>
+      <div class="kopfzeile einblick-text">
+        <p class="leise">Am Computer liegt alles nebeneinander: <span data-bereich="links">links wählst du</span>, <span data-bereich="mitte">in der Mitte siehst du die Liste</span>, <span data-bereich="rechts">rechts bearbeitest du</span>. Am Handy steht alles untereinander. Die Oberfläche passt sich deinem Gerät an – nicht du dich der Oberfläche.</p>
       </div>
+      <div class="einblick-bilder">
+        <figure><a class="einblick-gross" href="https://help.ablago.app/benutzer/aktuell/bilder/readme.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://help.ablago.app/benutzer/aktuell/bilder/readme-dunkel.png"><img src="https://help.ablago.app/benutzer/aktuell/bilder/readme.png" width="1536" height="864" alt="Die Ablage von Ablago am Computer: links die Ansichten, in der Mitte die Liste, rechts eine geöffnete Mappe – mit Beispieldaten" loading="lazy"></picture></a><figcaption>Links eine Ansicht wählen, in der Liste eine Mappe anklicken: Sie öffnet sich rechts</figcaption></figure>
+        <div class="einblick-klein">
+          <figure><a href="https://help.ablago.app/benutzer/aktuell/bilder/anstehend-monat.png"><img src="https://help.ablago.app/benutzer/aktuell/bilder/anstehend-monat.png" alt="Zu erledigen als Monatsübersicht: Fristen und Aufgaben je Tag" loading="lazy"></a><figcaption>Links die Ansicht mit deinen Aufgaben wählen, oben auf „Monat“: Fristen und Aufgaben im Kalender</figcaption></figure>
+          <figure><a href="https://help.ablago.app/benutzer/aktuell/bilder/anstehend-handy.png"><img src="https://help.ablago.app/benutzer/aktuell/bilder/anstehend-handy.png" alt="Zu erledigen als Monat am Handy" loading="lazy"></a><figcaption>Am Handy: oben auf „Ansicht ▾“ tippen, die Ansicht mit deinen Aufgaben wählen, dann „Monat“</figcaption></figure>
+        </div>
+      </div>
+      <script>
+      /* Bereiche im großen Bild (#19): nur wenn die Lage zum Bild geladen ist, werden die drei Satzteile zu Knöpfen. */
+      (function(){
+        var a=document.querySelector('.einblick-gross'), img=a&&a.querySelector('img');
+        if(!img||!window.fetch||!a.parentNode)return;
+        var adresse=img.getAttribute('src').replace(/readme\.png$/,'readme-bereiche.json');
+        function gut(l){return l&&[l.x,l.y,l.b,l.h].every(function(v){return typeof v==='number'&&v>=0&&v<=1})&&l.b>0&&l.h>0}
+        fetch(adresse).then(function(r){if(!r.ok)throw r;return r.json()}).then(function(d){
+          var lage=d&&d.bereiche, teile=document.querySelectorAll('[data-bereich]');
+          if(!lage||!teile.length)return;
+          for(var j=0;j<teile.length;j++)if(!gut(lage[teile[j].getAttribute('data-bereich')]))return;
+          var flaeche=document.createElement('span'), rahmen=document.createElement('span');
+          flaeche.className='einblick-flaeche';flaeche.setAttribute('aria-hidden','true');
+          rahmen.className='einblick-rahmen';rahmen.hidden=true;
+          flaeche.appendChild(rahmen);a.appendChild(flaeche);
+          var ruhig=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, knoepfe=[];
+          function waehle(k){
+            var an=k&&k.getAttribute('aria-pressed')!=='true';
+            knoepfe.forEach(function(x){x.setAttribute('aria-pressed',String(an&&x===k))});
+            if(!an){rahmen.hidden=true;return}
+            var l=lage[k.getAttribute('data-bereich')];
+            rahmen.style.left='calc('+(l.x*100)+'% + 5px)';rahmen.style.top='calc('+(l.y*100)+'% + 5px)';
+            rahmen.style.width='calc('+(l.b*100)+'% - 10px)';rahmen.style.height='calc('+(l.h*100)+'% - 10px)';
+            rahmen.hidden=false;
+            var r=img.getBoundingClientRect();
+            if(r.top<0||r.bottom>innerHeight)img.scrollIntoView({block:'nearest',behavior:ruhig?'auto':'smooth'});
+          }
+          Array.prototype.forEach.call(teile,function(t){
+            var k=document.createElement('button');
+            k.type='button';k.className='bereich';k.textContent=t.textContent;
+            k.setAttribute('data-bereich',t.getAttribute('data-bereich'));k.setAttribute('aria-pressed','false');
+            k.addEventListener('click',function(){waehle(k)});
+            k.addEventListener('keydown',function(e){if(e.key==='Escape'&&k.getAttribute('aria-pressed')==='true')waehle(k)});
+            t.parentNode.replaceChild(k,t);knoepfe.push(k);
+          });
+          var p=knoepfe[0].closest('.kopfzeile'), h=document.createElement('p');
+          h.className='leise bereich-hinweis';h.textContent='Tippe auf einen der drei Teile, und das Bild zeigt dir, wo er liegt.';
+          if(p)p.appendChild(h);
+        }).catch(function(){});
+      })();
+      </script>
       <p class="hinweis">Bildschirmfotos mit Beispieldaten, ein Klick zeigt sie groß. Alles auf einer Seite: <a href="https://help.ablago.app/benutzer/aktuell/kann/">Was Ablago kann</a>.</p>
     </div>
   </section>
@@ -408,12 +488,13 @@ body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
         <h2 id="start">Drei Schritte bis zur ersten Mappe</h2>
       </div>
       <div class="schritte">
-        <div class="schritt"><span class="nr">Schritt 1</span><h3>Gerät wählen</h3><p>Ein NAS, ein kleiner Mini-PC oder ein Raspberry Pi 4 oder 5 genügt. Was wir selbst geprüft haben, steht unter <a href="https://help.ablago.app/installieren/aktuell/plattformen/">„Geprüfte Plattformen“</a>.</p></div>
-        <div class="schritt"><span class="nr">Schritt 2</span><h3>Installieren</h3><p>Aus dem App-Store deines Heimservers (umbrelOS, ZimaOS, CasaOS), mit einer fertigen Vorlage für dein NAS oder mit Docker Compose. Ein einziger Container reicht.</p></div>
+        <div class="schritt"><span class="nr">Schritt 1</span><h3>Gerät wählen</h3><p>Ein Netzwerkspeicher (NAS), ein kleiner Mini-PC oder ein Raspberry Pi 4 oder 5 genügt. Was wir selbst geprüft haben, steht unter <a href="https://help.ablago.app/installieren/aktuell/plattformen/">„Geprüfte Plattformen“</a>.</p></div>
+        <div class="schritt"><span class="nr">Schritt 2</span><h3>Installieren</h3><p>Aus dem App-Store deines Heimservers (umbrelOS, ZimaOS, CasaOS), mit einer fertigen Vorlage für dein NAS oder mit Docker Compose. Ablago ist ein einziges Programm, mehr musst du nicht einrichten.</p></div>
         <div class="schritt"><span class="nr">Schritt 3</span><h3>Sagen, was dich betrifft</h3><p>Der Einrichtungsassistent fragt, wofür du Ablago nutzt, und schlägt die passenden Pakete vor. Ein Knopf, fertig.</p></div>
       </div>
       <div class="ausprobieren"><p><strong>Erst mal nur schauen?</strong> Der Einrichtungsassistent legt auf Wunsch eine <a href="https://help.ablago.app/admin/aktuell/beispielablage/">Beispiel-Ablage</a> an: eine erfundene Familie mit Verträgen, Rechnungen, Fristen und Post. Mit einem Klick ist sie wieder weg, deine eigenen Unterlagen bleiben.</p></div>
       <div class="knoepfe"><a class="knopf haupt" href="https://help.ablago.app/installieren/aktuell/">Zur Installationsanleitung</a></div>
+      <p class="hinweis">Die Windows-Programme von Ablago sind noch nicht signiert, bis dahin warnt Windows beim Installieren vor einem unbekannten Herausgeber. Wer sie künftig signiert und wie, steht unter <a href="code-signatur.html">Code-Signatur (<span lang="en">Code signing policy</span>)</a>.</p>
     </div>
   </section>
 
@@ -427,8 +508,8 @@ body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
         <div class="vp"><div class="symbol"><svg aria-hidden="true"><use href="#i-schloss"/></svg></div><div><h3>Bleibt bei dir</h3><p>Ablago läuft auf deinem Gerät. Dokumente gehen nur nach draußen, wenn du es ausdrücklich willst.</p></div></div>
         <div class="vp"><div class="symbol"><svg aria-hidden="true"><use href="#i-funke"/></svg></div><div><h3>Denkt mit, ohne fremde Dienste</h3><p>Fristen und Zusammenhänge rechnet Ablago selbst aus. KI im Netz nur, wenn du sie unter <a href="https://help.ablago.app/admin/aktuell/was-ablago-darf/">Was Ablago darf</a> erlaubst.</p></div></div>
         <div class="vp"><div class="symbol"><svg aria-hidden="true"><use href="#i-blitz"/></svg></div><div><h3>Flott auf kleiner Hardware</h3><p>In Minuten eingerichtet, schnell auch auf einem Raspberry Pi.</p></div></div>
-        <div class="vp"><div class="symbol"><svg aria-hidden="true"><use href="#i-herz"/></svg></div><div><h3>Kein Abo, keine Telemetrie</h3><p>Dauerhaft kostenlos. Ablago sendet keine Nutzungsdaten, auch nicht anonym.</p></div></div>
-        <div class="vp"><div class="symbol"><svg aria-hidden="true"><use href="#i-technik"/></svg></div><div><h3>Offen</h3><p>Open Source unter Apache-2.0, offene Schnittstelle (API), offene Formate. Du kannst jederzeit alles mitnehmen.</p></div></div>
+        <div class="vp"><div class="symbol"><svg aria-hidden="true"><use href="#i-herz"/></svg></div><div><h3>Kein Abo, keine Datensammlung</h3><p>Dauerhaft kostenlos. Ablago sendet keine Nutzungsdaten, auch nicht anonym.</p></div></div>
+        <div class="vp"><div class="symbol"><svg aria-hidden="true"><use href="#i-technik"/></svg></div><div><h3>Offen</h3><p>Der Quellcode ist offen (Open Source, Apache-2.0). Deine Daten liegen in offenen Formaten, andere Programme können über eine offene Schnittstelle mitarbeiten. Du kannst jederzeit alles mitnehmen.</p></div></div>
         <div class="vp"><div class="symbol"><svg aria-hidden="true"><use href="#i-uhr"/></svg></div><div><h3>Verlässlich auf Dauer</h3><p>Updates ändern nichts heimlich, und deine Unterlagen bleiben auch in 20 Jahren lesbar.</p></div></div>
       </div>
       <div class="extra">
@@ -448,7 +529,14 @@ body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
     </div>
     <div><h3>Ablago</h3><ul><li><a href="https://help.ablago.app">Hilfe und Handbuch</a></li><li><a href="https://catalog.ablago.app">Paketkatalog</a></li><li><a href="https://github.com/motom001/dms">Quellcode</a></li><li><a href="https://github.com/sponsors/motom001">Spenden</a></li></ul></div>
     <div><h3>Kontakt</h3><ul><li class="adresse"><a href="mailto:kontakt@ablago.app">kontakt@ablago.app</a></li><li>Sicherheitslücke melden:</li><li class="adresse"><a href="mailto:security@ablago.app">security@ablago.app</a></li></ul></div>
-    <div><h3>Rechtliches</h3><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li>Code: Apache-2.0</li></ul></div>
+    <div><h3>Rechtliches</h3><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="code-signatur.html">Code-Signatur</a></li><li>Code: Apache-2.0</li></ul></div>
+  </div>
+  <!-- Directories that list Ablago: one <li> per directory, images stored on this site (nothing loads from other providers). -->
+  <div class="innen verzeichnisse">
+    <h3>Zu finden bei</h3>
+    <ul>
+      <li><a href="https://www.opensourcealternatives.to"><img src="bilder/verzeichnisse/opensourcealternatives.svg" alt="As seen on Open Source Alternatives" width="297" height="22" loading="lazy"></a></li>
+    </ul>
   </div>
 </footer>
 
