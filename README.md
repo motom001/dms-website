@@ -28,12 +28,12 @@ Quellcode der Startseite von **Ablago**, der Dokumentenablage für zu Hause und 
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Symbole für Browser und Handy |
 | `bilder/` | Bilder der Startseite |
 | `bilder/verzeichnisse/` | Abzeichen der Verzeichnisse, die Ablago führen (Zeile „Zu finden bei“ ganz unten); hier gespeichert, damit nichts von anderen Anbietern geladen wird |
-| `werkzeuge/aktualisieren.py` | Schreibt die Paketkästen aus dem Paketkatalog in beide Startseiten (nach neuen Paketversionen einmal laufen lassen) |
+| `werkzeuge/aktualisieren.py` | Schreibt zu jeder Lebenslage („Ich habe ein Auto“) die Namen der passenden Pakete aus dem Paketkatalog in beide Startseiten (nach neuen oder umbenannten Paketen einmal laufen lassen) |
 | `marke/` | **Logo und Farben für alle Repositories** – Dateien, Regeln und Rechte, siehe [marke/README.md](marke/README.md) |
 
 ## Stand
 
-Online unter **https://ablago.app** (Deutsch) und **https://ablago.app/en/** (Englisch), mit Impressum, Datenschutz, Code-Signatur (für die Signatur der Windows-Programme über die SignPath Foundation) und `/.well-known/security.txt`. Die Paketkästen kommen aus dem Katalog (`werkzeuge/aktualisieren.py`), die Bildschirmfotos aus dem Handbuch. Geplant: Unterseiten je Zielgruppe.
+Online unter **https://ablago.app** (Deutsch) und **https://ablago.app/en/** (Englisch), mit Impressum, Datenschutz, Code-Signatur (für die Signatur der Windows-Programme über die SignPath Foundation) und `/.well-known/security.txt`. Die Paketnamen je Lebenslage kommen aus dem Katalog (`werkzeuge/aktualisieren.py`), die Bildschirmfotos aus dem Handbuch. Geplant: Unterseiten je Zielgruppe.
 
 ## Lizenz
 

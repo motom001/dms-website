@@ -20,7 +20,7 @@ The folder [`marke/`](marke/README.en.md) holds all logo files, colours and usag
 
 ## Status
 
-Live at **https://ablago.app** (German) and **https://ablago.app/en/** (English), with legal notice, privacy policy, code signing policy (for signing the Windows programs through SignPath Foundation) and `/.well-known/security.txt`, each in German and English. The package boxes come from the catalog (`werkzeuge/aktualisieren.py`), the screenshots from the manual. Planned: pages per audience.
+Live at **https://ablago.app** (German) and **https://ablago.app/en/** (English), with legal notice, privacy policy, code signing policy (for signing the Windows programs through SignPath Foundation) and `/.well-known/security.txt`, each in German and English. The package names per life situation come from the catalog (`werkzeuge/aktualisieren.py`), the screenshots from the manual. Planned: pages per audience.
 
 ## License
 
