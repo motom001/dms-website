@@ -208,6 +208,14 @@ main .sagt h1{font-size:clamp(48px,7.1vw,96px);min-height:2.76em}
 .einblick-rahmen[hidden]{display:none}
 button.bereich{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--bernstein);text-underline-offset:5px}
 button.bereich[aria-pressed="true"]{background:var(--marker);color:#1A2433;text-decoration:none}
+/* Kurze Loops: Standbild und Film (start.js) sind gleich groß */
+.loops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px;margin-top:clamp(48px,6vw,72px)}
+.loops img,.loops video{display:block;width:100%;height:auto;aspect-ratio:1280/680;background:#ffffff14}
+.loops [hidden]{display:none}
+.loops figcaption{font-size:16px;margin-top:12px;color:#D5E1EC}
+.loops-knopf{margin-top:10px}
+.loops-knopf button{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.loops-knopf[hidden]{display:none}
 .videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:clamp(48px,6vw,72px)}
 .videos a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:20px 0;border-top:2px solid #ffffff66;text-decoration:none}
 .videos svg{width:40px;height:40px}
