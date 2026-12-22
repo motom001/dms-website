@@ -10,7 +10,7 @@ Source of the website of **Ablago**, the document archive for homes and small bu
 ## Principles
 
 - **Plain static HTML**, no build step and no dependencies.
-- **No cookies, no tracking, no analytics.** The page loads nothing from third parties: the screenshots come from the manual (help.ablago.app, also on GitHub Pages), all other images live in this repository, fonts come from the visitor's device.
+- **No cookies, no tracking, no analytics.** The page loads nothing from third parties: the screenshots come from the manual (help.ablago.app, also on GitHub Pages), all other images live in this repository, the fonts in `schriften/` (SIL Open Font License 1.1).
 - **GitHub Pages**, as the host, processes technically necessary data such as the IP address. The page says so openly.
 - **Accessible** and **light/dark** following the device setting.
 

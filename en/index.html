@@ -10,244 +10,25 @@
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:title" content="Ablago">
-<meta property="og:description" content="Your documents take care of themselves – and speak up when you need them.">
-<meta property="og:image" content="https://ablago.app/bilder/ablago-512.png">
+<meta property="og:description" content="Your notice deadline is in here somewhere. Ablago finds it, files the letter and speaks up in good time.">
+<meta property="og:image" content="https://ablago.app/bilder/teilen-en.jpg">
 <meta property="og:url" content="https://ablago.app/en/">
 <link rel="canonical" href="https://ablago.app/en/">
 <link rel="alternate" hreflang="de" href="https://ablago.app/">
 <link rel="alternate" hreflang="en" href="https://ablago.app/en/">
 <link rel="alternate" hreflang="x-default" href="https://ablago.app/">
+<link rel="preload" href="../schriften/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../rahmen.css">
-<style>
-/* Layout: ruhige, helle Seite; eine breite Spalte (max. 1120px), Abschnitte als Bänder. Kopfband wie auf der Hilfeseite
-   (dms-grundlagen: Blau mit Bernsteinkante), darin ein kleiner Ablauf „Post kommt – du bestätigst – Ablago erinnert“.
-   Bewegung nur dort und im Merksatz; beides hält der Knopf an, „Bewegung reduzieren“ zeigt gleich das Endbild. */
-:root{
-  --blau:#1F4E79; --blau-tief:#163A5B; --akzent:#E8A33D; --akzent-text:#9A5B05;
-  --grund:#F5F7FA; --flaeche:#FFFFFF; --band:#EAF0F6; --linie:#D9E1EA;
-  --text:#1A2433; --text-leise:#4A5668; --kachel:#1F4E79; --auf-kachel:#FFFFFF;
-  --schrift:'Source Sans 3','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
-  --schrift-zahl:ui-monospace,'SF Mono','Cascadia Mono',Consolas,monospace;
-  --r:14px;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --blau:#8DB8E0; --blau-tief:#B9D3EC; --akzent:#F0B254; --akzent-text:#F0B254;
-  --grund:#0F151D; --flaeche:#17202B; --band:#131C26; --linie:#2A3644;
-  --text:#E6ECF3; --text-leise:#A7B3C2; --kachel:#2A6496; --auf-kachel:#FFFFFF; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --blau:#8DB8E0; --blau-tief:#B9D3EC; --akzent:#F0B254; --akzent-text:#F0B254;
-  --grund:#0F151D; --flaeche:#17202B; --band:#131C26; --linie:#2A3644;
-  --text:#E6ECF3; --text-leise:#A7B3C2; --kachel:#2A6496; --auf-kachel:#FFFFFF; color-scheme:dark}
-
-*{box-sizing:border-box}
-body{background:var(--grund);color:var(--text);font-family:var(--schrift);font-size:17px;line-height:1.55;margin:0}
-a{color:var(--blau);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--akzent);outline-offset:3px;border-radius:6px}
-.innen{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{text-wrap:balance;line-height:1.2;margin:0}
-h2{font-size:clamp(26px,3.2vw,34px);font-weight:700;letter-spacing:-.2px}
-h3{font-size:20px;font-weight:700}
-p{margin:0}
-.leise{color:var(--text-leise)}
-.vorspann{font-size:13px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--akzent-text)}
-section{padding-block:72px}
-.band{background:var(--band)}
-.kopfzeile{display:flex;flex-direction:column;gap:10px;max-width:680px;margin-bottom:36px}
-
-/* Lebenslagen */
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{border:1.5px solid var(--linie);background:var(--flaeche);color:var(--text);border-radius:999px;padding:9px 16px;font:inherit;font-size:16px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--kachel);border-color:var(--kachel);color:var(--auf-kachel)}
-.pakete{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:28px}
-.paket{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r);padding:18px;display:flex;gap:14px;align-items:flex-start}
-.paket .ic{flex:none;width:40px;height:40px;border-radius:10px;background:var(--kachel);color:var(--auf-kachel);display:grid;place-items:center}
-.paket .ic svg{width:22px;height:22px}
-.paket h3{font-size:17px}
-.paket p{font-size:15px;color:var(--text-leise);margin-top:2px}
-.hinweis{font-size:14px;color:var(--text-leise);margin-top:16px}
-
-/* Schritte */
-.schritte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
-.schritt{border-top:3px solid var(--akzent);padding-top:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.schritt .nr{font-family:var(--schrift-zahl);font-size:14px;color:var(--akzent-text)}
-.schritt p{color:var(--text-leise)}
-.schritt code{font-family:var(--schrift-zahl);font-size:14px;background:var(--band);padding:1px 6px;border-radius:5px}
-
-/* Mappen */
-.mappen{display:flex;flex-direction:column;gap:32px}
-.mappen-text{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.mappen-text .punkt{display:flex;gap:12px}
-.mappen-text .punkt b{display:block;color:var(--text)}
-.mappen-text .punkt p{color:var(--text-leise)}
-.mappen-text .marke-nr{flex:none;width:28px;height:28px;border-radius:8px;background:var(--band);color:var(--blau);display:grid;place-items:center;font-weight:700;font-size:15px}
-.netz{width:100%;height:auto;display:block}
-.netz .k rect,.netz .k .reiter{fill:var(--flaeche);stroke:var(--linie);stroke-width:1.5}
-.netz .k.haupt .reiter{fill:var(--kachel);stroke:var(--kachel)}
-.netz-erklaerung{margin:0 0 16px;color:var(--text-leise);font-size:16px}
-.netz-erklaerung b{color:var(--text)}
-.netz .k .art{fill:var(--text-leise);font-size:12px;letter-spacing:.8px;text-transform:uppercase;font-weight:700}
-.netz .k .name{fill:var(--text);font-size:17px;font-weight:600}
-.netz .k.haupt rect{fill:var(--kachel);stroke:var(--kachel)}
-.netz .k.haupt .art{fill:var(--auf-kachel);opacity:.8}
-.netz .k.haupt .name{fill:var(--auf-kachel)}
-.netz .doc rect{fill:var(--akzent);stroke:none}
-.netz .doc text{fill:#1A2433;font-size:13px;font-weight:700}
-.netz .liste rect{fill:var(--grund);stroke:var(--linie);stroke-width:1.5}
-.netz .liste text{fill:var(--text);font-size:13px}
-.netz .liste .mehr{fill:var(--text-leise)}
-.netz .liste .mini{fill:none;stroke:var(--akzent-text);stroke-width:1.5;stroke-linejoin:round}
-.netz .v{stroke:var(--blau);stroke-width:2;fill:none;opacity:.7}
-.netz .v.bezug{stroke-dasharray:6 6}
-.netz .vt{fill:var(--text-leise);font-size:13px}
-.netz-rahmen{background:var(--flaeche);border:1px solid var(--linie);border-radius:18px;padding:24px 32px}
-.baum{display:none;list-style:none;margin:0;padding:0;font-size:16px}
-.baum ul{list-style:none;margin:6px 0 0 18px;padding:0 0 0 14px;border-left:2px solid var(--linie)}
-.baum li{margin:6px 0}
-.baum span{display:inline-block;background:var(--flaeche);border:1px solid var(--linie);border-radius:10px;padding:6px 12px}
-.baum small{display:block;color:var(--text-leise);font-size:12px;text-transform:uppercase;letter-spacing:.8px;font-weight:700}
-.baum > li > span{background:var(--kachel);color:var(--auf-kachel);border-color:var(--kachel)}
-.baum > li > span small{color:var(--auf-kachel);opacity:.8}
-@media (max-width:900px){.mappen-text{grid-template-columns:1fr}.netz{display:none}.netz-legende{display:none}.baum{display:block}.netz-rahmen{padding:16px}}
-
-/* Kopfband */
-.held{padding-block:28px 8px}
-.kopfband{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,48px);align-items:center;
-  background:linear-gradient(135deg,#163A5B,#1F4E79);color:#fff;border-radius:22px;padding:clamp(24px,4.5vw,56px);box-shadow:inset 0 -5px 0 var(--akzent)}
-.kopfband .vorspann{color:#F0B254}
-.kopfband h1{font-size:clamp(34px,4.6vw,54px);font-weight:700;letter-spacing:-1px;margin-top:10px;color:#fff}
-.kopfband .lead{font-size:clamp(18px,1.9vw,21px);line-height:1.5;margin-top:16px;color:#E3EAF2;max-width:36ch}
-.akronym{margin-top:20px;display:flex;align-items:center;gap:10px;min-height:2.6em}
-.akronym-text{font-size:16px;color:#C9D6E4;transition:opacity .9s ease}
-.akronym-text b{color:#fff;font-weight:700}
-.akronym-text.weg{opacity:0}
-.pause{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid #ffffff55;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
-.pause svg{width:12px;height:12px}
-.knoepfe{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.knopf{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:17px}
-.knopf.haupt{background:var(--kachel);color:var(--auf-kachel)}
-.knopf.haupt:hover{filter:brightness(1.1)}
-.knopf.neben{border:1.5px solid var(--linie);color:var(--text);background:var(--flaeche)}
-.kopfband .knopf.haupt{background:var(--akzent);color:#2a1d06}
-.kopfband .knopf.neben{background:transparent;color:#fff;border-color:#ffffff66}
-.kopfband .klein{margin-top:16px;font-size:15px;color:#C9D6E4}
-.ablauf{width:100%;height:auto;display:block;max-width:480px;justify-self:center}
-
-/* Ablauf im Kopfband: ein Durchgang 12 s. Endbild = Grundzustand (für „Bewegung reduzieren“). */
-.ablauf *{transform-box:fill-box}
-.ablauf .brief{animation:a-brief 12s ease-in-out infinite}
-.ablauf .vorschlag{animation:a-vorschlag 12s ease-out infinite}
-.ablauf .zeiger{opacity:0;animation:a-zeiger 12s ease-in-out infinite}
-.ablauf .fertig{animation:a-fertig 12s ease-out infinite}
-.ablauf .mappe{transform-origin:center bottom;animation:a-mappe 12s ease-out infinite}
-.ablauf .erinnerung{animation:a-erinnerung 12s ease-out infinite}
-@keyframes a-brief{0%{transform:translateY(-70px);opacity:0}9%{transform:none;opacity:1}47%{transform:none;opacity:1}56%{transform:translate(300px,30px) scale(.35);opacity:0}100%{transform:translate(300px,30px) scale(.35);opacity:0}}
-@keyframes a-vorschlag{0%,13%{opacity:0;transform:translateY(10px)}20%,93%{opacity:1;transform:none}100%{opacity:0}}
-@keyframes a-zeiger{0%,22%{opacity:0;transform:translate(70px,60px)}26%{opacity:1;transform:translate(70px,60px)}34%{opacity:1;transform:none}37%{transform:scale(.8)}40%{opacity:1;transform:none}46%,100%{opacity:0}}
-@keyframes a-fertig{0%,37%{opacity:0}40%,93%{opacity:1}100%{opacity:0}}
-@keyframes a-mappe{0%,54%{transform:none}58%{transform:scale(1.08)}62%,100%{transform:none}}
-@keyframes a-erinnerung{0%,62%{opacity:0;transform:translateY(12px)}70%,93%{opacity:1;transform:none}100%{opacity:0}}
-body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
-
-/* Im Alltag */
-.alltag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.karte{background:var(--flaeche);border:1px solid var(--linie);border-top:4px solid var(--akzent);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}
-.karte .symbol{width:44px;height:44px;border-radius:12px;background:var(--band);display:grid;place-items:center;color:var(--blau)}
-.karte .symbol svg{width:24px;height:24px}
-.karte p{color:var(--text-leise)}
-.einblick{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr);gap:16px;margin-top:28px;align-items:start}
-.einblick img{display:block;width:100%;height:auto;border:1px solid var(--linie);border-radius:14px;box-shadow:0 20px 50px rgba(20,40,70,.08);background:var(--flaeche)}
-
-/* Versprechen */
-.versprechen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.vp{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r);padding:20px;display:flex;gap:14px;align-items:flex-start}
-.vp .symbol{flex:none;width:40px;height:40px;border-radius:10px;background:var(--band);color:var(--blau);display:grid;place-items:center}
-.vp .symbol svg{width:22px;height:22px}
-.vp h3{font-size:17px}
-.vp p{color:var(--text-leise);font-size:15px;margin-top:4px}
-.extra{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
-.extra p{color:var(--text-leise);font-size:15px;max-width:60ch}
-.ausprobieren{margin-top:28px;background:var(--flaeche);border:1px solid var(--linie);border-left:4px solid var(--akzent);border-radius:var(--r);padding:16px 20px;max-width:760px}
-.ausprobieren p{color:var(--text-leise)}
-.ausprobieren strong{color:var(--text)}
-
-@media (max-width:900px){
-  .kopfband{grid-template-columns:1fr}
-  .ablauf{max-width:400px}
-  .alltag,.versprechen,.schritte{grid-template-columns:1fr}
-  .einblick{grid-template-columns:1fr 1fr}
-  .einblick a:first-child{grid-column:1/-1}
-  section{padding-block:52px}
-}
-@media (max-width:520px){.einblick{grid-template-columns:1fr} .einblick a:last-child{max-width:240px;justify-self:center}}
-@media (prefers-reduced-motion:reduce){.ablauf *{animation:none!important}.akronym-text{transition:none}}
-.paket>div:last-child{min-width:0;hyphens:auto;overflow-wrap:break-word}
-.paket .lage{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--akzent-text);margin:0 0 2px}
-.chip[aria-pressed="true"]::before{content:"✓ "}
-
-/* Taken over from the start page of 13 and 16 Dec: advantages, "A look inside" (#19), directories */
-.vorteile{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;max-width:560px;font-size:16px;font-weight:600}
-.vorteile li{display:flex;gap:8px;align-items:baseline}
-.vorteile li::before{content:"✓";color:var(--blau);font-weight:700}
-@media (max-width:520px){.vorteile{grid-template-columns:1fr}}
-.einblick-bilder figure{margin:0}
-.einblick-bilder figcaption{font-size:14px;color:var(--text-leise);margin-top:8px}
-.einblick-bilder img{display:block;width:100%;height:auto;border:1px solid var(--linie);border-radius:14px;box-shadow:0 20px 50px rgba(20,40,70,.08);background:var(--flaeche)}
-.einblick-gross{display:block;position:relative}
-.einblick-flaeche{position:absolute;inset:1px;overflow:hidden;border-radius:13px;pointer-events:none}
-.einblick-rahmen{position:absolute;border-radius:10px;box-shadow:inset 0 0 0 2px var(--flaeche),0 0 0 4px var(--akzent),0 0 0 9999px rgba(10,18,28,.42);transition:left .3s ease,top .3s ease,width .3s ease,height .3s ease}
-.einblick-rahmen[hidden]{display:none}
-button.bereich{font:inherit;color:var(--text);background:none;border:0;padding:0 2px;margin:0 -2px;border-radius:4px;cursor:pointer;text-decoration:underline dotted var(--akzent-text) 2px;text-underline-offset:4px}
-button.bereich:hover{color:var(--akzent-text)}
-button.bereich[aria-pressed="true"]{background:var(--akzent);color:#1d1406;text-decoration:none}
-.bereich-hinweis{font-size:15px;margin-top:6px}
-@media (prefers-reduced-motion:reduce){.einblick-rahmen{transition:none}}
-@media (prefers-color-scheme:dark){.einblick-rahmen{box-shadow:inset 0 0 0 2px var(--flaeche),0 0 0 4px var(--akzent),0 0 0 9999px rgba(0,0,0,.62)}}
-.einblick-klein{display:grid;grid-template-columns:3fr 1fr;gap:16px;margin-top:16px;align-items:start}
-.verzeichnisse{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:16px}
-.verzeichnisse span{font-weight:700;color:var(--text)}
-.verzeichnisse img{display:block;height:22px;width:auto}
-.kopfband .vorteile{color:#fff;font-weight:600}
-.kopfband .vorteile li::before{color:var(--akzent)}
-.einblick-text{margin-top:28px}
-@media (max-width:900px){.einblick-klein{grid-template-columns:1fr}}
-
-/* Videos: Karten, die zur Videoseite führen; von dort wird nichts geladen */
-.videos-text{margin:44px 0 20px}
-.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.video{display:flex;gap:14px;align-items:flex-start;background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r);padding:20px;color:var(--text);text-decoration:none}
-.video:hover{border-color:var(--blau)}
-.video-knopf{flex:none;width:44px;height:44px;border-radius:50%;background:var(--akzent);color:#2a1d06;display:grid;place-items:center}
-.video-knopf svg{width:18px;height:18px;margin-left:2px}
-.video-text{display:block;color:var(--text-leise);font-size:15px;margin-top:4px}
-.video-an{display:block;color:var(--blau);font-size:15px;font-weight:700;margin-top:10px}
-@media (max-width:900px){.videos{grid-template-columns:1fr}}
-</style>
+<link rel="stylesheet" href="../start.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-<symbol id="i-haus" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-betrieb" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-<symbol id="i-technik" viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-haken" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-auto" viewBox="0 0 24 24"><path d="M5 16h14M4 16v-4l2-5h12l2 5v4M7 16v2M17 16v2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="13" r="1" fill="currentColor"/><circle cx="16" cy="13" r="1" fill="currentColor"/></symbol>
-<symbol id="i-schluessel" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-sonne" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-dokument" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Z M14 3v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M9 19h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-archiv" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 9v11h14V9M10 13h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-sicherung" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4 4 0 0 1-1 9H7Z M12 11v5M9.5 13.5 12 11l2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-herz" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-<symbol id="i-pause" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1" fill="currentColor"/></symbol>
-<symbol id="i-play" viewBox="0 0 12 12"><path d="M3 1.5v9l7-4.5Z" fill="currentColor"/></symbol>
-<symbol id="i-post" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-<symbol id="i-glocke" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="i-schloss" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-blitz" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-<symbol id="i-funke" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-<symbol id="i-uhr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-</defs>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-werke" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#0B6E63"/><path d="M23 5 10 23h8l-3 12 15-19h-9Z" fill="#fff"/></symbol>
+<symbol id="s-klammer" viewBox="0 0 64 28"><path d="M12 8h38a6.5 6.5 0 0 1 0 13H13a9 9 0 0 1 0-18h34" fill="none" stroke="#0006" stroke-width="3" transform="translate(1 2)"/><path d="M12 8h38a6.5 6.5 0 0 1 0 13H13a9 9 0 0 1 0-18h34" fill="none" stroke="#7C8896" stroke-width="3.4" stroke-linecap="round"/><path d="M12 7.4h38a6.5 6.5 0 0 1 6 4" fill="none" stroke="#E4E9EE" stroke-width="1.1"/></symbol>
+<symbol id="s-spiel" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#E8A33D"/><path d="M15.500 11.500v17l14-8.500Z" fill="#1A2433"/></symbol>
+<symbol id="s-kasten" viewBox="0 0 34 34"><rect x="3" y="5" width="26" height="26" fill="#fff" stroke="#1A2433" stroke-width="2.500"/><path d="M8 17c3 3 4 6 5 9C17 16 23 8 32 2" fill="none" stroke="#22409A" stroke-width="3.400" stroke-linecap="round"/></symbol>
+</defs></svg>
 <!-- kopf:anfang (werkzeuge/rahmen.py) -->
 <header class="ar-kopf ar-fest" lang="en">
   <nav class="ar-innen" aria-label="Ablago sites">
@@ -266,260 +47,248 @@ button.bereich[aria-pressed="true"]{background:var(--akzent);color:#1d1406;text-
 <!-- kopf:ende -->
 
 <main id="oben">
-  <section class="held">
+  <section class="tisch">
     <div class="innen">
-      <div class="kopfband">
+      <div class="sagt">
+        <h1 aria-live="polite">Your notice deadline is in here somewhere.</h1>
+        <p class="dazu">Ablago is a digital filing cabinet for letters, contracts and invoices, a document management system (DMS) for your home. It reads along, suggests the right folder and speaks up before it is too late.</p>
+        <ul class="haken">
+          <li>Recognizes your post</li>
+          <li>Tracks deadlines</li>
+          <li>Stays with you</li>
+          <li>Free and open</li>
+        </ul>
+        <div class="tun">
+          <button class="knopf" id="aufraeumen" type="button" hidden>Tidy this up</button>
+          <a class="still" href="#startklar">Install Ablago</a>
+        </div>
+      </div>
+    </div>
+    <div class="stapel" role="img" aria-label="A desk covered in paper: letters, a receipt, envelopes, a flyer, a child's drawing and a cup of coffee. In the middle lies the letter from the power company with the notice deadline, 30 September 2027.">
+      <svg class="tasse" viewBox="0 0 150 150"><ellipse cx="78" cy="86" rx="60" ry="58" fill="#0004"/><path d="M112 34c20-16 34 2 18 20" fill="none" stroke="#E9E4DA" stroke-width="12" stroke-linecap="round"/><circle cx="70" cy="74" r="56" fill="#F6F2EA"/><circle cx="70" cy="74" r="47" fill="#D8D1C4"/><circle cx="70" cy="76" r="45" fill="#4A2A17"/><path d="M36 62a38 38 0 0 1 40-23" fill="none" stroke="#8A5A38" stroke-width="5" stroke-linecap="round"/></svg>
+      <div class="ding papier umschlag gelb" data-ziel="3" style="--x:3%;--y:57%;--r:-14deg"><b>Official notice</b></div>
+      <div class="ding papier amt" data-ziel="0" style="--x:52%;--y:47%;--r:9deg"><b>Service charge statement</b><br>23 Linden Street, second floor<i></i><i style="--w:86%"></i><i style="--w:94%"></i><i style="--w:70%"></i><br>Amount due: €212.40<i style="--w:60%"></i><i style="--w:80%"></i></div>
+      <div class="ding papier brief" data-ziel="brief" style="--x:27%;--y:20%;--r:-7deg">
+        <div class="kopf"><div class="firma">Exampletown<br>Power</div><div class="firma"><svg><use href="#s-werke"/></svg></div></div>
+        Lena Beispiel<br>23 Linden Street
+        <b class="betreff">Your electricity contract SV-4711</b>
+        Dear Lena Beispiel,<i></i><i style="--w:92%"></i><i style="--w:64%"></i>
+        <p style="margin-top:1em">Your payment is €98.00 a month. You can give notice <mark>until 30 September 2027</mark>.</p><i style="--w:88%"></i><i style="--w:46%"></i>
+      </div>
+      <div class="ding papier durchschlag" data-ziel="1" style="--x:63%;--y:14%;--r:13deg"><b>Garage job sheet</b><table><tr><td>Front brakes</td><td>189.–</td></tr><tr><td>Inspection: March</td><td></td></tr><tr><td>Oil</td><td>64.–</td></tr><tr><td></td><td></td></tr></table></div>
+      <div class="ding papier umschlag" data-ziel="2" style="--x:14%;--y:5%;--r:5deg"><span>Lena Beispiel<br>23 Linden Street</span></div>
+      <div class="ding papier kinderbild" data-ziel="wand" style="--x:57%;--y:-4%;--r:-9deg"><svg viewBox="0 0 190 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="190" height="140" fill="#FFFDF6"/><path d="M4 122c20-7 34 6 54-1s40 5 62-1 40 4 66-2M8 130c30-6 50 4 84-2s60 4 90-1" stroke="#4FA350" stroke-width="5"/><circle cx="160" cy="28" r="14" stroke="#F0A81E" stroke-width="6"/><path d="M160 3v5M137 13l5 5M134 34l7-1M142 50l5-5M165 54l-1-6M181 45l-5-4" stroke="#F0A81E" stroke-width="4"/><path d="M52 118 54 66l54-2 1 54M46 68l34-32 36 30" stroke="#C93A32" stroke-width="5"/><path d="M72 118l1-28 17-1v29M62 76h12v9H62ZM90 76h11v8H90Z" stroke="#2A62B8" stroke-width="4"/><path d="M134 118V92M134 100l-10-5M134 100l10-7M134 78a7 7 0 1 0 .1 0M20 118V96M20 103l-8-5M20 103l9-5M20 84a6 6 0 1 0 .1 0" stroke="#5B3A8C" stroke-width="4"/></svg></div>
+      <div class="ding papier flyer" data-ziel="weg" style="--x:74%;--y:33%;--r:-6deg">2 pizzas<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="#E0A24A"/><circle cx="30" cy="30" r="24" fill="#F7D774"/><g fill="#B3261C"><circle cx="21" cy="20" r="5"/><circle cx="39" cy="24" r="5"/><circle cx="26" cy="39" r="5"/><circle cx="42" cy="41" r="4"/></g><path d="M30 30 58 22M30 30l8 28" stroke="#D8372B" stroke-width="2"/></svg>1 price<small>this week only</small></div>
+      <div class="ding papier bon" data-ziel="0" style="--x:9%;--y:31%;--r:-17deg"><p>EXAMPLE ELECTRICS<br>Exampletown</p><hr><div><span>Washing m.</span></div><div><span></span><span>549.00</span></div><div class="verblasst"><span>Warranty +</span><span>79.00</span></div><hr><div class="verblasst"><b>Total</b><b>628.00</b></div><p class="verblasst">14.12.2024<br>Thank you!</p></div>
+      <div class="ding zettel" data-ziel="3" style="--x:36%;--y:46%;--r:5deg"><span>Cancel power!! By when??</span></div>
+      <ul class="mappen"><li><b>Home</b></li><li><b>Car</b></li><li><b>Kids</b></li><li><b>Offices</b></li></ul>
+    </div>
+  </section>
+
+  <section class="feld ablegen" aria-labelledby="t-ablegen">
+    <div class="innen">
+      <h2 id="t-ablegen">File it</h2>
+      <p class="dazu">Ablago reads the letter and highlights what matters. You take a quick look and say: that's right.</p>
+      <div class="lesen">
+        <article class="papier brief">
+          <div class="kopf"><div class="firma">Exampletown<br>Power</div><div class="firma"><svg aria-hidden="true"><use href="#s-werke"/></svg></div></div>
+          Lena Beispiel<br>23 Linden Street
+          <b class="betreff">Your <mark>electricity contract SV-4711</mark></b>
+          <p>Dear Lena Beispiel,</p>
+          <p style="margin-top:.7em">thank you for getting your electricity from <mark>Exampletown Power</mark>. Your payment is still <mark>€98.00 a month</mark>.</p>
+          <p style="margin-top:.7em">Your contract will renew unless you give notice <mark>by 30 September 2027</mark>. Please keep this letter in a safe place.</p>
+          <p style="margin-top:1.4em">Yours sincerely<br>Exampletown Power</p>
+          <span class="stempel" aria-hidden="true">Filed</span>
+        </article>
         <div>
-          <p class="vorspann">Document filing for your home</p>
-          <h1>Your documents take care of themselves.</h1>
-          <p class="lead">Ablago is a document management system (DMS): a digital filing cabinet for letters, contracts and invoices. It does the sorting for you and tells you in good time what needs doing.</p>
-          <ul class="vorteile">
-            <li>Letters are recognized and filed</li>
-            <li>Deadlines and tasks at a glance</li>
-            <li>Stays with you, open and free</li>
-            <li>On your computer and your phone</li>
+          <dl class="erkannt">
+            <div><dt>What</dt><dd>Contract</dd></div>
+            <div><dt>From</dt><dd>Exampletown Power</dd></div>
+            <div><dt>Amount</dt><dd>€98.00 a month</dd></div>
+            <div><dt>Give notice by</dt><dd>30 September 2027</dd></div>
+            <div><dt>Goes into</dt><dd>Folder “Electricity house”</dd></div>
+          </dl>
+          <div class="tun"><button class="knopf dunkel" id="stimmt" type="button" hidden>That's right, file it</button><p id="abgelegt" aria-live="polite"></p></div>
+        </div>
+      </div>
+      <div class="wege">
+        <div><h3>Take a photo</h3><p>Letter on the table, phone above it, done.</p></div>
+        <div><h3>Scan</h3><p>A whole pile in one go, if you like.</p></div>
+        <div><h3>Forward</h3><p>Send invoices from your inbox to Ablago by email.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="feld behalten" id="lebenslagen" aria-labelledby="t-behalten">
+    <div class="innen">
+      <h2 id="t-behalten">Keep it</h2>
+      <p class="dazu">Everything that belongs together lives in one folder. Pull out the one that sounds like your life.</p>
+      <div class="register">
+        <div class="reiter" aria-label="Life situations"></div>
+        <article class="mappe f1" id="mappe-miete" data-lage="miete" data-name="I rent my home">
+          <h3 class="name">I rent my home</h3>
+          <ul class="blaetter">
+            <li class="papier"><h3>Tenancy and service charges</h3><p>Tenancy agreement, rent increases and service charge statements in one place. Last year's back payment is found in seconds.</p></li>
+            <li class="papier"><h3>Contracts and insurance</h3><p>Phone, electricity, contents insurance: Ablago works out the notice deadline and reminds you in good time.</p></li>
+            <li class="papier"><h3>Warranty and receipt</h3><p>The washing machine receipt is filed before it fades. Ablago speaks up before the warranty ends.</p></li>
           </ul>
-          <div class="akronym">
-            <p class="akronym-text" id="akronym" aria-live="off"><b>A</b>rchive, <b>B</b>reathe, <b>L</b>et go – <b>A</b>ll <b>G</b>ets <b>O</b>rganized</p>
-            <button class="pause" id="pause" type="button" aria-label="Pause motion"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
-          </div>
-          <div class="knoepfe">
-            <a class="knopf haupt" href="#startklar">Ready in minutes</a>
-            <a class="knopf neben" href="#lebenslagen">What fits me?</a>
-          </div>
-        </div>
-        <svg class="ablauf" viewBox="0 0 460 350" role="img" aria-labelledby="ablauf-titel ablauf-text">
-<title id="ablauf-titel">How Ablago works: post arrives, you confirm, Ablago reminds you</title>
-<desc id="ablauf-text">A letter lands in New post. Ablago has recognised it and suggests the folder Contract · Electricity. One click on Confirm files it there. Later Ablago reminds you of the notice deadline on 30 September.</desc>
-<g font-family="system-ui,'Segoe UI',Roboto,Arial,sans-serif">
-<rect x="10" y="20" width="310" height="250" rx="16" fill="#FFFFFF"/>
-<path d="M28 50h18l-3 4h-12z" fill="none"/>
-<g transform="translate(30 38)" fill="none" stroke="#1F4E79" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10h-5.5l-1.8 2.7H9.3L7.5 10H2"/><path d="M5 4.6 2 10v5.4a1.8 1.8 0 0 0 1.8 1.8h14.4a1.8 1.8 0 0 0 1.8-1.8V10l-3-5.4A1.8 1.8 0 0 0 15.4 3.6H6.6A1.8 1.8 0 0 0 5 4.6Z"/></g>
-<text x="60" y="54" fill="#163A5B" font-size="17" font-weight="700">New post</text>
-<line x1="10" y1="72" x2="320" y2="72" stroke="#D9E1EA"/>
-<g class="brief">
-<rect x="30" y="88" width="96" height="124" rx="6" fill="#F5F7FA" stroke="#C9D3DE" stroke-width="1.5"/>
-<rect x="42" y="102" width="40" height="7" rx="3" fill="#1F4E79"/>
-<g stroke="#C9D3DE" stroke-width="5" stroke-linecap="round"><line x1="42" y1="124" x2="112" y2="124"/><line x1="42" y1="140" x2="104" y2="140"/><line x1="42" y1="156" x2="110" y2="156"/><line x1="42" y1="172" x2="90" y2="172"/></g>
-<rect x="88" y="186" width="26" height="16" rx="3" fill="#E8A33D"/>
-</g>
-<g class="vorschlag">
-<rect x="140" y="88" width="166" height="124" rx="10" fill="#EAF0F6"/>
-<text x="154" y="110" fill="#9A5B05" font-size="11" font-weight="700" letter-spacing=".8">RECOGNISED</text>
-<text x="154" y="131" fill="#4A5668" font-size="13">Contract</text>
-<text x="154" y="152" fill="#1A2433" font-size="17" font-weight="700">Electricity</text>
-<rect x="154" y="168" width="138" height="32" rx="8" fill="#1F4E79"/>
-<text x="223" y="189" fill="#FFFFFF" font-size="14" font-weight="700" text-anchor="middle">Confirm</text>
-<g class="fertig"><rect x="154" y="168" width="138" height="32" rx="8" fill="#2E7D4F"/><path d="m176 184 5 5 9-10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="232" y="189" fill="#FFFFFF" font-size="14" font-weight="700" text-anchor="middle">Filed</text></g>
-</g>
-<text x="30" y="246" fill="#4A5668" font-size="13">You don't sort – you confirm.</text>
-<g class="zeiger"><path d="M262 186l0 22 6-6 4 9 4-2-4-9 8 0z" fill="#1A2433" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></g>
-<g class="mappe">
-<ellipse cx="392" cy="214" rx="54" ry="6" fill="#00000033"/>
-<path d="M342 116v-8q0-5 5-5h30q3 0 5 3l4 6h54q5 0 5 5v3z" fill="#E8A33D"/>
-<rect x="342" y="116" width="102" height="96" rx="8" fill="#3a6690"/>
-<path d="M342 136h102" stroke="#ffffff30" stroke-width="2"/>
-<text x="352" y="166" fill="#C9D6E4" font-size="11" font-weight="700" letter-spacing=".8">CONTRACT</text>
-<text x="352" y="186" fill="#FFFFFF" font-size="15" font-weight="700">Electricity</text>
-</g>
-<g class="erinnerung">
-<rect x="10" y="290" width="440" height="44" rx="22" fill="#FFFFFF"/>
-<circle cx="34" cy="312" r="14" fill="#E8A33D"/>
-<path d="M28 310a6 6 0 0 1 12 0c0 5 2 6 2 6H26s2-1 2-6M32.6 319a1.6 1.6 0 0 0 2.8 0" fill="none" stroke="#2a1d06" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="56" y="317" fill="#1A2433" font-size="14"><tspan font-weight="700">Notice by 30 Sep</tspan> – Ablago reminds you in good time</text>
-</g>
-</g>
-</svg>
+        </article>
+        <article class="mappe f2" id="mappe-auto" data-lage="auto" data-name="I have a car">
+          <h3 class="name">I have a car</h3>
+          <ul class="blaetter">
+            <li class="papier"><h3>Never miss the inspection</h3><p>Ablago knows when the vehicle inspection is due and reminds you in good time.</p></li>
+            <li class="papier"><h3>Everything about the car</h3><p>Registration, insurance and garage invoices are attached to the car.</p></li>
+            <li class="papier"><h3>Inspection report by QR code</h3><p>Ablago reads the code on the inspection report and fetches the report at the push of a button.</p></li>
+          </ul>
+        </article>
+        <article class="mappe f3" id="mappe-arbeit" data-lage="arbeit" data-name="I'm employed">
+          <h3 class="name">I'm employed</h3>
+          <ul class="blaetter">
+            <li class="papier"><h3>Work in one place</h3><p>Employment contract, payslips and company pension in one folder.</p></li>
+            <li class="papier"><h3>For your tax return</h3><p>Tax certificates, donation receipts and annual bank statements land in the right tax year.</p></li>
+            <li class="papier"><h3>Sick notes and check-ups</h3><p>Sick notes and appointments with the company doctor are filed and quick to find.</p></li>
+          </ul>
+        </article>
+        <article class="mappe f4" id="mappe-kinder" data-lage="kinder" data-name="We have children">
+          <h3 class="name">We have children</h3>
+          <ul class="blaetter">
+            <li class="papier"><h3>Certificates at hand</h3><p>Birth certificate, ID cards and school certificates are there when an office asks.</p></li>
+            <li class="papier"><h3>Notices with deadlines</h3><p>When a notice arrives, for child benefit for example, Ablago keeps track of the objection deadline.</p></li>
+            <li class="papier"><h3>Health records</h3><p>Doctor's letters, check-up booklet and vaccinations for each child in their folder.</p></li>
+          </ul>
+        </article>
+        <article class="mappe f1" id="mappe-haus" data-lage="haus" data-name="We own a house">
+          <h3 class="name">We own a house</h3>
+          <ul class="blaetter">
+            <li class="papier"><h3>Servicing on time</h3><p>Heating, chimney and smoke alarms: Ablago reminds you before the next service is due.</p></li>
+            <li class="papier"><h3>Meter readings</h3><p>Record electricity, gas and water and see consumption over the years.</p></li>
+            <li class="papier"><h3>Tradespeople and warranties</h3><p>Invoices and warranties are attached to the house and the heating they belong to.</p></li>
+          </ul>
+        </article>
+        <article class="mappe f2" id="mappe-vermieten" data-lage="vermieten" data-name="I let property">
+          <h3 class="name">I let property</h3>
+          <ul class="blaetter">
+            <li class="papier"><h3>Service charges per flat</h3><p>Service charge statements per flat, with the deadline for each statement.</p></li>
+            <li class="papier"><h3>Tenancies and deadlines</h3><p>Rent increases and notice: Ablago works out the deadlines.</p></li>
+            <li class="papier"><h3>Expenses per property</h3><p>Assign invoices to the flat they were for.</p></li>
+          </ul>
+        </article>
+        <article class="mappe f3" id="mappe-selbstaendig" data-lage="selbstaendig" data-name="I'm self-employed">
+          <h3 class="name">I'm self-employed</h3>
+          <ul class="blaetter">
+            <li class="papier"><h3>Invoices under control</h3><p>Incoming and outgoing, with open, paid and overdue, VAT split by rate.</p></li>
+            <li class="papier"><h3>Booked right away</h3><p>Cost centres and ledger accounts, so bookkeeping knows where an invoice belongs.</p></li>
+            <li class="papier"><h3>An archive for years</h3><p>A PDF/A archive copy of every receipt, readable for many years.</p></li>
+          </ul>
+        </article>
+        <article class="mappe f4" id="mappe-papier" data-lage="papier" data-name="I have lots of paper">
+          <h3 class="name">I have lots of paper</h3>
+          <ul class="blaetter">
+            <li class="papier"><h3>Whole piles at once</h3><p>Scan letters in one go; separator sheets split them into single posts.</p></li>
+            <li class="papier"><h3>Blank backs recognised</h3><p>When scanning both sides, Ablago marks blank pages.</p></li>
+            <li class="papier"><h3>Search scanned text</h3><p>Ablago reads the text on every scan, so you find every word again.</p></li>
+          </ul>
+        </article>
+      </div>
+      <div class="kette-text">
+        <h3>Pull one, and the rest follows</h3>
+        <p>Folders point to each other, just like in real life. Open the house and you find the heating. The heating leads to the maintenance contract, the contract to the invoice. No sheet is kept twice.</p>
+      </div>
+      <ol class="kette">
+        <li class="f4"><span>Property</span><b>Our house</b><svg aria-hidden="true"><use href="#s-klammer"/></svg></li>
+        <li class="f1"><span>Maintenance</span><b>Heating</b><svg aria-hidden="true"><use href="#s-klammer"/></svg></li>
+        <li class="f2"><span>Contract</span><b>Maintenance contract</b><svg aria-hidden="true"><use href="#s-klammer"/></svg></li>
+        <li class="f3"><span>Invoice</span><b>Service 2026</b></li>
+      </ol>
+    </div>
+  </section>
 
+  <section class="feld jahr" aria-labelledby="t-jahr">
+    <div class="innen">
+      <h2 id="t-jahr">Give the year a push</h2>
+      <p class="dazu">You have long forgotten the deadline in that letter. That's fine. Slide the date along and see when Ablago speaks up.</p>
+      <div class="jahr-reihe">
+        <div class="kalender" aria-hidden="true"><div class="blatt"><span>August</span><b>31</b><span>Tuesday</span></div></div>
+        <div>
+          <div class="meldung" aria-live="polite"><p id="meldung-1">Cancel the electricity contract?</p><p id="meldung-2">Notice ends on 30 September. There is still time for a better rate.</p></div>
+          <input id="tag" type="range" min="1" max="365" value="243" aria-label="Day in 2027">
+          <ul class="monate" aria-hidden="true"><li>J</li><li>F</li><li>M</li><li>A</li><li>M</li><li>J</li><li>J</li><li>A</li><li>S</li><li>O</li><li>N</li><li>D</li></ul>
+          <div class="tun"><button class="knopf dunkel" id="weiter" type="button">Flip to the next reminder</button></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section aria-labelledby="alltag-titel">
+  <section class="feld echt" id="ansehen" aria-labelledby="t-echt">
     <div class="innen">
-      <div class="kopfzeile">
-        <p class="vorspann">Every day</p>
-        <h2 id="alltag-titel">You don't sort. You confirm.</h2>
+      <h2 id="t-echt">And here is the real thing</h2>
+      <p class="dazu">There it is again, our electricity contract. <span data-bereich="links">Choose on the left</span>, <span data-bereich="mitte">see the list in the middle</span>, <span data-bereich="rechts">read the open folder on the right</span>. On a phone, everything is stacked.</p>
+      <div class="zeigen">
+        <figure><a class="gross" href="https://help.ablago.app/benutzer/aktuell/en/bilder/readme.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://help.ablago.app/benutzer/aktuell/en/bilder/readme-dunkel.png"><img src="https://help.ablago.app/benutzer/aktuell/en/bilder/readme.png" width="1536" height="864" alt="The Ablago library on a computer: views on the left, the list in the middle, an open folder on the right, with sample data" loading="lazy"></picture></a><figcaption>Pick a view on the left, click a folder in the list: it opens on the right.</figcaption></figure>
+        <figure class="handy"><a href="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-handy.png"><img src="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-handy.png" width="390" height="844" alt="To do as a month view on a phone" loading="lazy"></a><figcaption>Your deadlines by month, on your phone.</figcaption></figure>
       </div>
-      <div class="alltag">
-        <article class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#i-post"/></svg></div><h3>Post comes in</h3><p>Take a photo of a letter with your phone, scan it or send it by email. Everything lands in <b>New post</b>.</p></article>
-        <article class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#i-haken"/></svg></div><h3>Ablago suggests</h3><p>It reads the letter and suggests the right folder, with amount and date. You take a quick look and confirm.</p></article>
-        <article class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#i-glocke"/></svg></div><h3>Ablago reminds you</h3><p>Notice periods, vehicle inspections, warranties and servicing are listed under <b>To do</b>. You hear about them in good time.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="ansehen" aria-labelledby="ansehen-titel">
-    <div class="innen">
-      <div class="kopfzeile">
-        <p class="vorspann">Have a look</p>
-        <h2 id="ansehen-titel">What it looks like</h2>
-      </div>
-      <div class="kopfzeile einblick-text">
-        <p class="leise">On a computer everything sits side by side: <span data-bereich="links">choose on the left</span>, <span data-bereich="mitte">see the list in the middle</span>, <span data-bereich="rechts">edit on the right</span>. On a phone everything is stacked. The interface adapts to your device – not you to the interface.</p>
-      </div>
-      <div class="einblick-bilder">
-        <figure><a class="einblick-gross" href="https://help.ablago.app/benutzer/aktuell/en/bilder/readme.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://help.ablago.app/benutzer/aktuell/en/bilder/readme-dunkel.png"><img src="https://help.ablago.app/benutzer/aktuell/en/bilder/readme.png" width="1536" height="864" alt="The Ablago library on a computer: views on the left, the list in the middle, an open folder on the right – with sample data" loading="lazy"></picture></a><figcaption>Pick a view on the left, click a folder in the list: it opens on the right</figcaption></figure>
-        <div class="einblick-klein">
-          <figure><a href="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-monat.png"><img src="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-monat.png" alt="To do as a monthly overview: deadlines and tasks per day" loading="lazy"></a><figcaption>Pick the view with your tasks on the left, then “Month” at the top: deadlines and tasks in a calendar</figcaption></figure>
-          <figure><a href="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-handy.png"><img src="https://help.ablago.app/benutzer/aktuell/en/bilder/anstehend-handy.png" alt="To do as a month on a phone" loading="lazy"></a><figcaption>On the phone: tap “View ▾” at the top, pick the view with your tasks, then “Month”</figcaption></figure>
-        </div>
-      </div>
-      <script>
-      /* Bereiche im großen Bild (#19): nur wenn die Lage zum Bild geladen ist, werden die drei Satzteile zu Knöpfen. */
-      (function(){
-        var a=document.querySelector('.einblick-gross'), img=a&&a.querySelector('img');
-        if(!img||!window.fetch||!a.parentNode)return;
-        var adresse=img.getAttribute('src').replace(/readme\.png$/,'readme-bereiche.json');
-        function gut(l){return l&&[l.x,l.y,l.b,l.h].every(function(v){return typeof v==='number'&&v>=0&&v<=1})&&l.b>0&&l.h>0}
-        fetch(adresse).then(function(r){if(!r.ok)throw r;return r.json()}).then(function(d){
-          var lage=d&&d.bereiche, teile=document.querySelectorAll('[data-bereich]');
-          if(!lage||!teile.length)return;
-          for(var j=0;j<teile.length;j++)if(!gut(lage[teile[j].getAttribute('data-bereich')]))return;
-          var flaeche=document.createElement('span'), rahmen=document.createElement('span');
-          flaeche.className='einblick-flaeche';flaeche.setAttribute('aria-hidden','true');
-          rahmen.className='einblick-rahmen';rahmen.hidden=true;
-          flaeche.appendChild(rahmen);a.appendChild(flaeche);
-          var ruhig=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, knoepfe=[];
-          function waehle(k){
-            var an=k&&k.getAttribute('aria-pressed')!=='true';
-            knoepfe.forEach(function(x){x.setAttribute('aria-pressed',String(an&&x===k))});
-            if(!an){rahmen.hidden=true;return}
-            var l=lage[k.getAttribute('data-bereich')];
-            rahmen.style.left='calc('+(l.x*100)+'% + 5px)';rahmen.style.top='calc('+(l.y*100)+'% + 5px)';
-            rahmen.style.width='calc('+(l.b*100)+'% - 10px)';rahmen.style.height='calc('+(l.h*100)+'% - 10px)';
-            rahmen.hidden=false;
-            var r=img.getBoundingClientRect();
-            if(r.top<0||r.bottom>innerHeight)img.scrollIntoView({block:'nearest',behavior:ruhig?'auto':'smooth'});
-          }
-          Array.prototype.forEach.call(teile,function(t){
-            var k=document.createElement('button');
-            k.type='button';k.className='bereich';k.textContent=t.textContent;
-            k.setAttribute('data-bereich',t.getAttribute('data-bereich'));k.setAttribute('aria-pressed','false');
-            k.addEventListener('click',function(){waehle(k)});
-            k.addEventListener('keydown',function(e){if(e.key==='Escape'&&k.getAttribute('aria-pressed')==='true')waehle(k)});
-            t.parentNode.replaceChild(k,t);knoepfe.push(k);
-          });
-          var p=knoepfe[0].closest('.kopfzeile'), h=document.createElement('p');
-          h.className='leise bereich-hinweis';h.textContent='Tap one of the three parts and the picture shows you where it is.';
-          if(p)p.appendChild(h);
-        }).catch(function(){});
-      })();
-      </script>
-      <p class="hinweis">Screenshots with sample data, click to enlarge. Everything on one page: <a href="https://help.ablago.app/benutzer/aktuell/en/kann/">What Ablago can do</a>.</p>
-      <div class="kopfzeile videos-text"><h3>In short videos</h3><p class="leise">Short, without tracking or cookies. They are stored on our own web space and always show the current version.</p></div>
       <div class="videos">
-        <a class="video" href="https://cdn.ablago.app/en/#einrichten/play"><span class="video-knopf"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span><b>Set up Ablago</b><span class="video-text">From the first visit to a ready Library: the name, your account and the packages that fit you.</span><span class="video-an">Watch the video</span></span></a>
-        <a class="video" href="https://cdn.ablago.app/en/#neue-post-ablegen/play"><span class="video-knopf"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span><b>File new post</b><span class="video-text">A garage invoice arrives. Ablago suggests what it is, you check the details and create the folder.</span><span class="video-an">Watch the video</span></span></a>
-        <a class="video" href="https://cdn.ablago.app/en/#zu-erledigen/play"><span class="video-knopf"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span><b>Work through To do</b><span class="video-text">Tasks, reminders and post in one place: go through once, and what is done disappears.</span><span class="video-an">Watch the video</span></span></a>
+        <a href="https://cdn.ablago.app/en/#einrichten/play"><svg aria-hidden="true"><use href="#s-spiel"/></svg><span><b>Set up Ablago</b><span>From the first visit to a finished archive.</span></span></a>
+        <a href="https://cdn.ablago.app/en/#neue-post-ablegen/play"><svg aria-hidden="true"><use href="#s-spiel"/></svg><span><b>File new post</b><span>A garage invoice comes in and finds its folder.</span></span></a>
+        <a href="https://cdn.ablago.app/en/#zu-erledigen/play"><svg aria-hidden="true"><use href="#s-spiel"/></svg><span><b>Work through your to-dos</b><span>Go through once, and what is done disappears.</span></span></a>
       </div>
-      <div class="knoepfe"><a class="knopf neben" href="https://cdn.ablago.app/en/">See all videos</a></div>
+      <p class="klein">Pictures and videos show made-up sample data. <a href="https://cdn.ablago.app/en/">All videos</a> · <a href="https://help.ablago.app/benutzer/aktuell/en/kann/">Everything Ablago can do</a></p>
     </div>
   </section>
 
-  <section aria-labelledby="mappen-titel">
+  <section class="feld loslassen" aria-labelledby="t-loslassen">
     <div class="innen">
-      <div class="kopfzeile">
-        <p class="vorspann">Folders, not binders</p>
-        <h2 id="mappen-titel">Everything is connected, just like in real life</h2>
-        <p class="leise">Every thing gets a folder: the house, the heating, the service contract, the invoice. Folders point to each other, no document is stored twice. Open the house and you see everything that belongs to it.</p>
+      <h2 id="t-loslassen">Let it go</h2>
+      <p class="dazu">The best part. Once something is safely filed, the paper can often leave the cupboard. Pick something and feed it to the shredder.</p>
+      <div class="wolf-reihe">
+        <div>
+          <ul class="auswahl">
+            <li><button type="button" data-sagt="Gone. Adverts don't need a folder.">Pizza flyer<small>“this week only”, from three weeks ago</small></button></li>
+            <li><button type="button" data-sagt="Gone. The scan stays in your folder.">Bank statement from 2019<small>scanned and filed</small></button></li>
+            <li><button type="button" data-halt data-sagt="Stop! Keep the original. It is in the red binder.">Birth certificate<small>there is only one</small></button></li>
+            <li><button type="button" data-sagt="Gone. That felt really good.">Toaster manual<small>in 14 languages</small></button></li>
+          </ul>
+          <p class="klein">Ablago also remembers where an original is kept, and it never deletes your documents on its own. The manual explains what to keep on paper (for Germany): <a href="https://help.ablago.app/benutzer/aktuell/en/original/">Keep or shred the original?</a></p>
+        </div>
+        <div class="wolf">
+          <div class="schlitz" aria-hidden="true"></div>
+          <div class="maschine"><p role="status">Ready. What can go?</p></div>
+          <div class="reste" aria-hidden="true"></div>
+          <div class="streifen" aria-hidden="true"></div>
+          <div class="korb" aria-hidden="true"></div>
+        </div>
       </div>
-      <div class="mappen">
-        <div class="netz-rahmen"><p class="netz-erklaerung">Each box is a <b>folder</b> (in Ablago: <i lang="de">Mappe</i>). The small label on top is the kind of folder (person, property, contract …), below it its name. The number shows how many documents it holds.</p><svg class="netz" viewBox="0 0 1000 520" role="img" aria-labelledby="netz-titel netz-text">
-<title id="netz-titel">Example: linked folders around the house</title>
-<desc id="netz-text">The folder Our house is linked to the heating, the heating to the maintenance contract, the maintenance contract to the invoice. The buildings insurance concerns the house, Lena is the customer. The invoice comes from Example Heating Co.</desc>
-<path class="v" d="M700 72 C 620 72, 620 190, 600 190"/>
-<path class="v" d="M805 175 L805 104"/>
-<path class="v" d="M805 310 L805 239"/>
-<path class="v" d="M250 330 C 330 330, 330 222, 390 222"/>
-<path class="v bezug" d="M145 310 L145 136"/>
-<path class="v bezug" d="M700 358 C 560 358, 560 392, 520 392"/>
-<text class="vt" x="606" y="140" text-anchor="end">belongs to the property</text>
-<text class="vt" x="815" y="145">for the heating</text>
-<text class="vt" x="815" y="280">for the contract</text>
-<text class="vt" x="338" y="306">concerns</text>
-<text class="vt" x="155" y="238">customer</text>
-<text class="vt" x="560" y="416">from</text>
-<g class="k"><path class="reiter" d="M54 74V66q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="40" y="72" width="210" height="64" rx="12"/><text class="art" x="56" y="96">Person</text><text class="name" x="56" y="120">Lena</text></g>
-<g class="k"><path class="reiter" d="M54 312V304q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="40" y="310" width="210" height="64" rx="12"/><text class="art" x="56" y="334">Contract</text><text class="name" x="56" y="358">Buildings insurance</text></g>
-<g class="k haupt"><path class="reiter" d="M404 192V184q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="390" y="190" width="210" height="64" rx="12"/><text class="art" x="406" y="214">Property</text><text class="name" x="406" y="238">Our house</text></g>
-<g class="k"><path class="reiter" d="M714 42V34q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="700" y="40" width="210" height="64" rx="12"/><text class="art" x="716" y="64">Maintenance</text><text class="name" x="716" y="88">Heating</text></g>
-<g class="k"><path class="reiter" d="M714 177V169q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="700" y="175" width="210" height="64" rx="12"/><text class="art" x="716" y="199">Contract</text><text class="name" x="716" y="223">Maintenance contract</text></g>
-<g class="k"><path class="reiter" d="M714 312V304q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="700" y="310" width="210" height="64" rx="12"/><text class="art" x="716" y="334">Invoice</text><text class="name" x="716" y="358">Maintenance 2026</text></g>
-<g class="k"><path class="reiter" d="M324 362V354q0-4 4-4h44q3 0 5 3l6 9Z"/><rect x="310" y="360" width="210" height="64" rx="12"/><text class="art" x="326" y="384">Organisation</text><text class="name" x="326" y="408">Example Heating Co.</text></g>
-<g class="doc"><rect x="860" y="185" width="40" height="22" rx="6"/><path d="M868 190h7l3 3v9h-10Z" fill="none" stroke="#1A2433" stroke-width="1.6" stroke-linejoin="round"/><text x="883" y="201">2</text></g><g class="doc"><rect x="860" y="320" width="40" height="22" rx="6"/><path d="M868 325h7l3 3v9h-10Z" fill="none" stroke="#1A2433" stroke-width="1.6" stroke-linejoin="round"/><text x="883" y="336">7</text></g><g class="doc"><rect x="200" y="320" width="40" height="22" rx="6"/><path d="M208 325h7l3 3v9h-10Z" fill="none" stroke="#1A2433" stroke-width="1.6" stroke-linejoin="round"/><text x="223" y="336">3</text></g>
-<g class="liste"><path class="v" d="M805 374 L805 392"/><rect x="700" y="392" width="210" height="118" rx="12"/><path d="M716 405h6l3 3v8h-9Z" class="mini"/><text x="732" y="416">Rechnung.pdf</text><path d="M716 425h6l3 3v8h-9Z" class="mini"/><text x="732" y="436">Lieferschein.pdf</text><path d="M716 445h6l3 3v8h-9Z" class="mini"/><text x="732" y="456">Abnahmeprotokoll.pdf</text><path d="M716 465h6l3 3v8h-9Z" class="mini"/><text x="732" y="476">Foto Typenschild.jpg</text><text x="732" y="496" class="mehr">+ 3 weitere</text></g>
-</svg>
-<ul class="baum" aria-label="Beispiel: verbundene Mappen rund um das Haus">
-<li><span><small>Property</small>Our house</span>
-<ul>
-<li><span><small>Maintenance</small>Heating</span>
-<ul><li><span><small>Contract</small>Maintenance contract</span>
-<ul><li><span><small>Invoice · 7 documents</small>Maintenance 2026</span> <span><small>Organisation · from</small>Example Heating Co.</span></li></ul></li></ul></li>
-<li><span><small>Contract</small>Buildings insurance</span>
-<ul><li><span><small>Person · customer</small>Lena</span></li></ul></li>
-</ul></li></ul></div>
-      </div>
-      <p class="hinweis netz-legende">Simplified example. Solid line: belongs to. Dashed: relates to. Orange number: how many documents are in the folder.</p>
     </div>
   </section>
 
-  <section class="band" id="lebenslagen" aria-labelledby="betrifft">
+  <section class="feld vertrag" aria-labelledby="t-vertrag">
     <div class="innen">
-      <div class="kopfzeile">
-        <p class="vorspann">Your everyday life</p>
-        <h2 id="betrifft">What applies to you?</h2>
-        <p class="leise">Tap what is true for you, several if you like. Below you see what Ablago then does for you. Nothing to set up yourself.</p>
-      </div>
-      <div class="chips" role="group" aria-label="Life situations">
-        <button class="chip" type="button" data-lage="miete" aria-pressed="true">I rent my home</button>
-        <button class="chip" type="button" data-lage="auto" aria-pressed="false">I have a car</button>
-        <button class="chip" type="button" data-lage="arbeit" aria-pressed="false">I'm employed</button>
-        <button class="chip" type="button" data-lage="kinder" aria-pressed="false">We have children</button>
-        <button class="chip" type="button" data-lage="haus" aria-pressed="false">We own a house</button>
-        <button class="chip" type="button" data-lage="vermieten" aria-pressed="false">I let property</button>
-        <button class="chip" type="button" data-lage="selbstaendig" aria-pressed="false">I'm self-employed</button>
-        <button class="chip" type="button" data-lage="papier" aria-pressed="false">I have lots of paper</button>
-      </div>
-      <div class="pakete" id="pakete"></div>
-      <p class="hinweis"><span id="pakete-unter" aria-live="polite"></span> If you are curious: the <a href="https://catalog.ablago.app">package catalog</a> (German for now).</p>
+      <h2 id="t-vertrag">The small print, in large print</h2>
+      <ol class="paragrafen">
+        <li><span>§ 1</span><h3>Costs €0.00</h3><p>For good. No subscription. If you like, you can <a href="https://github.com/sponsors/motom001">donate</a>.</p></li>
+        <li><span>§ 2</span><h3>Stays with you</h3><p>Ablago runs on your own device. Documents only go out when you explicitly want them to.</p></li>
+        <li><span>§ 3</span><h3>Doesn't spy on you</h3><p>Ablago sends no usage data, not even anonymously.</p></li>
+        <li><span>§ 4</span><h3>Thinks for itself</h3><p>Ablago works out deadlines and connections on your device. AI on the internet only if you allow it under <a href="https://help.ablago.app/admin/aktuell/en/was-ablago-darf/">What Ablago may do</a>.</p></li>
+        <li><span>§ 5</span><h3>Lets you leave</h3><p>Your data sits in open formats, and you can take everything with you at any time. The <a href="https://github.com/motom001/dms">source code</a> is open too: anyone can read what Ablago does.</p></li>
+        <li><span>§ 6</span><h3>Lasts</h3><p>Updates never change anything behind your back, and your documents will still be readable in 20 years.</p></li>
+      </ol>
+      <div class="unterschrift"><p data-hand="Ablago">Ablago</p><p data-hand="not needed">Your signature</p></div>
     </div>
   </section>
 
-  <section id="startklar" aria-labelledby="start">
-    <div class="innen">
-      <div class="kopfzeile">
-        <p class="vorspann">Ready in minutes</p>
-        <h2 id="start">Three steps to your first folder</h2>
-      </div>
-      <div class="schritte">
-        <div class="schritt"><span class="nr">Step 1</span><h3>Pick a device</h3><p>A network storage box (NAS), a small mini PC or a Raspberry Pi 4 or 5 is enough. What we have tested ourselves is listed under <a href="https://help.ablago.app/installieren/aktuell/plattformen/">“Tested platforms”</a> (German).</p></div>
-        <div class="schritt"><span class="nr">Step 2</span><h3>Install</h3><p>From the app store of your home server (umbrelOS, ZimaOS, CasaOS), with a ready-made template for your NAS or with Docker Compose. Ablago is a single program, there is nothing else to set up.</p></div>
-        <div class="schritt"><span class="nr">Step 3</span><h3>Say what applies to you</h3><p>The setup assistant asks what you use Ablago for and suggests the matching packages. One button, done.</p></div>
-      </div>
-      <div class="ausprobieren"><p><strong>Just want to look around first?</strong> The setup assistant can create an <a href="https://help.ablago.app/admin/aktuell/en/beispielablage/">example archive</a>: a made-up family with contracts, invoices, deadlines and post. One click removes it again, your own documents stay.</p></div>
-      <div class="knoepfe"><a class="knopf haupt" href="https://help.ablago.app/installieren/aktuell/">Installation guide</a></div>
-      <p class="hinweis">The Windows programs of Ablago are not signed yet; until then Windows warns about an unknown publisher when you install them. Who will sign them and how is described in the <a href="code-signing.html">Code signing policy</a>.</p>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="worum">
-    <div class="innen">
-      <div class="kopfzeile">
-        <p class="vorspann">What you can rely on</p>
-        <h2 id="worum">Your archive, entirely in your hands</h2>
-      </div>
-      <div class="versprechen">
-        <div class="vp"><div class="symbol"><svg aria-hidden="true"><use href="#i-schloss"/></svg></div><div><h3>Stays with you</h3><p>Ablago runs on your device. Documents only go out when you explicitly want them to.</p></div></div>
-        <div class="vp"><div class="symbol"><svg aria-hidden="true"><use href="#i-funke"/></svg></div><div><h3>Thinks ahead, no outside services</h3><p>Ablago works out deadlines and connections itself. AI on the internet only if you allow it under <a href="https://help.ablago.app/admin/aktuell/en/was-ablago-darf/">What Ablago may do</a>.</p></div></div>
-        <div class="vp"><div class="symbol"><svg aria-hidden="true"><use href="#i-blitz"/></svg></div><div><h3>Fast on small hardware</h3><p>Set up in minutes, quick even on a Raspberry Pi.</p></div></div>
-        <div class="vp"><div class="symbol"><svg aria-hidden="true"><use href="#i-herz"/></svg></div><div><h3>No subscription, no data collection</h3><p>Free for good. Ablago sends no usage data, not even anonymously.</p></div></div>
-        <div class="vp"><div class="symbol"><svg aria-hidden="true"><use href="#i-technik"/></svg></div><div><h3>Open</h3><p>The source code is open (open source, Apache-2.0). Your data sits in open formats, and other programs can work with it through an open interface. You can take everything with you at any time.</p></div></div>
-        <div class="vp"><div class="symbol"><svg aria-hidden="true"><use href="#i-uhr"/></svg></div><div><h3>Reliable for the long run</h3><p>Updates never change anything behind your back, and your documents stay readable for 20 years and more.</p></div></div>
-      </div>
-      <div class="extra">
-        <div class="knoepfe" style="margin-top:0"><a class="knopf haupt" href="https://github.com/sponsors/motom001"><svg aria-hidden="true" width="18" height="18" style="vertical-align:-3px;margin-right:6px"><use href="#i-herz"/></svg>Donate</a><a class="knopf neben" href="https://github.com/motom001/dms">Contribute on GitHub</a></div>
-        <p>Donations are voluntary and go through GitHub Sponsors. Ablago stays free.</p>
+  <section class="feld schluss" id="startklar" aria-labelledby="start">
+    <div class="innen schluss-reihe">
+      <p class="akrostichon"><span><b>A</b>ll</span><span><b>B</b>ills,</span><span><b>L</b>etters</span><span><b>A</b>nd</span><span><b>G</b>uarantees</span><span><b>O</b>rganized</span></p>
+      <div class="laufzettel">
+        <h2 id="start">Checklist to your first folder</h2>
+        <ol>
+          <li><svg aria-hidden="true"><use href="#s-kasten"/></svg><div><h3>Pick a device</h3><p>A network storage box (NAS), a mini PC or a Raspberry Pi 4 or 5 is enough. <a href="https://help.ablago.app/installieren/aktuell/plattformen/">Tested platforms</a> (German)</p></div></li>
+          <li><svg aria-hidden="true"><use href="#s-kasten"/></svg><div><h3>Install</h3><p>From the app store of your home server (umbrelOS, ZimaOS, CasaOS), with a template for your NAS or with Docker Compose.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#s-kasten"/></svg><div><h3>Say what applies to you</h3><p>Renting, car, children: the setup assistant fetches the matching folders.</p></div></li>
+        </ol>
+        <a class="knopf dunkel" href="https://help.ablago.app/installieren/aktuell/en/">Installation guide</a>
+        <p class="klein">Just want to look around first? The assistant can create an <a href="https://help.ablago.app/admin/aktuell/en/beispielablage/">example archive</a> with a made-up family. One click removes it again.</p>
+        <p class="klein">The Windows programs are not signed yet, so Windows warns about an unknown publisher when you install them. More in the <a href="code-signing.html">Code signing policy</a>.</p>
       </div>
     </div>
   </section>
@@ -543,34 +312,6 @@ button.bereich[aria-pressed="true"]{background:var(--akzent);color:#1d1406;text-
 <!-- fuss:ende -->
 
 <script>
-(function(){
-  var zeilen=[
-    "<b>A</b>rchive, <b>B</b>reathe, <b>L</b>et go – <b>A</b>ll <b>G</b>ets <b>O</b>rganized",
-    "<b>A</b>lways <b>B</b>acked-up, <b>L</b>ocal, <b>A</b>ccessible, <b>G</b>uarded, <b>O</b>pen",
-    "<b>A</b>ll <b>B</b>ills &amp; <b>L</b>etters – <b>A</b>utomatically <b>G</b>etting <b>O</b>rganized",
-    "<b>A</b>uto, <b>B</b>ank, <b>L</b>ease – <b>A</b>ll <b>G</b>ently <b>O</b>rganized",
-    "<b>A</b>blago <b>B</b>rings <b>L</b>asting <b>A</b>nd <b>G</b>entle <b>O</b>rder",
-    "<b>A</b>lways <b>B</b>y your side – <b>L</b>ocal, <b>A</b>ccessible, <b>G</b>uarded, <b>O</b>pen",
-    "<b>A</b>ll <b>B</b>usiness <b>L</b>etters – <b>A</b>rchived, <b>G</b>uarded, <b>O</b>rganized",
-    "<b>A</b>ll <b>B</b>ills <b>L</b>and <b>A</b>t a <b>G</b>lance, <b>O</b>rganized"
-  ];
-  var el=document.getElementById('akronym'), knopf=document.getElementById('pause');
-  var rest=zeilen.slice(1).sort(function(){return Math.random()-.5}), i=0, an=true, zeigt=false, timer;
-  var ruhig=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function weiter(){
-    if(!an||zeigt||document.hidden)return;
-    if(i>=rest.length){rest=zeilen.slice().sort(function(){return Math.random()-.5});i=0}
-    el.classList.add('weg');
-    setTimeout(function(){el.innerHTML=rest[i++];el.classList.remove('weg')},900);
-  }
-  function setzeKnopf(){knopf.innerHTML='<svg aria-hidden="true"><use href="#'+(an?'i-pause':'i-play')+'"/></svg>';knopf.setAttribute('aria-label',an?'Pause motion':'Resume motion')}
-  if(ruhig){knopf.hidden=true}else{timer=setInterval(weiter,7000)}
-  knopf.addEventListener('click',function(){an=!an;setzeKnopf();document.body.classList.toggle('ruhe',!an)});
-  el.addEventListener('mouseenter',function(){zeigt=true});
-  el.addEventListener('mouseleave',function(){zeigt=false});
-  el.addEventListener('click',function(){zeigt=!zeigt});
-
-  var I=function(n){return '<svg aria-hidden="true"><use href="#i-'+n+'"/></svg>'};
   /* pakete:anfang */
   var pakete={
     miete:["Household","Contracts","Invoices and orders"],
@@ -583,25 +324,22 @@ button.bereich[aria-pressed="true"]{background:var(--akzent);color:#1d1406;text-
     papier:["Text recognition","Separator sheet","Blank pages"]
   };
   /* pakete:ende */
-  /* Lebenslagen: was Ablago in jeder Lage tut (Text von Hand). Die Pakete darunter schreibt werkzeuge/aktualisieren.py. */
-  var lagen={"miete": [["haus", "Tenancy and service charges", "Tenancy agreement, rent increases and service charge statements in one place. Last year's back payment is found in seconds."], ["dokument", "Contracts and insurance", "Phone, electricity, contents insurance: Ablago works out the notice deadline and reminds you in good time."], ["haken", "Warranty and receipt", "The washing machine receipt is filed before it fades. Ablago speaks up before the warranty ends."]], "auto": [["auto", "Never miss the inspection", "Ablago knows when the vehicle inspection is due and reminds you in good time."], ["dokument", "Everything about the car", "Registration, insurance and garage invoices are attached to the car."], ["text", "Inspection report by QR code", "Ablago reads the code on the inspection report and fetches the report at the push of a button."]], "arbeit": [["betrieb", "Work in one place", "Employment contract, payslips and company pension in one folder."], ["archiv", "For your tax return", "Tax certificates, donation receipts and annual bank statements land in the right tax year."], ["haken", "Sick notes and check-ups", "Sick notes and appointments with the company doctor are filed and quick to find."]], "kinder": [["dokument", "Certificates at hand", "Birth certificate, ID cards and school certificates are there when an office asks."], ["glocke", "Notices with deadlines", "When a notice arrives, for child benefit for example, Ablago keeps track of the objection deadline."], ["haken", "Health records", "Doctor's letters, check-up booklet and vaccinations for each child in their folder."]], "haus": [["sonne", "Servicing on time", "Heating, chimney and smoke alarms: Ablago reminds you before the next service is due."], ["archiv", "Meter readings", "Record electricity, gas and water and see consumption over the years."], ["dokument", "Tradespeople and warranties", "Invoices and warranties are attached to the house and the heating they belong to."]], "vermieten": [["schluessel", "Service charges per flat", "Service charge statements per flat, with the deadline for each statement."], ["dokument", "Tenancies and deadlines", "Rent increases and notice: Ablago works out the deadlines."], ["archiv", "Expenses per property", "Assign invoices to the flat they were for."]], "selbstaendig": [["dokument", "Invoices under control", "Incoming and outgoing, with open, paid and overdue, VAT split by rate."], ["betrieb", "Booked right away", "Cost centres and ledger accounts, so bookkeeping knows where an invoice belongs."], ["archiv", "An archive for years", "A PDF/A archive copy of every receipt, readable for many years."]], "papier": [["text", "Whole piles at once", "Scan letters in one go; separator sheets split them into single posts."], ["dokument", "Blank backs recognised", "When scanning both sides, Ablago marks blank pages."], ["text", "Search scanned text", "Ablago reads the text on every scan, so you find every word again."]]};
-  var T={"leer": "Tap what applies to you above – several if you like.", "vor": "For this the setup assistant suggests the packages ", "und": " and ", "nach": ". You don't need to know them."};
-  var box=document.getElementById('pakete'), unter=document.getElementById('pakete-unter');
-  function E(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
-  function zeige(){
-    var an=[].slice.call(document.querySelectorAll('.chip[aria-pressed="true"]')).map(function(c){return c.dataset.lage});
-    var karten=[],namen=[];
-    an.forEach(function(l){var kn=document.querySelector('.chip[data-lage="'+l+'"]').textContent;
-      lagen[l].forEach(function(p){karten.push('<div class="paket"><div class="ic">'+I(p[0])+'</div><div><p class="lage">'+E(kn)+'</p><h3>'+E(p[1])+'</h3><p>'+E(p[2])+'</p></div></div>')});
-      pakete[l].forEach(function(n){if(namen.indexOf(n)<0)namen.push(n)})});
-    box.innerHTML=karten.join('');
-    if(!namen.length){unter.textContent=T.leer;return}
-    var liste=namen.length>1?namen.slice(0,-1).join(', ')+T.und+namen[namen.length-1]:namen[0];
-    unter.textContent=T.vor+liste+T.nach;
-  }
-  document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true');zeige()})});
-  zeige();
-})();
+  var TEXT={
+    aufraeumen:"Tidy this up", nochmal:"Mess it up again",
+    gefunden:"30\u00a0September. There it is.", selbst:"You found it! Well done.",
+    abgelegt:"Filed. Ablago will remember the rest.",
+    vor:"For this the setup assistant suggests the packages ", und:" and ", nach:". You don't need to know them.",
+    ruhe:"Nothing to do.",
+    quartal:["Stay in, make some tea.","Go outside, the trees are in bloom.","Get yourself an ice cream.","Go and fly a kite."],
+    termine:[
+      ["02-15","03-31","The car needs its inspection.","It is due in March. The last report is attached."],
+      ["05-10","05-24","Time to service the heating.","The yearly check is coming up. The engineer's number is in the folder."],
+      ["08-31","09-30","Cancel the electricity contract?","Notice ends on 30 September. There is still time for a better rate."],
+      ["11-20","12-14","Is the washing machine still spinning?","The warranty ends on 14 December. The receipt is ready, and still legible."]
+    ],
+    laeuft:"Rrrrrrrrrrt …"
+  };
 </script>
+<script src="../start.js"></script>
 </body>
 </html>

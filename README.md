@@ -10,7 +10,7 @@ Quellcode der Startseite von **Ablago**, der Dokumentenablage für zu Hause und 
 ## Grundsätze
 
 - **Statisches HTML**, ohne Baustufe und ohne Abhängigkeiten. `index.html` lässt sich direkt im Browser öffnen.
-- **Keine Cookies, kein Tracking, keine Statistik.** Die Seite lädt nichts von anderen Anbietern: Die Bildschirmfotos kommen aus dem Handbuch (help.ablago.app, ebenfalls GitHub Pages), alle anderen Bilder liegen hier im Repository, Schriften kommen vom Gerät der Besucher.
+- **Keine Cookies, kein Tracking, keine Statistik.** Die Seite lädt nichts von anderen Anbietern: Die Bildschirmfotos kommen aus dem Handbuch (help.ablago.app, ebenfalls GitHub Pages), alle anderen Bilder liegen hier im Repository, die Schriften unter `schriften/`.
 - **GitHub Pages** verarbeitet als Betreiber beim Aufruf technisch notwendige Daten wie die IP-Adresse. Darauf weist die Seite offen hin.
 - **Barrierefrei:** guter Kontrast, Bedienung per Tastatur, „Bewegung reduzieren“ wird beachtet.
 - **Hell und dunkel** nach der Einstellung des Geräts.
@@ -21,6 +21,8 @@ Quellcode der Startseite von **Ablago**, der Dokumentenablage für zu Hause und 
 |---|---|
 | `index.html` | Startseite (Deutsch) |
 | `en/index.html` | Startseite (Englisch) |
+| `start.css`, `start.js` | Gestaltung und Verhalten beider Startseiten; alle Texte stehen in den Seiten selbst |
+| `schriften/` | Schriften der Startseiten mit ihren Lizenzen (alle SIL Open Font License 1.1) |
 | `impressum.html`, `datenschutz.html`, `code-signatur.html` | Impressum, Datenschutz und Code-Signatur (Deutsch) |
 | `en/legal-notice.html`, `en/privacy.html`, `en/code-signing.html` | dieselben Seiten auf Englisch |
 | `unterseite.css` | Gestaltung der Unterseiten: eine Textspalte zwischen Kopf und Fuß |
@@ -32,6 +34,12 @@ Quellcode der Startseite von **Ablago**, der Dokumentenablage für zu Hause und 
 | `bilder/verzeichnisse/` | Abzeichen der Verzeichnisse, die Ablago führen (Zeile „Zu finden bei“ ganz unten); hier gespeichert, damit nichts von anderen Anbietern geladen wird |
 | `werkzeuge/aktualisieren.py` | Schreibt zu jeder Lebenslage („Ich habe ein Auto“) die Namen der passenden Pakete aus dem Paketkatalog in beide Startseiten (nach neuen oder umbenannten Paketen einmal laufen lassen) |
 | `marke/` | **Logo und Farben für alle Repositories** – Dateien, Regeln und Rechte, siehe [marke/README.md](marke/README.md) |
+
+## Die Idee der Startseite
+
+Ein Schreibtisch voller Post. Ein Brief der Stadtwerke wandert durch die ganze Seite: Er liegt im Stapel, wird **abgelegt**, **behalten**, meldet sich übers Jahr und das Papier darf am Ende **losgelassen** werden. Der Brief zeigt denselben Vertrag wie das Bildschirmfoto aus dem Handbuch (Stromvertrag Haus, 98 €, Kündigung bis 30.09.2027). Ändern sich die Beispieldaten dort, bitte den Brief anpassen.
+
+Die Farben sind das Blau und der Bernstein aus dem Logo und die Farben von Durchschlagpapier. Papier bleibt auch im Dunkeln hell.
 
 ## Kopf und Fuß für alle Seiten
 

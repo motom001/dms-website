@@ -3,7 +3,7 @@
 Hält die Startseite auf dem Stand von Ablago – ohne Baustufe für die Seite selbst.
 
 **Lebenslagen** („Was trifft auf dich zu?“): Die Seite spricht in Lebenslagen („Ich habe ein Auto“), nicht in
-Paketen. Was Ablago in jeder Lage tut, steht als Text in index.html und en/index.html (`var lagen`). Darunter
+Paketen. Was Ablago in jeder Lage tut, steht als Text in index.html und en/index.html (die Mappen mit `data-lage`). Darunter
 nennt ein Nebensatz die Pakete, die der Einrichtungsassistent dafür holt. Welche das sind, steht unten in LAGEN;
 die Namen kommen aus dem Paketkatalog (`katalog.json`), auf Englisch aus EN, bis der Katalog selbst Englisch kann.
 Das Ergebnis steht zwischen `/* pakete:anfang */` und `/* pakete:ende */` in index.html und en/index.html.
@@ -27,7 +27,7 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 KATALOG = 'https://catalog.ablago.app/katalog.json'
 
-# Lebenslage → Paket-Ids, die der Einrichtungsassistent dafür holt. Die Lagen müssen zu `var lagen` in den Seiten passen.
+# Lebenslage → Paket-Ids, die der Einrichtungsassistent dafür holt. Die Lagen müssen zu `data-lage` in den Seiten passen.
 LAGEN = {
     'miete': ['haushalt', 'vertraege', 'rechnung_bestellung'],
     'auto': ['fahrzeuge', 'fahrzeuge.kba', 'barcodes'],
