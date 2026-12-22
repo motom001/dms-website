@@ -12,21 +12,26 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="rahmen.css">
 <link rel="stylesheet" href="unterseite.css">
 </head>
 <body>
-<nav aria-label="Hauptnavigation">
-  <div class="innen">
-    <a class="marke" href="./"><svg width="34" height="34" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="21" fill="var(--kachel)"/><path d="M12 60H28c4 8 11 12 20 12s16-4 20-12H84v16a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6Z" fill="#FFFFFF"/><g transform="rotate(-12 48 32)"><rect x="33" y="12" width="30" height="40" rx="4" fill="#E8A33D"/></g></svg>Ablago</a>
-    <div class="navlinks">
-      <a href="./#startklar" class="optional">Installieren</a>
-      <a href="https://help.ablago.app">Hilfe</a>
-      <a href="https://catalog.ablago.app">Katalog</a>
-      <a href="https://github.com/motom001/dms" class="optional">GitHub</a>
-      <div class="sprache" role="group" aria-label="Sprache"><span aria-current="true">DE</span><a href="en/legal-notice.html" hreflang="en" lang="en" title="English">EN</a></div>
-    </div>
-  </div>
-</nav>
+<!-- kopf:anfang (werkzeuge/rahmen.py) -->
+<header class="ar-kopf ar-fest" lang="de">
+  <nav class="ar-innen" aria-label="Ablago-Seiten">
+    <a class="ar-marke" href="./"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="21"/><path d="M12 60H28c4 8 11 12 20 12s16-4 20-12H84v16a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6Z" fill="#FFFFFF"/><g transform="rotate(-12 48 32)"><rect x="33" y="12" width="30" height="40" rx="4" fill="#E8A33D"/></g></svg><span>Ablago</span></a>
+    <ul class="ar-links">
+      <li><a href="./" aria-current="true">Webseite</a></li>
+      <li><a href="https://help.ablago.app/installieren/aktuell/">Installieren</a></li>
+      <li><a href="https://help.ablago.app/">Hilfe</a></li>
+      <li><a href="https://cdn.ablago.app/">Videos</a></li>
+      <li><a href="https://catalog.ablago.app/">Katalog</a></li>
+      <li><a href="https://github.com/motom001/dms">GitHub</a></li>
+    </ul>
+    <div class="ar-sprache" role="group" aria-label="Sprache"><span aria-current="true">DE</span><a href="en/legal-notice.html" hreflang="en" lang="en" title="English">EN</a></div>
+  </nav>
+</header>
+<!-- kopf:ende -->
 
 <main class="innen text">
 <h1>Impressum</h1>
@@ -43,16 +48,17 @@
 <p class="leise"><a href="en/legal-notice.html" hreflang="en" lang="en">Legal notice in English</a></p>
 </main>
 
-<footer>
-  <div class="innen">
-    <div>
-      <a class="marke" href="./" style="font-size:18px"><svg width="28" height="28" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="21" fill="var(--kachel)"/><path d="M12 60H28c4 8 11 12 20 12s16-4 20-12H84v16a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6Z" fill="#FFFFFF"/><g transform="rotate(-12 48 32)"><rect x="33" y="12" width="30" height="40" rx="4" fill="#E8A33D"/></g></svg>Ablago</a>
-      <p style="margin-top:10px">Dokumentenablage für zu Hause und kleine Betriebe.</p>
+<!-- fuss:anfang (werkzeuge/rahmen.py) -->
+<footer class="ar-fuss" lang="de">
+  <div class="ar-innen">
+    <div class="ar-spalten">
+      <div><a class="ar-marke" href="./"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="21"/><path d="M12 60H28c4 8 11 12 20 12s16-4 20-12H84v16a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6Z" fill="#FFFFFF"/><g transform="rotate(-12 48 32)"><rect x="33" y="12" width="30" height="40" rx="4" fill="#E8A33D"/></g></svg><span>Ablago</span></a><p>Dokumentenablage für zu Hause und kleine Betriebe.</p></div>
+      <div><h2>Ablago</h2><ul><li><a href="https://help.ablago.app/">Hilfe und Handbuch</a></li><li><a href="https://cdn.ablago.app/">Videos</a></li><li><a href="https://catalog.ablago.app/">Paketkatalog</a></li><li><a href="https://github.com/motom001/dms">Quellcode</a></li><li><a href="https://github.com/sponsors/motom001">Spenden</a></li></ul></div>
+      <div><h2>Kontakt</h2><ul><li class="ar-adresse"><a href="mailto:kontakt@ablago.app">kontakt@ablago.app</a></li><li>Sicherheitslücke melden:</li><li class="ar-adresse"><a href="mailto:security@ablago.app">security@ablago.app</a></li></ul></div>
+      <div><h2>Rechtliches</h2><ul><li><a href="impressum.html" aria-current="page">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="code-signatur.html">Code-Signatur</a></li><li>Code: Apache-2.0</li></ul></div>
     </div>
-    <div><h3>Ablago</h3><ul><li><a href="https://help.ablago.app">Hilfe und Handbuch</a></li><li><a href="https://catalog.ablago.app">Paketkatalog</a></li><li><a href="https://github.com/motom001/dms">Quellcode</a></li><li><a href="https://github.com/sponsors/motom001">Spenden</a></li></ul></div>
-    <div><h3>Kontakt</h3><ul><li class="adresse"><a href="mailto:kontakt@ablago.app">kontakt@ablago.app</a></li><li>Sicherheitslücke melden:</li><li class="adresse"><a href="mailto:security@ablago.app">security@ablago.app</a></li></ul></div>
-    <div><h3>Rechtliches</h3><ul><li><a href="impressum.html" aria-current="page">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="code-signatur.html">Code-Signatur</a></li><li>Code: Apache-2.0</li></ul></div>
   </div>
 </footer>
+<!-- fuss:ende -->
 </body>
 </html>
