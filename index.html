@@ -17,6 +17,7 @@
 <link rel="alternate" hreflang="de" href="https://ablago.app/">
 <link rel="alternate" hreflang="en" href="https://ablago.app/en/">
 <link rel="alternate" hreflang="x-default" href="https://ablago.app/">
+<link rel="stylesheet" href="rahmen.css">
 <style>
 /* Layout: ruhige, helle Seite; eine breite Spalte (max. 1120px), Abschnitte als Bänder. Kopfband wie auf der Hilfeseite
    (dms-grundlagen: Blau mit Bernsteinkante), darin ein kleiner Ablauf „Post kommt – du bestätigst – Ablago erinnert“.
@@ -52,19 +53,6 @@ p{margin:0}
 section{padding-block:72px}
 .band{background:var(--band)}
 .kopfzeile{display:flex;flex-direction:column;gap:10px;max-width:680px;margin-bottom:36px}
-
-/* Navigation */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--grund)}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--grund) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--linie)}
-nav .innen{display:flex;align-items:center;gap:20px;padding-block:12px;flex-wrap:wrap}
-.marke{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:700;font-size:21px}
-.marke svg{flex:none}
-.navlinks{display:flex;gap:20px;margin-left:auto;align-items:center;flex-wrap:wrap;font-size:16px}
-.navlinks a{text-decoration:none;color:var(--text-leise)}
-.navlinks a:hover{color:var(--blau)}
-.sprache{display:flex;border:1px solid var(--linie);border-radius:999px;overflow:hidden;font-size:14px}
-.sprache span,.sprache a{padding:3px 10px}
-.sprache span{background:var(--blau);color:var(--grund);font-weight:700}
 
 /* Lebenslagen */
 .chips{display:flex;flex-wrap:wrap;gap:10px}
@@ -120,16 +108,6 @@ nav .innen{display:flex;align-items:center;gap:20px;padding-block:12px;flex-wrap
 .baum > li > span{background:var(--kachel);color:var(--auf-kachel);border-color:var(--kachel)}
 .baum > li > span small{color:var(--auf-kachel);opacity:.8}
 @media (max-width:900px){.mappen-text{grid-template-columns:1fr}.netz{display:none}.netz-legende{display:none}.baum{display:block}.netz-rahmen{padding:16px}}
-
-/* Fuß */
-footer{border-top:1px solid var(--linie);padding-block:40px;font-size:15px;color:var(--text-leise)}
-footer .innen{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
-footer h3{font-size:15px;color:var(--text);margin-bottom:8px}
-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-footer a{color:var(--text-leise)}
-.adresse{font-family:var(--schrift-zahl);font-size:14px;user-select:all}
-
-
 
 /* Kopfband */
 .held{padding-block:28px 8px}
@@ -198,11 +176,9 @@ body.ruhe .ablauf *,body.ruhe .akronym-text{animation-play-state:paused}
   .alltag,.versprechen,.schritte{grid-template-columns:1fr}
   .einblick{grid-template-columns:1fr 1fr}
   .einblick a:first-child{grid-column:1/-1}
-  footer .innen{grid-template-columns:1fr 1fr}
-  .navlinks{gap:14px;font-size:15px}
   section{padding-block:52px}
 }
-@media (max-width:520px){.navlinks a.optional{display:none} footer .innen{grid-template-columns:1fr} .einblick{grid-template-columns:1fr} .einblick a:last-child{max-width:240px;justify-self:center}}
+@media (max-width:520px){.einblick{grid-template-columns:1fr} .einblick a:last-child{max-width:240px;justify-self:center}}
 @media (prefers-reduced-motion:reduce){.ablauf *{animation:none!important}.akronym-text{transition:none}}
 .paket>div:last-child{min-width:0;hyphens:auto;overflow-wrap:break-word}
 .paket .lage{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--akzent-text);margin:0 0 2px}
@@ -227,20 +203,29 @@ button.bereich[aria-pressed="true"]{background:var(--akzent);color:#1d1406;text-
 @media (prefers-reduced-motion:reduce){.einblick-rahmen{transition:none}}
 @media (prefers-color-scheme:dark){.einblick-rahmen{box-shadow:inset 0 0 0 2px var(--flaeche),0 0 0 4px var(--akzent),0 0 0 9999px rgba(0,0,0,.62)}}
 .einblick-klein{display:grid;grid-template-columns:3fr 1fr;gap:16px;margin-top:16px;align-items:start}
-footer .verzeichnisse{margin-top:28px;padding-top:20px;border-top:1px solid var(--linie);display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
-footer .verzeichnisse h3{margin:0}
-footer .verzeichnisse ul{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 20px}
-footer .verzeichnisse img{display:block;height:22px;width:auto}
+.verzeichnisse{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:16px}
+.verzeichnisse span{font-weight:700;color:var(--text)}
+.verzeichnisse img{display:block;height:22px;width:auto}
 .kopfband .vorteile{color:#fff;font-weight:600}
 .kopfband .vorteile li::before{color:var(--akzent)}
 .einblick-text{margin-top:28px}
 @media (max-width:900px){.einblick-klein{grid-template-columns:1fr}}
+
+/* Videos: Karten, die zur Videoseite führen; von dort wird nichts geladen */
+.videos-text{margin:44px 0 20px}
+.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.video{display:flex;gap:14px;align-items:flex-start;background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r);padding:20px;color:var(--text);text-decoration:none}
+.video:hover{border-color:var(--blau)}
+.video-knopf{flex:none;width:44px;height:44px;border-radius:50%;background:var(--akzent);color:#2a1d06;display:grid;place-items:center}
+.video-knopf svg{width:18px;height:18px;margin-left:2px}
+.video-text{display:block;color:var(--text-leise);font-size:15px;margin-top:4px}
+.video-an{display:block;color:var(--blau);font-size:15px;font-weight:700;margin-top:10px}
+@media (max-width:900px){.videos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
-<symbol id="zeichen" viewBox="0 0 96 96"><path d="M12 60H28c4 8 11 12 20 12s16-4 20-12H84v16a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6Z" fill="currentColor"/><g transform="rotate(-12 48 32)"><rect x="33" y="12" width="30" height="40" rx="4" fill="#E8A33D"/></g></symbol>
 <symbol id="i-haus" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-betrieb" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
 <symbol id="i-technik" viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -263,18 +248,22 @@ footer .verzeichnisse img{display:block;height:22px;width:auto}
 <symbol id="i-uhr" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </defs>
 </svg>
-<nav aria-label="Hauptnavigation">
-  <div class="innen">
-    <a class="marke" href="#oben"><svg width="34" height="34" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="21" fill="var(--kachel)"/><use href="#zeichen" style="color:#FFFFFF"/></svg>Ablago</a>
-    <div class="navlinks">
-      <a href="#startklar" class="optional">Installieren</a>
-      <a href="https://help.ablago.app">Hilfe</a>
-      <a href="https://catalog.ablago.app">Katalog</a>
-      <a href="https://github.com/motom001/dms" class="optional">GitHub</a>
-      <div class="sprache" role="group" aria-label="Sprache"><span aria-current="true">DE</span><a href="en/" hreflang="en" lang="en" title="English">EN</a></div>
-    </div>
-  </div>
-</nav>
+<!-- kopf:anfang (werkzeuge/rahmen.py) -->
+<header class="ar-kopf ar-fest" lang="de">
+  <nav class="ar-innen" aria-label="Ablago-Seiten">
+    <a class="ar-marke" href="#oben"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="21"/><path d="M12 60H28c4 8 11 12 20 12s16-4 20-12H84v16a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6Z" fill="#FFFFFF"/><g transform="rotate(-12 48 32)"><rect x="33" y="12" width="30" height="40" rx="4" fill="#E8A33D"/></g></svg><span>Ablago</span></a>
+    <ul class="ar-links">
+      <li><a href="#oben" aria-current="true">Webseite</a></li>
+      <li><a href="https://help.ablago.app/installieren/aktuell/">Installieren</a></li>
+      <li><a href="https://help.ablago.app/">Hilfe</a></li>
+      <li><a href="https://cdn.ablago.app/">Videos</a></li>
+      <li><a href="https://catalog.ablago.app/">Katalog</a></li>
+      <li><a href="https://github.com/motom001/dms">GitHub</a></li>
+    </ul>
+    <div class="ar-sprache" role="group" aria-label="Sprache"><span aria-current="true">DE</span><a href="en/" hreflang="en" lang="en" title="English">EN</a></div>
+  </nav>
+</header>
+<!-- kopf:ende -->
 
 <main id="oben">
   <section class="held">
@@ -357,6 +346,15 @@ footer .verzeichnisse img{display:block;height:22px;width:auto}
         <article class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#i-haken"/></svg></div><h3>Ablago schlägt vor</h3><p>Es liest den Brief und schlägt die passende Mappe vor, mit Betrag und Datum. Du prüfst kurz und bestätigst.</p></article>
         <article class="karte"><div class="symbol"><svg aria-hidden="true"><use href="#i-glocke"/></svg></div><h3>Ablago erinnert dich</h3><p>Kündigungsfristen, die Hauptuntersuchung fürs Auto, Garantien und Wartungen stehen unter <b>Zu erledigen</b>. Du erfährst es rechtzeitig.</p></article>
       </div>
+    </div>
+  </section>
+
+  <section class="band" id="ansehen" aria-labelledby="ansehen-titel">
+    <div class="innen">
+      <div class="kopfzeile">
+        <p class="vorspann">Zum Anschauen</p>
+        <h2 id="ansehen-titel">So sieht es aus</h2>
+      </div>
       <div class="kopfzeile einblick-text">
         <p class="leise">Am Computer liegt alles nebeneinander: <span data-bereich="links">links wählst du</span>, <span data-bereich="mitte">in der Mitte siehst du die Liste</span>, <span data-bereich="rechts">rechts bearbeitest du</span>. Am Handy steht alles untereinander. Die Oberfläche passt sich deinem Gerät an – nicht du dich der Oberfläche.</p>
       </div>
@@ -409,10 +407,17 @@ footer .verzeichnisse img{display:block;height:22px;width:auto}
       })();
       </script>
       <p class="hinweis">Bildschirmfotos mit Beispieldaten, ein Klick zeigt sie groß. Alles auf einer Seite: <a href="https://help.ablago.app/benutzer/aktuell/kann/">Was Ablago kann</a>.</p>
+      <div class="kopfzeile videos-text"><h3>In kurzen Videos</h3><p class="leise">Kurz, ohne Tracking und ohne Cookies. Sie liegen auf unserem eigenen Webspace und zeigen immer die aktuelle Version.</p></div>
+      <div class="videos">
+        <a class="video" href="https://cdn.ablago.app/#einrichten/play"><span class="video-knopf"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span><b>Ablago einrichten</b><span class="video-text">Vom ersten Aufruf bis zur fertigen Ablage: Name, dein Konto und die Pakete, die zu dir passen.</span><span class="video-an">Video ansehen</span></span></a>
+        <a class="video" href="https://cdn.ablago.app/#neue-post-ablegen/play"><span class="video-knopf"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span><b>Neue Post ablegen</b><span class="video-text">Eine Werkstattrechnung kommt rein. Ablago schlägt die Art vor, du prüfst die Angaben und legst die Mappe an.</span><span class="video-an">Video ansehen</span></span></a>
+        <a class="video" href="https://cdn.ablago.app/#zu-erledigen/play"><span class="video-knopf"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span><b>Zu erledigen abarbeiten</b><span class="video-text">Aufgaben, Erinnerungen und Post an einer Stelle: einmal durch, und Erledigtes verschwindet.</span><span class="video-an">Video ansehen</span></span></a>
+      </div>
+      <div class="knoepfe"><a class="knopf neben" href="https://cdn.ablago.app/">Alle Videos ansehen</a></div>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="mappen-titel">
+  <section aria-labelledby="mappen-titel">
     <div class="innen">
       <div class="kopfzeile">
         <p class="vorspann">Mappen statt Ordner</p>
@@ -459,7 +464,7 @@ footer .verzeichnisse img{display:block;height:22px;width:auto}
     </div>
   </section>
 
-  <section id="lebenslagen" aria-labelledby="betrifft">
+  <section class="band" id="lebenslagen" aria-labelledby="betrifft">
     <div class="innen">
       <div class="kopfzeile">
         <p class="vorspann">Dein Alltag</p>
@@ -481,7 +486,7 @@ footer .verzeichnisse img{display:block;height:22px;width:auto}
     </div>
   </section>
 
-  <section class="band" id="startklar" aria-labelledby="start">
+  <section id="startklar" aria-labelledby="start">
     <div class="innen">
       <div class="kopfzeile">
         <p class="vorspann">In Minuten startklar</p>
@@ -498,7 +503,7 @@ footer .verzeichnisse img{display:block;height:22px;width:auto}
     </div>
   </section>
 
-  <section aria-labelledby="worum">
+  <section class="band" aria-labelledby="worum">
     <div class="innen">
       <div class="kopfzeile">
         <p class="vorspann">Worauf du dich verlassen kannst</p>
@@ -520,25 +525,22 @@ footer .verzeichnisse img{display:block;height:22px;width:auto}
   </section>
 </main>
 
-<footer>
-  <div class="innen">
-    <div>
-      <a class="marke" href="#oben" style="font-size:18px"><svg width="28" height="28" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="21" fill="var(--kachel)"/><use href="#zeichen" style="color:#FFFFFF"/></svg>Ablago</a>
-      <p style="margin-top:10px">Dokumentenablage für zu Hause und kleine Betriebe.</p>
-      <p style="margin-top:10px">Diese Seite setzt keine Cookies, zählt nicht mit und lädt nichts von anderen Anbietern. Sie liegt bei GitHub Pages; was GitHub dabei verarbeitet, steht unter <a href="datenschutz.html">Datenschutz</a>. <a href="https://github.com/motom001/dms-website">Quellcode der Seite</a>.</p>
+<!-- fuss:anfang (werkzeuge/rahmen.py) -->
+<footer class="ar-fuss" lang="de">
+  <div class="ar-innen">
+    <div class="ar-spalten">
+      <div><a class="ar-marke" href="#oben"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="21"/><path d="M12 60H28c4 8 11 12 20 12s16-4 20-12H84v16a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6Z" fill="#FFFFFF"/><g transform="rotate(-12 48 32)"><rect x="33" y="12" width="30" height="40" rx="4" fill="#E8A33D"/></g></svg><span>Ablago</span></a><p>Dokumentenablage für zu Hause und kleine Betriebe.</p></div>
+      <div><h2>Ablago</h2><ul><li><a href="https://help.ablago.app/">Hilfe und Handbuch</a></li><li><a href="https://cdn.ablago.app/">Videos</a></li><li><a href="https://catalog.ablago.app/">Paketkatalog</a></li><li><a href="https://github.com/motom001/dms">Quellcode</a></li><li><a href="https://github.com/sponsors/motom001">Spenden</a></li></ul></div>
+      <div><h2>Kontakt</h2><ul><li class="ar-adresse"><a href="mailto:kontakt@ablago.app">kontakt@ablago.app</a></li><li>Sicherheitslücke melden:</li><li class="ar-adresse"><a href="mailto:security@ablago.app">security@ablago.app</a></li></ul></div>
+      <div><h2>Rechtliches</h2><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="code-signatur.html">Code-Signatur</a></li><li>Code: Apache-2.0</li></ul></div>
     </div>
-    <div><h3>Ablago</h3><ul><li><a href="https://help.ablago.app">Hilfe und Handbuch</a></li><li><a href="https://catalog.ablago.app">Paketkatalog</a></li><li><a href="https://github.com/motom001/dms">Quellcode</a></li><li><a href="https://github.com/sponsors/motom001">Spenden</a></li></ul></div>
-    <div><h3>Kontakt</h3><ul><li class="adresse"><a href="mailto:kontakt@ablago.app">kontakt@ablago.app</a></li><li>Sicherheitslücke melden:</li><li class="adresse"><a href="mailto:security@ablago.app">security@ablago.app</a></li></ul></div>
-    <div><h3>Rechtliches</h3><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="code-signatur.html">Code-Signatur</a></li><li>Code: Apache-2.0</li></ul></div>
-  </div>
-  <!-- Directories that list Ablago: one <li> per directory, images stored on this site (nothing loads from other providers). -->
-  <div class="innen verzeichnisse">
-    <h3>Zu finden bei</h3>
-    <ul>
-      <li><a href="https://www.opensourcealternatives.to"><img src="bilder/verzeichnisse/opensourcealternatives.svg" alt="As seen on Open Source Alternatives" width="297" height="22" loading="lazy"></a></li>
-    </ul>
+    <div class="ar-zusatz">
+      <p>Diese Seite setzt keine Cookies, zählt nicht mit und lädt nichts von anderen Anbietern. Sie liegt bei GitHub Pages; was GitHub dabei verarbeitet, steht unter <a href="datenschutz.html">Datenschutz</a>. <a href="https://github.com/motom001/dms-website">Quellcode der Seite</a>.</p>
+      <div class="verzeichnisse"><span>Zu finden bei</span> <a href="https://www.opensourcealternatives.to/item/ablago"><img src="bilder/verzeichnisse/opensourcealternatives.svg" alt="As seen on Open Source Alternatives" width="297" height="22" loading="lazy"></a></div>
+    </div>
   </div>
 </footer>
+<!-- fuss:ende -->
 
 <script>
 (function(){

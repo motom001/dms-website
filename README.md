@@ -23,13 +23,28 @@ Quellcode der Startseite von **Ablago**, der Dokumentenablage für zu Hause und 
 | `en/index.html` | Startseite (Englisch) |
 | `impressum.html`, `datenschutz.html`, `code-signatur.html` | Impressum, Datenschutz und Code-Signatur (Deutsch) |
 | `en/legal-notice.html`, `en/privacy.html`, `en/code-signing.html` | dieselben Seiten auf Englisch |
-| `unterseite.css` | Gestaltung der Unterseiten: Kopf und Fuß wie auf der Startseite, dazwischen eine Textspalte |
+| `unterseite.css` | Gestaltung der Unterseiten: eine Textspalte zwischen Kopf und Fuß |
+| `rahmen.css`, `werkzeuge/rahmen.py` | **Gemeinsamer Kopf und Fuß aller Ablago-Seiten**, siehe unten |
+| `404.html` | Seite „nicht gefunden“, Deutsch und Englisch |
 | `.well-known/security.txt` | Kontakt für Sicherheitsmeldungen (RFC 9116) |
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Symbole für Browser und Handy |
 | `bilder/` | Bilder der Startseite |
 | `bilder/verzeichnisse/` | Abzeichen der Verzeichnisse, die Ablago führen (Zeile „Zu finden bei“ ganz unten); hier gespeichert, damit nichts von anderen Anbietern geladen wird |
 | `werkzeuge/aktualisieren.py` | Schreibt zu jeder Lebenslage („Ich habe ein Auto“) die Namen der passenden Pakete aus dem Paketkatalog in beide Startseiten (nach neuen oder umbenannten Paketen einmal laufen lassen) |
 | `marke/` | **Logo und Farben für alle Repositories** – Dateien, Regeln und Rechte, siehe [marke/README.md](marke/README.md) |
+
+## Kopf und Fuß für alle Seiten
+
+Webseite, Hilfe, Videos und Katalog zeigen denselben Kopf und denselben Fuß. Links, Texte und Reihenfolge stehen nur in `werkzeuge/rahmen.py`, die Gestaltung nur in `rahmen.css`. Nach einer Änderung:
+
+```sh
+python3 werkzeuge/rahmen.py                                                          # die Seiten hier
+python3 werkzeuge/rahmen.py --bereich hilfe   --nach ../dms-grundlagen/site/rahmen
+python3 werkzeuge/rahmen.py --bereich katalog --nach ../dms-registry/werkzeuge/rahmen
+python3 werkzeuge/rahmen.py --bereich videos  --nach ../dms/docs/handbuch/videos/seite/rahmen
+```
+
+Mit `--pruefen` vergleicht das Werkzeug nur und meldet Abweichungen. Die Teile in den anderen Repositories sind erzeugt; dort bitte nicht von Hand ändern.
 
 ## Stand
 
