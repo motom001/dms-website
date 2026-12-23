@@ -36,6 +36,7 @@ LAGEN = {
     'haus': ['haus', 'vertraege', 'rechnung_bestellung'],
     'vermieten': ['vermietung', 'vertraege', 'rechnung_bestellung'],
     'selbstaendig': ['rechnung_bestellung', 'kontierung', 'pdfa'],
+    'betrieb': ['rechnung_bestellung', 'kontierung', 'compliance'],
     'papier': ['texterkennung', 'trennblatt', 'leerseiten'],
 }
 
@@ -59,6 +60,7 @@ EN = {
     'finanzen': 'Finances',
     'gesundheit': 'Health',
     'aemter': 'Authorities and papers',
+    'compliance': 'Compliance',
     'bildformate': 'Image formats',
 }
 
