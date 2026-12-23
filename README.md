@@ -22,7 +22,7 @@ Quellcode der Startseite von **Ablago**, der Dokumentenablage für zu Hause und 
 | `index.html` | Startseite (Deutsch) |
 | `en/index.html` | Startseite (Englisch) |
 | `start.css`, `start.js` | Gestaltung und Verhalten beider Startseiten; alle Texte stehen in den Seiten selbst |
-| `schriften/` | Schriften der Startseiten mit ihren Lizenzen (alle SIL Open Font License 1.1) |
+| `schriften/` | Schriften aller Seiten mit ihren Lizenzen (alle SIL Open Font License 1.1) |
 | `impressum.html`, `datenschutz.html`, `code-signatur.html` | Impressum, Datenschutz und Code-Signatur (Deutsch) |
 | `en/legal-notice.html`, `en/privacy.html`, `en/code-signing.html` | dieselben Seiten auf Englisch |
 | `unterseite.css` | Gestaltung der Unterseiten: eine Textspalte zwischen Kopf und Fuß |
@@ -37,7 +37,7 @@ Quellcode der Startseite von **Ablago**, der Dokumentenablage für zu Hause und 
 
 ## Die Idee der Startseite
 
-Ein Schreibtisch voller Post. Ein Brief der Stadtwerke wandert durch die ganze Seite: Er liegt im Stapel, wird **abgelegt**, **behalten**, meldet sich übers Jahr und das Papier darf am Ende **losgelassen** werden. Der Brief zeigt denselben Vertrag wie das Bildschirmfoto aus dem Handbuch (Stromvertrag Haus, 98 €, Kündigung bis 30.09.2027). Ändern sich die Beispieldaten dort, bitte den Brief anpassen.
+Ein Schreibtisch voller Post. Ein Brief der Stadtwerke wandert durch die ganze Seite: Er liegt im Stapel, wird **abgelegt**, **behalten**, meldet sich übers Jahr und das Papier darf am Ende **losgelassen** werden. Der Brief zeigt denselben Vertrag wie das Bildschirmfoto aus dem Handbuch (Stromvertrag, 98 €, Kündigung bis 30.09.2027). Ändern sich die Beispieldaten dort, bitte den Brief anpassen.
 
 Die Farben sind das Blau und der Bernstein aus dem Logo und die Farben von Durchschlagpapier. Papier bleibt auch im Dunkeln hell.
 

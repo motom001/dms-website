@@ -1,5 +1,6 @@
 /* Unterseiten von ablago.app (Datenschutz, Impressum, Code-Signatur, DE und EN): eine schmale Textspalte
    zwischen dem gemeinsamen Kopf und Fuß (rahmen.css). Farben und Schriften sind dieselben wie in index.html. */
+@font-face{font-family:'Source Sans 3';src:url(schriften/source-sans-3.woff2) format('woff2');font-weight:200 900;font-display:swap}
 :root{
   --blau:#1F4E79; --blau-tief:#163A5B; --akzent:#E8A33D; --akzent-text:#9A5B05;
   --grund:#F5F7FA; --flaeche:#FFFFFF; --band:#EAF0F6; --linie:#D9E1EA;
