@@ -21,6 +21,7 @@
   border:2px dashed currentColor;line-height:1.15;text-transform:uppercase;letter-spacing:.02em}
 .abdruck b{font-size:11.5px;letter-spacing:.01em}
 .abdruck small{font:700 20px/1.2 var(--schrift-zahl)}
+:lang(en) .abdruck b{font-size:9px}
 .da .abdruck{color:var(--tinte);border:3px double currentColor;outline:1.5px solid currentColor;outline-offset:-9px;transform:rotate(-7deg)}
 .stempel.da:nth-child(even) .abdruck{transform:rotate(5deg)}
 .stempel.da:nth-child(3n) .abdruck{transform:rotate(-3deg)}
@@ -34,7 +35,7 @@
 @media (max-width:520px){
   .text .stempel{grid-template-columns:78px 1fr;gap:12px}
   .abdruck{width:78px;height:78px}
-  .abdruck b{font-size:9.5px}.abdruck small{font-size:16px}
+  .abdruck b{font-size:9.5px}:lang(en) .abdruck b{font-size:7.5px}.abdruck small{font-size:16px}
   .da .abdruck{outline-offset:-7px}
   .pass header,.text .pass ul,.text .pass .mrz{padding-inline:14px}}
 @media print{.pass{break-inside:avoid}}

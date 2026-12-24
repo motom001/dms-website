@@ -26,7 +26,7 @@ STEMPEL = {
     'sprechen': {'de': 'Sprechen', 'en': 'Speaking'},
     'lesen': {'de': 'Lesen', 'en': 'Reading'},
     'verstehen': {'de': 'Verstehen', 'en': 'Understanding'},
-    'rechnen': {'de': 'Rechnen', 'en': 'Counting'},
+    'rechnen': {'de': 'Rechnen', 'en': 'Calculating'},
     'zu_hause': {'de': 'Zu Hause', 'en': 'At home'},
 }
 STAND = {
