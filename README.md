@@ -25,6 +25,8 @@ Quellcode der Startseite von **Ablago**, der Dokumentenablage für zu Hause und 
 | `schriften/` | Schriften aller Seiten mit ihren Lizenzen (alle SIL Open Font License 1.1) |
 | `impressum.html`, `datenschutz.html`, `code-signatur.html` | Impressum, Datenschutz und Code-Signatur (Deutsch) |
 | `en/legal-notice.html`, `en/privacy.html`, `en/code-signing.html` | dieselben Seiten auf Englisch |
+| `laender.html`, `en/countries.html`, `laender.css` | Der Länder-Reisepass: welches Land welche Stempel hat |
+| `werkzeuge/laender.py` | Schreibt die Passseiten aus `laender.json` im [Paketkatalog](https://github.com/motom001/dms-registry); nach einer Änderung dort einmal laufen lassen |
 | `unterseite.css` | Gestaltung der Unterseiten: eine Textspalte zwischen Kopf und Fuß |
 | `rahmen.css`, `werkzeuge/rahmen.py` | **Gemeinsamer Kopf und Fuß aller Ablago-Seiten**, siehe unten |
 | `404.html` | Seite „nicht gefunden“, Deutsch und Englisch |
