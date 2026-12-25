@@ -1,5 +1,7 @@
 # Sicherheitslücke gefunden? Bitte vertraulich melden – am liebsten über GitHub, sonst per E-Mail.
 # Found a vulnerability? Please report it privately – preferably via GitHub, otherwise by email.
+# Kein Bug-Bounty, keine Belohnungen – siehe Policy.
+# No bug bounty, no rewards – see Policy.
 Contact: https://github.com/motom001/dms/security/advisories/new
 Contact: mailto:security@ablago.app
 Expires: 2027-10-31T23:00:00.000Z
