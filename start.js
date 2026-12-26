@@ -1,5 +1,5 @@
-/* Verhalten der Startseiten. Alle Texte stehen in den Seiten selbst: im HTML und in `var TEXT` am Ende der Seite.
-   Ohne JavaScript bleibt alles lesbar: Der Tisch ist voll, der Brief ist gelesen, jede Mappe liegt offen. */
+/* Verhalten der Startseiten, ohne die Szene bei „Ablegen“ (szene.js). Alle Texte stehen in den Seiten selbst: im HTML und in `var TEXT` am Ende der Seite.
+   Ohne JavaScript bleibt alles lesbar: Der Tisch ist voll, jede Mappe liegt offen. */
 (function(){
   'use strict';
   var T=window.TEXT, d=document;
@@ -69,16 +69,6 @@
     knopf.hidden=false;
     knopf.addEventListener('click',function(){auf?chaos():raeume(false)});
     var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(auf)ordne()},150)});
-  })();
-
-  /* ---------- Ablegen: Brief lesen, bestätigen, Stempel ---------- */
-  (function(){
-    var l=$('.lesen'), k=$('#stimmt'), s=$('#abgelegt');
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(e,o){if(e[0].isIntersecting){l.classList.add('gelesen');o.disconnect()}},{threshold:.35}).observe($('.brief',l));
-    }else l.classList.add('gelesen');
-    k.hidden=false;
-    k.addEventListener('click',function(){l.classList.add('gelesen','ab');s.textContent=T.abgelegt;k.hidden=true;s.setAttribute('tabindex','-1');s.focus({preventScroll:true})});
   })();
 
   /* ---------- Behalten: das Register ---------- */
