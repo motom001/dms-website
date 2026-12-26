@@ -208,4 +208,28 @@
       });
     });
   })();
+
+  /* ---------- Kurze Loops: ohne JavaScript und bei „Bewegung reduzieren“ bleibt das Standbild ---------- */
+  (function(){
+    var bilder=$$('img[data-loop]'), knopf=$('#loops-halt'), an=true, filme=[];
+    if(!bilder.length||!knopf||ruhig||!window.IntersectionObserver||!d.createElement('video').canPlayType('video/webm; codecs="vp9"'))return;
+    function stelle(v){if(an&&v.zuSehen){var p=v.play();if(p)p.catch(function(){})}else v.pause()}
+    function anlegen(bild){
+      var v=d.createElement('video');
+      v.muted=true;v.loop=true;v.playsInline=true;v.width=1280;v.height=680;
+      v.setAttribute('role','img');v.setAttribute('aria-label',bild.alt);
+      /* Das Standbild weicht erst, wenn der Film da ist; lädt er nicht, bleibt es stehen. */
+      v.addEventListener('loadeddata',function(){
+        filme.push(v);bild.parentNode.insertBefore(v,bild);bild.hidden=true;knopf.parentNode.hidden=false;blick.observe(v);
+      },{once:true});
+      v.preload='auto';v.src=bild.dataset.loop;
+    }
+    /* Ein Loop lädt erst, wenn er ins Bild rollt, und läuft nur, solange er zu sehen ist. */
+    var blick=new IntersectionObserver(function(liste){liste.forEach(function(x){
+      if(x.target.tagName==='VIDEO'){x.target.zuSehen=x.isIntersecting;stelle(x.target)}
+      else if(x.isIntersecting){blick.unobserve(x.target);anlegen(x.target)}
+    })},{threshold:.25});
+    bilder.forEach(function(b){blick.observe(b)});
+    knopf.addEventListener('click',function(){an=!an;knopf.textContent=an?knopf.dataset.stopp:knopf.dataset.ab;filme.forEach(stelle)});
+  })();
 })();
