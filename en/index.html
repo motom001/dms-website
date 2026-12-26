@@ -101,8 +101,13 @@
       <div class="innen">
         <div class="szene-steuer" hidden>
           <p class="szene-sagt nurvorlesen" aria-live="polite"></p>
+          <div class="szene-gang">
+            <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4v16L6 12z"/></svg>Back</button>
+            <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="an" d="M6 4h4.500v16H6zM13.500 4H18v16h-4.500z"/><path class="aus" d="M6 3v18l15-9z"/></svg><span>Pause</span></button>
+            <button type="button">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l12-8z"/></svg></button>
+          </div>
           <div class="szene-frage" role="group" aria-label="Is this what you meant?"><button class="knopf dunkel" type="button" data-antwort="ja">That's right, file it</button><button class="still" type="button" data-antwort="nein">Rather in the folder “Home”</button></div>
-          <button class="szene-knopf still" type="button"></button>
+          <button class="szene-nochmal still" type="button" hidden>Play it again</button>
         </div>
         <div class="wege">
           <div><h3>Take a photo</h3><p>Letter on the table, phone above it, done.</p></div>
@@ -343,7 +348,7 @@
       striche:[[-120,110],[-120,190],[26,98],[-94,112],[-120,184]],
       ware:"Washing machine", preis:"549.00", summe:"Total", bitte:"Please pay", bis:"by", stempel:"Filed",
       kommtIn:"Goes into folder", mappenwort:"Folder", mappe:"Washing machine", kurz:"Washing…", andere:"Home", dritte:"Car", garantie:"Warranty", anleitung:"Manual",
-      halt:"Pause", weiter:"Continue", nochmal:"Play it again"
+      halt:"Pause", spielen:"Play"
     },
     vor:"For this the setup assistant suggests the packages ", und:" and ", nach:". You don't need to know them.",
     ruhe:"Nothing to do.",

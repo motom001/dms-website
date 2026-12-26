@@ -122,15 +122,25 @@ html:not(.js) .szene{display:none}
 .szene .tit{font-family:var(--titel);font-weight:800}
 .szene .boden{fill:var(--boden)}.szene .leiste{fill:#FDFCF8}
 .reihe{transition:opacity .4s}.reihe .rflaeche{fill:transparent}.reihe.an .rflaeche{fill:#DCE6EE}.reihe.treffer .rflaeche{fill:var(--marker)}.rbild{transition:transform .2s}
-.blase{position:absolute;background:#fff;color:#1A2433;border-radius:16px;padding:9px 16px;font-weight:600;font-size:clamp(17px,1.7vw,22px);line-height:1.25;width:max-content;max-width:min(330px,82%);box-shadow:0 8px 20px -8px #0008;text-align:center;text-wrap:balance}
+.blase{position:absolute;z-index:1;background:#fff;color:#1A2433;border-radius:16px;padding:9px 16px;font-weight:600;font-size:clamp(17px,1.7vw,22px);line-height:1.25;width:max-content;max-width:min(330px,82%);box-shadow:0 8px 20px -8px #0008;text-align:center;text-wrap:balance}
 .blase::after{content:"";position:absolute;left:var(--zeig,50%);bottom:-7px;width:16px;height:16px;margin-left:-8px;background:inherit;transform:rotate(45deg)}
 .blase.neu{animation:plopp .3s cubic-bezier(.3,1.6,.5,1)}
 @keyframes plopp{from{transform:scale(.7);opacity:0}}
 .szene-boden{background:var(--boden);padding-block:20px clamp(56px,8vw,104px)}
-.szene-steuer{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;min-height:64px}
-.szene-frage{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
-.szene-frage.da{visibility:visible;opacity:1;transform:none}
-.szene-knopf{margin-left:auto}
+.js .szene{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.szene-pfeil{position:absolute;left:12px;top:12px;display:none;pointer-events:none}.steht>.szene-pfeil{display:block}.szene-pfeil svg{display:block;width:56px;height:56px}
+.szene-steuer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;min-height:64px}
+.szene-gang,.szene-frage{grid-area:1/1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;visibility:hidden;opacity:0;transition:opacity .3s}
+.szene-frage{gap:8px 22px}
+.szene-gang.da,.szene-frage.da{visibility:visible;opacity:1}
+.szene-gang button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:8px 20px;border:0;border-radius:6px;background:#1A2433;color:#fff;font-weight:700;font-size:19px;cursor:pointer;box-shadow:0 4px 0 #00000055}
+.szene-gang button:nth-child(2){min-width:9.4em}
+.szene-gang button:disabled{opacity:.45;cursor:default}
+.szene-gang svg{width:22px;height:22px;fill:currentColor;flex:none}
+.szene-gang .aus,.szene-gang.steht .an{display:none}.szene-gang.steht .aus{display:inline}
+.szene-nochmal{grid-area:1/2}
+@media (max-width:640px){.szene-steuer{grid-template-columns:minmax(0,1fr)}.szene-nochmal{grid-area:2/1;justify-self:start}
+  .szene-gang{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.szene-gang button{padding-inline:8px;min-width:0}.szene-gang button:nth-child(2){grid-row:1;grid-column:1/-1}}
 .nurvorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 html:not(.js) .erzaehlt{padding-bottom:48px}
 .erzaehlt{counter-reset:schritt;display:grid;gap:8px;margin-top:28px;font-size:20px}
