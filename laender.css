@@ -1,0 +1,41 @@
+/* Länder-Reisepass (laender.html, en/countries.html): je Land eine Passseite mit fünf Stempeln. Grundlage: unterseite.css.
+   Der Zustand steht immer auch als Wort daneben, nie nur als Farbe oder Form. */
+:root{--tinte:#1F4E79;--pass:#FFFDF6;--pass-linie:#E4DCC6;--muster:rgba(31,78,121,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tinte:#8DB8E0;--pass:#17202B;--pass-linie:#2A3644;--muster:rgba(141,184,224,.05)}}
+:root[data-theme="dark"]{--tinte:#8DB8E0;--pass:#17202B;--pass-linie:#2A3644;--muster:rgba(141,184,224,.05)}
+.pass{margin:28px 0;border:1px solid var(--pass-linie);border-radius:var(--r);overflow:hidden;scroll-margin-top:90px;
+  background:repeating-radial-gradient(circle at 100% 0,transparent 0 13px,var(--muster) 13px 14px),var(--pass)}
+.pass header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 16px;padding:18px 22px 14px;border-bottom:1px dashed var(--pass-linie)}
+.text .pass header p{margin:0}
+.pass header .leise{font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.text .pass h2{margin:0;font-size:28px;color:var(--blau-tief)}
+.pass .zahl{font-weight:700;color:var(--tinte)}
+.text .pass ul{list-style:none;margin:0;padding:8px 22px 14px}
+.text .stempel{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center;margin:0;padding:10px 0}
+.stempel h3{font-size:18px}
+.text .stempel p{margin:2px 0 0}
+.zustand{display:inline-block;margin-left:6px;padding:0 9px;border:1px solid currentColor;border-radius:999px;font-size:13.5px;font-weight:600;line-height:1.6;color:var(--text-leise);white-space:nowrap}
+.da .zustand{color:var(--tinte)}
+.angefangen .zustand{color:var(--akzent-text)}
+.abdruck{display:grid;place-content:center;justify-items:center;width:96px;height:96px;border-radius:50%;color:var(--text-leise);
+  border:2px dashed currentColor;line-height:1.15;text-transform:uppercase;letter-spacing:.02em}
+.abdruck b{font-size:11.5px;letter-spacing:.01em}
+.abdruck small{font:700 20px/1.2 var(--schrift-zahl)}
+:lang(en) .abdruck b{font-size:9px}
+.da .abdruck{color:var(--tinte);border:3px double currentColor;outline:1.5px solid currentColor;outline-offset:-9px;transform:rotate(-7deg)}
+.stempel.da:nth-child(even) .abdruck{transform:rotate(5deg)}
+.stempel.da:nth-child(3n) .abdruck{transform:rotate(-3deg)}
+.angefangen .abdruck{color:var(--akzent-text)}
+.fehlt .abdruck{opacity:.75}
+.text .pass .mrz{margin:0;padding:10px 22px;border-top:1px solid var(--pass-linie);overflow:hidden;white-space:nowrap;
+  font:14px/1.4 var(--schrift-zahl);letter-spacing:.12em;color:var(--text-leise)}
+.text .stand{margin-top:8px}
+.bedeutung dt{font-weight:700;margin-top:8px}
+.bedeutung dd{margin:0}
+@media (max-width:520px){
+  .text .stempel{grid-template-columns:78px 1fr;gap:12px}
+  .abdruck{width:78px;height:78px}
+  .abdruck b{font-size:9.5px}:lang(en) .abdruck b{font-size:7.5px}.abdruck small{font-size:16px}
+  .da .abdruck{outline-offset:-7px}
+  .pass header,.text .pass ul,.text .pass .mrz{padding-inline:14px}}
+@media print{.pass{break-inside:avoid}}

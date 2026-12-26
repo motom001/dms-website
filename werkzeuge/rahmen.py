@@ -69,6 +69,7 @@ SEITEN = {
     'impressum.html': ('de', 'en/legal-notice.html'),
     'datenschutz.html': ('de', 'en/privacy.html'),
     'code-signatur.html': ('de', 'en/code-signing.html'),
+    'laender.html': ('de', 'en/countries.html'),
 }
 SEITEN |= {en: ('en', de) for de, (_, en) in SEITEN.items()}
 
