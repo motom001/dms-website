@@ -10,7 +10,7 @@ const FRAGE=23, ENDE=29.4;
 /* Der Augenblick mit der Waschmaschine: So lange steht die übrige Handlung still (ab VON, für LANG Sekunden). */
 const VON=18.6, LANG=3.4;
 /* Wann welcher Satz kommt. Die Sätze selbst stehen in der Seite (TEXT.szene). */
-const WANN=[.3,2.5,4.2,5.6,7,9.9,12.2,14.3,16.6,18.6,20.5,22.4], DANACH=[FRAGE+.05,26.4];
+const WANN=[.05,2.5,4.2,5.6,7,9.9,12.2,14.3,16.6,18.6,20.5,22.4], DANACH=[FRAGE+.05,26.4];
 const weich=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, linear=x=>x, feder=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
 /* Stützpunkte [Zeit, Wert]; dazwischen weich. */
 function spur(t,p,f=weich){if(t<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(t<p[i][0]){const [a,v]=p[i-1],[b,w]=p[i];return v+(w-v)*f((t-a)/(b-a))}return p[p.length-1][1]}
@@ -176,36 +176,72 @@ const FIGUR=`
 <g class="arml"><path d="M22 76Q8 84 10 98" stroke="var(--glied)" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="10" cy="100" r="6.500" fill="#fff" stroke="var(--glied)" stroke-width="1.500"/></g>
 <g class="armr"><path d="M98 76Q112 84 110 98" stroke="var(--glied)" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="110" cy="100" r="6.500" fill="#fff" stroke="var(--glied)" stroke-width="1.500"/></g>`;
 
-/* ---------- Abspielen: einmal, sobald die Szene zu sehen ist; an der Frage wartet sie auf eine Antwort ---------- */
-const w=$('.szene'), feld=$('.szene-steuer'), frage=$('.szene-frage'), knopf=$('.szene-knopf'), sagt=$('.szene-sagt');
+/* ---------- Abspielen: sobald die Szene zu sehen ist; an der Frage wartet sie auf eine Antwort ----------
+   Antippen hält an und lässt weiterlaufen. „Weiter“ und „Zurück“ gehen Satz für Satz; ist die Szene angehalten, bleibt sie nach jedem Satz stehen. */
+const w=$('.szene'), feld=$('.szene-steuer'), gang=$('.szene-gang'), frage=$('.szene-frage'), nochmal=$('.szene-nochmal'), sagt=$('.szene-sagt');
+const [zurueck,knopf,weiter]=gang.querySelectorAll('button'), wort=knopf.querySelector('span');
+/* Tempo: Jeder Satz ist ein Schritt und bleibt so lange stehen, dass man ihn in Ruhe lesen kann. Die Bewegung läuft dafür langsamer. */
+/* KNAPP: angehalten wird kurz vor der Grenze, damit der Satz noch dasteht. */
+const KNAPP=.002, RUHE=.75, lesezeit=satz=>1.8+.07*satz.length;
+const GRENZEN=[0,...WANN.slice(1),FRAGE,DANACH[1],ENDE], FRAGT=WANN.length;
 const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let t=ruhig?FRAGE:0, laeuft=false, sichtbar=false, angehalten=false, beantwortet=false, vorher=0, rahmen=0;
+let t=ruhig?FRAGE:0, antwort='ja', laeuft=false, sichtbar=false, angehalten=false, beantwortet=false, eilBis=0, haltBei=Infinity, vorher=0, rahmen=0;
 /* Vorgelesen wird erst ab der Frage, sonst redet die Szene beim Lesen der Seite dazwischen. */
 const s=Szene(w,x=>{if(t>=WANN[11])sagt.textContent=x});
-const wartet=()=>t>=FRAGE&&!beantwortet;
+const pfeil=document.createElement('div');pfeil.className='szene-pfeil';pfeil.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1A2433"/><path d="M15.500 11.500v17l14-8.500Z" fill="#fff"/></svg>';w.append(pfeil);
+const wartet=()=>t>=FRAGE&&!beantwortet, fertig=()=>t>=ENDE;
+/* Der Schritt, in dem t liegt; genau auf der Grenze zählt der Schritt davor, denn sein Satz steht noch da. */
+const schritt=()=>Math.max(0,GRENZEN.findIndex(g=>g>=t-.001)-1);
+function tempo(){
+  if(t<eilBis)return 5;
+  const i=GRENZEN.findLastIndex(g=>g<=t+.001), lang=GRENZEN[i+1]-GRENZEN[i], satz=i<FRAGT?S.saetze[i]:S[antwort][i-FRAGT];
+  /* Vor der Frage und am Ende bleibt der Satz ohnehin stehen. */
+  return i===FRAGT-1||i===GRENZEN.length-2?RUHE:Math.min(RUHE,lang/lesezeit(satz));
+}
 function stand(){
   s.zeichne(t);
-  frage.classList.toggle('da',wartet());frage.querySelectorAll('button').forEach(b=>{b.disabled=!wartet()});
-  knopf.textContent=wartet()||t>=ENDE?S.nochmal:angehalten?S.weiter:S.halt;
-  knopf.hidden=ruhig&&wartet();
+  const ruht=wartet()||fertig(), hatte=gang.contains(document.activeElement);
+  gang.classList.toggle('da',!ruht);frage.classList.toggle('da',wartet());
+  gang.querySelectorAll('button').forEach(b=>{b.disabled=ruht});frage.querySelectorAll('button').forEach(b=>{b.disabled=!wartet()});
+  zurueck.disabled=ruht||t<=(beantwortet?FRAGE+.05:0);
+  wort.textContent=angehalten?S.spielen:S.halt;gang.classList.toggle('steht',angehalten);
+  w.classList.toggle('steht',angehalten&&!laeuft&&!ruht);
+  nochmal.hidden=!ruht||ruhig&&wartet();
+  if(ruht&&hatte)(wartet()?frage.querySelector('button'):nochmal).focus({preventScroll:true});
 }
 function bild(z){
   rahmen=0;if(!laeuft)return;
-  t+=Math.min(.05,(z-vorher)/1000);vorher=z;
-  if(wartet())t=FRAGE;if(t>=ENDE)t=ENDE;
-  if(wartet()||t===ENDE)laeuft=false;else rahmen=requestAnimationFrame(bild);
+  t+=Math.min(.05,(z-vorher)/1000)*tempo();vorher=z;
+  if(t>=haltBei){t=haltBei;laeuft=false}
+  if(wartet())t=FRAGE;if(fertig())t=ENDE;
+  if(wartet()||fertig())laeuft=false;
+  if(laeuft)rahmen=requestAnimationFrame(bild);
   stand();
 }
-function los(){if(laeuft||angehalten||!sichtbar||ruhig||wartet()||t>=ENDE)return;laeuft=true;vorher=performance.now();if(!rahmen)rahmen=requestAnimationFrame(bild)}
-frage.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-  beantwortet=true;s.setze(b.dataset.antwort);t=ruhig?ENDE:FRAGE+.05;stand();los();knopf.focus({preventScroll:true});
-}));
-knopf.addEventListener('click',()=>{
-  if(wartet()||t>=ENDE){t=ruhig?FRAGE:0;beantwortet=angehalten=false;sagt.textContent='';s.setze('ja')}
-  else{angehalten=!angehalten;if(angehalten)laeuft=false}
+function los(){if(laeuft||!sichtbar||ruhig||wartet()||fertig()||angehalten&&t>=haltBei)return;laeuft=true;vorher=performance.now();if(!rahmen)rahmen=requestAnimationFrame(bild)}
+function umschalten(){
+  if(ruhig||wartet()||fertig())return;
+  angehalten=!angehalten;haltBei=angehalten?t:Infinity;if(angehalten)laeuft=false;
   stand();los();
+}
+frage.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  beantwortet=true;angehalten=false;haltBei=Infinity;eilBis=0;antwort=b.dataset.antwort;s.setze(antwort);t=ruhig?ENDE:FRAGE+.05;stand();los();(ruhig?nochmal:knopf).focus({preventScroll:true});
+}));
+knopf.addEventListener('click',umschalten);w.addEventListener('click',umschalten);
+weiter.addEventListener('click',()=>{
+  const i=schritt();eilBis=GRENZEN[i+1];if(angehalten)haltBei=GRENZEN[Math.min(i+2,GRENZEN.length-1)]-KNAPP;
+  if(eilBis===FRAGE&&!beantwortet||eilBis===ENDE)haltBei=Infinity;
+  los();
 });
-new IntersectionObserver(e=>{sichtbar=e[e.length-1].isIntersecting;if(sichtbar)los();else laeuft=false},{threshold:.4}).observe(w);
+zurueck.addEventListener('click',()=>{
+  const i=schritt(), erst=beantwortet?FRAGT:0, ziel=Math.max(erst,t-GRENZEN[i]<.8||angehalten?i-1:i);
+  t=ziel===FRAGT?FRAGE+.05:GRENZEN[ziel];eilBis=0;if(angehalten)haltBei=GRENZEN[ziel+1]-KNAPP;stand();los();
+});
+nochmal.addEventListener('click',()=>{
+  t=ruhig?FRAGE:0;beantwortet=angehalten=false;haltBei=Infinity;eilBis=0;sagt.textContent='';antwort='ja';s.setze('ja');stand();los();
+  if(!ruhig)knopf.focus({preventScroll:true});
+});
+new IntersectionObserver(e=>{sichtbar=e[e.length-1].isIntersecting;if(sichtbar)los();else laeuft=false},{threshold:.6}).observe(w);
 new ResizeObserver(()=>s.zeichne(t)).observe(w);
 feld.hidden=false;stand();
 })();
