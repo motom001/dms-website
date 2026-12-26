@@ -1,5 +1,5 @@
 /* Gestaltung der Startseiten (index.html, en/index.html).
-   Idee: ein Schreibtisch voller Post. Ein Brief wandert durch die Seite: finden, ablegen, behalten, erinnern, loslassen.
+   Idee: ein Schreibtisch voller Post. Papier wandert durch die Seite: finden, ablegen, behalten, erinnern, loslassen.
    Farben: das Ablago-Blau und der Bernstein aus dem Logo, dazu die Farben von Durchschlagpapier (weiß, rosa, gelb, grün).
    Papier bleibt auch im Dunkeln hell, nur der Tisch darunter wird dunkler. */
 @font-face{font-family:'Source Sans 3';src:url(schriften/source-sans-3.woff2) format('woff2');font-weight:200 900;font-display:swap}
@@ -49,7 +49,6 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
 .papier{background:var(--papier);color:var(--tinte);box-shadow:0 1px 1px #0003,0 10px 24px -8px #0007}
 .papier i{display:block;height:.34em;background:#1a243330;border-radius:1px;margin-top:.62em;width:var(--w,100%)}
 mark{background:linear-gradient(var(--marker),var(--marker)) no-repeat 0 60%/100% 88%;color:inherit;padding:.05em .15em;margin:0 -.15em}
-.stempel{font:800 2em/1 var(--titel);color:var(--rot);border:.12em solid;border-radius:.2em;padding:.16em .36em .2em;display:inline-block;transform:rotate(-9deg);mix-blend-mode:multiply}
 
 /* ---------- 1 Der Tisch ---------- */
 .tisch{background:var(--tisch);color:#fff;position:relative;overflow:hidden;min-height:min(880px,calc(100svh - 62px))}
@@ -102,7 +101,7 @@ main .sagt h1{font-size:clamp(48px,7.1vw,96px);min-height:2.76em}
 .mappen li:nth-child(1){--f:var(--gelb)}.mappen li:nth-child(2){--f:var(--gruen)}.mappen li:nth-child(3){--f:var(--rosa)}.mappen li:nth-child(4){--f:var(--himmel)}
 .auf .mappen{z-index:120}.auf .mappen li{transform:none}
 .brief mark{background-size:0 88%;transition:background-size .7s .9s}
-.auf .brief mark,.gelesen .brief mark,.ding.brief:hover mark{background-size:100% 88%}
+.auf .brief mark,.ding.brief:hover mark{background-size:100% 88%}
 .auf .weg{opacity:0;transition:transform .8s ease-in,opacity .3s .6s}
 .auf .ding{cursor:default}
 
@@ -116,19 +115,33 @@ main .sagt h1{font-size:clamp(48px,7.1vw,96px);min-height:2.76em}
 
 /* ---------- 2 Ablegen ---------- */
 .ablegen{overflow-x:clip;background:var(--feld-ablegen);color:var(--auf-bernstein)}
-.lesen{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,6vw,88px);margin-top:clamp(40px,6vw,72px);align-items:center}
-.lesen .brief{position:relative;width:100%;max-width:560px;font-size:clamp(13px,1.45vw,17px);padding:2.6em 2.6em 3.4em;transform:rotate(-2.2deg);justify-self:center}
-.lesen .stempel{position:absolute;right:1em;bottom:.8em;font-size:2.7em;transition:transform .22s cubic-bezier(.3,1.6,.6,1),opacity .1s}
-.js .lesen .stempel{opacity:0;transform:rotate(-9deg) scale(2.4)}
-.js .lesen.ab .stempel{opacity:1;transform:rotate(-9deg)}
-.erkannt{display:grid;gap:0}
-.erkannt div{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:15px 0;border-bottom:2px solid currentColor;align-items:baseline}
-.erkannt dt{font-size:17px}
-.erkannt dd{font-weight:700;font-size:clamp(20px,2.1vw,25px);line-height:1.2}
-.lesen .tun{min-height:56px}
-.wege{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;margin-top:clamp(56px,7vw,88px)}
+.ablegen{--boden:#C47F1F;--fig:#2F70A8;--fig2:#163A5B;--glied:#163A5B;--schuh:#E8A33D;padding-bottom:0}
+.szene{position:relative;height:clamp(440px,50vw,680px);margin-top:20px;overflow:hidden}
+html:not(.js) .szene{display:none}
+.szene svg{display:block;width:100%;height:100%;font-family:var(--text-schrift);fill:#1A2433}
+.szene .tit{font-family:var(--titel);font-weight:800}
+.szene .boden{fill:var(--boden)}.szene .leiste{fill:#FDFCF8}
+.reihe{transition:opacity .4s}.reihe .rflaeche{fill:transparent}.reihe.an .rflaeche{fill:#DCE6EE}.reihe.treffer .rflaeche{fill:var(--marker)}.rbild{transition:transform .2s}
+.blase{position:absolute;background:#fff;color:#1A2433;border-radius:16px;padding:9px 16px;font-weight:600;font-size:clamp(17px,1.7vw,22px);line-height:1.25;width:max-content;max-width:min(330px,82%);box-shadow:0 8px 20px -8px #0008;text-align:center;text-wrap:balance}
+.blase::after{content:"";position:absolute;left:var(--zeig,50%);bottom:-7px;width:16px;height:16px;margin-left:-8px;background:inherit;transform:rotate(45deg)}
+.blase.neu{animation:plopp .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes plopp{from{transform:scale(.7);opacity:0}}
+.szene-boden{background:var(--boden);padding-block:20px clamp(56px,8vw,104px)}
+.szene-steuer{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;min-height:64px}
+.szene-frage{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
+.szene-frage.da{visibility:visible;opacity:1;transform:none}
+.szene-knopf{margin-left:auto}
+.nurvorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html:not(.js) .erzaehlt{padding-bottom:48px}
+.erzaehlt{counter-reset:schritt;display:grid;gap:8px;margin-top:28px;font-size:20px}
+.erzaehlt li{counter-increment:schritt}.erzaehlt li::before{content:counter(schritt) ". ";font-weight:700}
+@media (prefers-reduced-motion:no-preference){.js .erzaehlt{display:none}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ablegen{--boden:#4A2E09}:root:not([data-theme="light"]) .szene .leiste{fill:#9A6F33}}
+:root[data-theme="dark"] .ablegen{--boden:#4A2E09}:root[data-theme="dark"] .szene .leiste{fill:#9A6F33}
+@media (max-width:860px){.szene{height:clamp(420px,118vw,620px)}}
+.wege{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;margin-top:clamp(36px,5vw,56px)}
 .wege h3+p{margin-top:4px}
-@media (max-width:860px){.lesen,.wege{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.wege{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- 3 Behalten ---------- */
 .behalten{background:var(--feld-behalten)}

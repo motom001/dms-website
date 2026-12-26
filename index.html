@@ -88,33 +88,27 @@
   <section class="feld ablegen" aria-labelledby="t-ablegen">
     <div class="innen">
       <h2 id="t-ablegen">Ablegen</h2>
-      <p class="dazu">Ablago liest den Brief und streicht an, was wichtig ist. Du schaust kurz drüber und sagst: stimmt.</p>
-      <div class="lesen">
-        <article class="papier brief">
-          <div class="kopf"><div class="firma">Stadtwerke<br>Musterstadt</div><div class="firma"><svg aria-hidden="true"><use href="#s-werke"/></svg></div></div>
-          Lena Becker<br>Lindenstraße 23
-          <b class="betreff">Ihr <mark>Stromvertrag SV-4711</mark></b>
-          <p>Guten Tag Lena Becker,</p>
-          <p style="margin-top:.7em">vielen Dank, dass Sie Strom von den <mark>Stadtwerken Musterstadt</mark> beziehen. Ihr Abschlag beträgt weiterhin <mark>98,00 € im Monat</mark>.</p>
-          <p style="margin-top:.7em">Ihr Vertrag verlängert sich, wenn Sie nicht <mark>bis zum 30.09.2027</mark> kündigen. Bitte bewahren Sie dieses Schreiben gut auf.</p>
-          <p style="margin-top:1.4em">Mit freundlichen Grüßen<br>Ihre Stadtwerke</p>
-          <span class="stempel" aria-hidden="true">Abgelegt</span>
-        </article>
-        <div>
-          <dl class="erkannt">
-            <div><dt>Was</dt><dd>Vertrag</dd></div>
-            <div><dt>Von wem</dt><dd>Stadtwerke Musterstadt</dd></div>
-            <div><dt>Betrag</dt><dd>98,00 € im Monat</dd></div>
-            <div><dt>Kündigen bis</dt><dd>30.09.2027</dd></div>
-            <div><dt>Kommt in</dt><dd>Mappe „Stromvertrag“</dd></div>
-          </dl>
-          <div class="tun"><button class="knopf dunkel" id="stimmt" type="button" hidden>Stimmt, ablegen</button><p id="abgelegt" aria-live="polite"></p></div>
+      <p class="dazu">Ablago holt die Post, liest sie und weiß, in welche Mappe sie gehört. Du schaust kurz drüber und sagst: stimmt.</p>
+      <ol class="erzaehlt">
+        <li>Ablago schaut im Postfach nach Absendern, die du genannt hast. Die Rechnung von Elektro Muster nimmt es mit, Werbung und Opas Brief lässt es liegen.</li>
+        <li>Es liest das Blatt und streicht an, was wichtig ist: Rechnung, Elektro Muster, 549 Euro, zahlen bis 28. Februar.</li>
+        <li>Es geht um die Waschmaschine. Für die gibt es schon eine Mappe, da gehört die Rechnung hin.</li>
+        <li>Du schaust kurz drüber und sagst: stimmt.</li>
+      </ol>
+    </div>
+    <div class="szene" role="img" aria-label="Gezeichnete Szene: Ablago, eine kleine blaue Mappe mit Augen, holt eine Rechnung aus dem Postfach, streicht das Wichtige an und bringt sie in die Mappe „Waschmaschine“."></div>
+    <div class="szene-boden">
+      <div class="innen">
+        <div class="szene-steuer" hidden>
+          <p class="szene-sagt nurvorlesen" aria-live="polite"></p>
+          <div class="szene-frage" role="group" aria-label="Hast du das so gemeint?"><button class="knopf dunkel" type="button" data-antwort="ja">Stimmt, ablegen</button><button class="still" type="button" data-antwort="nein">Lieber in die Mappe „Wohnung“</button></div>
+          <button class="szene-knopf still" type="button"></button>
         </div>
-      </div>
-      <div class="wege">
-        <div><h3>Fotografieren</h3><p>Brief auf den Tisch, Handy drüber, fertig.</p></div>
-        <div><h3>Scannen</h3><p>Auch einen ganzen Stapel auf einmal.</p></div>
-        <div><h3>Weiterleiten</h3><p>Rechnungen aus dem Postfach schickst du per E-Mail an Ablago.</p></div>
+        <div class="wege">
+          <div><h3>Fotografieren</h3><p>Brief auf den Tisch, Handy drüber, fertig.</p></div>
+          <div><h3>Scannen</h3><p>Auch einen ganzen Stapel auf einmal.</p></div>
+          <div><h3>Abholen lassen</h3><p>Du nennst die Absender, Ablago holt deren Post aus deinem Postfach.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -338,7 +332,19 @@
   var TEXT={
     aufraeumen:"Aufräumen lassen", nochmal:"Wieder durcheinanderbringen",
     gefunden:"30.\u00a0September. Da steht es doch.", selbst:"Selbst gefunden! Alle Achtung.",
-    abgelegt:"Abgelegt. Den Rest merkt sich Ablago.",
+    szene:{
+      saetze:["Ich schau mal in dein Postfach.","Pizza? Steht nicht auf meiner Liste.","Werbung. Bleibt, wo sie ist.","Von Opa! Den liest du selbst.","Elektro Muster, da bist du ja. Du kommst mit!","Mal sehen, was das ist …",
+        "Da steht „Rechnung“. Also ist es eine.","Von Elektro Muster, 549 Euro.","Zahlen bis 28. Februar. Merke ich mir.","Und es geht um die Waschmaschine!","Für die gibt es schon eine Mappe. Da gehört sie hin.","Schau mal bitte: Hast du das so gemeint?"],
+      ja:["Prima, dann ab zur Waschmaschine!","Abgelegt. Ich melde mich, bevor sie fällig ist."],
+      nein:["Ach so, zur Wohnung! Mach ich.","Abgelegt. Ich melde mich, bevor sie fällig ist."],
+      posteingang:"Posteingang",
+      mails:[["Pizza Blitz","2 Pizzen, 1 Preis!"],["Schnäppchen-Post","Nur heute: alles −70 %"],["Opa Karl","Kommt ihr Sonntag?"],["Elektro Muster","Ihre Rechnung"],["Sportverein","Hallenzeiten im Januar"]],
+      zettel:[["Was","Rechnung"],["Von wem","Elektro Muster"],["Betrag","549,00 €"],["Zahlen bis","28. Februar"]],
+      striche:[[-120,146],[-120,158],[26,98],[-58,104],[-120,192]],
+      ware:"Waschmaschine", preis:"549,00", summe:"Summe", bitte:"Bitte zahlen Sie", bis:"bis zum", stempel:"Abgelegt",
+      kommtIn:"Kommt in Mappe", mappenwort:"Mappe", mappe:"Waschmaschine", kurz:"Wasch…", andere:"Wohnung", dritte:"Auto", garantie:"Garantie", anleitung:"Anleitung",
+      halt:"Anhalten", weiter:"Weiter", nochmal:"Noch mal von vorn"
+    },
     vor:"Dafür schlägt der Einrichtungsassistent die Pakete ", und:" und ", nach:" vor. Kennen musst du sie nicht.",
     ruhe:"Nichts zu tun.",
     quartal:["Bleib drin, koch dir einen Tee.","Geh raus, die Bäume blühen.","Hol dir ein Eis.","Lass einen Drachen steigen."],
@@ -352,5 +358,6 @@
   };
 </script>
 <script src="start.js"></script>
+<script src="szene.js"></script>
 </body>
 </html>

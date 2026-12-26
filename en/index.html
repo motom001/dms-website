@@ -88,33 +88,27 @@
   <section class="feld ablegen" aria-labelledby="t-ablegen">
     <div class="innen">
       <h2 id="t-ablegen">File it</h2>
-      <p class="dazu">Ablago reads the letter and highlights what matters. You take a quick look and say: that's right.</p>
-      <div class="lesen">
-        <article class="papier brief">
-          <div class="kopf"><div class="firma">Exampletown<br>Power</div><div class="firma"><svg aria-hidden="true"><use href="#s-werke"/></svg></div></div>
-          Lena Becker<br>23 Linden Street
-          <b class="betreff">Your <mark>electricity contract SV-4711</mark></b>
-          <p>Dear Lena Becker,</p>
-          <p style="margin-top:.7em">thank you for getting your electricity from <mark>Exampletown Power</mark>. Your payment is still <mark>€98.00 a month</mark>.</p>
-          <p style="margin-top:.7em">Your contract will renew unless you give notice <mark>by 30 September 2027</mark>. Please keep this letter in a safe place.</p>
-          <p style="margin-top:1.4em">Yours sincerely<br>Exampletown Power</p>
-          <span class="stempel" aria-hidden="true">Filed</span>
-        </article>
-        <div>
-          <dl class="erkannt">
-            <div><dt>What</dt><dd>Contract</dd></div>
-            <div><dt>From</dt><dd>Exampletown Power</dd></div>
-            <div><dt>Amount</dt><dd>€98.00 a month</dd></div>
-            <div><dt>Give notice by</dt><dd>30 September 2027</dd></div>
-            <div><dt>Goes into</dt><dd>Folder “Electricity contract”</dd></div>
-          </dl>
-          <div class="tun"><button class="knopf dunkel" id="stimmt" type="button" hidden>That's right, file it</button><p id="abgelegt" aria-live="polite"></p></div>
+      <p class="dazu">Ablago fetches the post, reads it and knows which folder it belongs in. You take a quick look and say: that's right.</p>
+      <ol class="erzaehlt">
+        <li>Ablago checks your mailbox for senders you have named. It takes the invoice from Example Electrics along and leaves the adverts and Grandpa's letter where they are.</li>
+        <li>It reads the page and highlights what matters: invoice, Example Electrics, 549 euros, pay by 28 February.</li>
+        <li>It is about the washing machine. There is a folder for that already, so the invoice goes there.</li>
+        <li>You take a quick look and say: that's right.</li>
+      </ol>
+    </div>
+    <div class="szene" role="img" aria-label="Drawn scene: Ablago, a small blue folder with eyes, takes an invoice from the mailbox, highlights what matters and puts it into the folder “Washing machine”."></div>
+    <div class="szene-boden">
+      <div class="innen">
+        <div class="szene-steuer" hidden>
+          <p class="szene-sagt nurvorlesen" aria-live="polite"></p>
+          <div class="szene-frage" role="group" aria-label="Is this what you meant?"><button class="knopf dunkel" type="button" data-antwort="ja">That's right, file it</button><button class="still" type="button" data-antwort="nein">Rather in the folder “Home”</button></div>
+          <button class="szene-knopf still" type="button"></button>
         </div>
-      </div>
-      <div class="wege">
-        <div><h3>Take a photo</h3><p>Letter on the table, phone above it, done.</p></div>
-        <div><h3>Scan</h3><p>A whole pile in one go, if you like.</p></div>
-        <div><h3>Forward</h3><p>Send invoices from your inbox to Ablago by email.</p></div>
+        <div class="wege">
+          <div><h3>Take a photo</h3><p>Letter on the table, phone above it, done.</p></div>
+          <div><h3>Scan</h3><p>A whole pile in one go, if you like.</p></div>
+          <div><h3>Have it fetched</h3><p>You name the senders, Ablago fetches their emails from your mailbox.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -338,7 +332,19 @@
   var TEXT={
     aufraeumen:"Tidy this up", nochmal:"Mess it up again",
     gefunden:"30\u00a0September. There it is.", selbst:"You found it! Well done.",
-    abgelegt:"Filed. Ablago will remember the rest.",
+    szene:{
+      saetze:["Let me check your mailbox.","Pizza? Not on my list.","Adverts. They stay right there.","From Grandpa! That one is for you.","Example Electrics, there you are. You're coming with me!","Let's see what this is …",
+        "It says “Invoice”. So that's what it is.","From Example Electrics, 549 euros.","Pay by 28 February. I'll remember that.","And it's about the washing machine!","There is a folder for that already. That's where it belongs.","Have a look, please: is this what you meant?"],
+      ja:["Great, off to the washing machine folder!","Filed. I'll speak up before it is due."],
+      nein:["Oh, to the Home folder! Will do.","Filed. I'll speak up before it is due."],
+      posteingang:"Inbox",
+      mails:[["Pizza Flash","2 pizzas, 1 price!"],["Bargain Mail","Today only: all −70%"],["Grandpa Karl","Coming on Sunday?"],["Example Electrics","Your invoice"],["Sports club","Gym times in January"]],
+      zettel:[["What","Invoice"],["From","Example Electrics"],["Amount","€549.00"],["Pay by","28 February"]],
+      striche:[[-120,110],[-120,190],[26,98],[-94,112],[-120,184]],
+      ware:"Washing machine", preis:"549.00", summe:"Total", bitte:"Please pay", bis:"by", stempel:"Filed",
+      kommtIn:"Goes into folder", mappenwort:"Folder", mappe:"Washing machine", kurz:"Washing…", andere:"Home", dritte:"Car", garantie:"Warranty", anleitung:"Manual",
+      halt:"Pause", weiter:"Continue", nochmal:"Play it again"
+    },
     vor:"For this the setup assistant suggests the packages ", und:" and ", nach:". You don't need to know them.",
     ruhe:"Nothing to do.",
     quartal:["Stay in, make some tea.","Go outside, the trees are in bloom.","Get yourself an ice cream.","Go and fly a kite."],
@@ -352,5 +358,6 @@
   };
 </script>
 <script src="../start.js"></script>
+<script src="../szene.js"></script>
 </body>
 </html>
