@@ -99,9 +99,10 @@
   <section class="feld b-fehlt" aria-labelledby="t-fehlt">
     <div class="innen">
       <h2 id="t-fehlt">Work goes on when someone is away</h2>
-      <div class="drei">
+      <div class="drei paar">
+        <div><h3>Planned cover</h3><p>Before a holiday you enter the dates and a deputy. New tasks then go to the deputy on their own. Open ones you hand over in one step.</p></div>
+        <div><h3>Unplanned cover</h3><p>Someone is suddenly off sick? An administrator sees all the tasks that have piled up and hands them to others. Nothing is left lying.</p></div>
         <div><h3>Tasks for a role</h3><p>“Please check” goes to the office instead of one person. Whoever has time takes it.</p></div>
-        <div><h3>Cover</h3><p>If someone is marked as away, new tasks go to their deputy, and open ones are passed on together. The history says why.</p></div>
         <div><h3>Deadlines in view</h3><p>Notice periods, inspections and servicing come up in good time, if you like in one email each morning.</p></div>
       </div>
     </div>
@@ -110,8 +111,12 @@
   <section class="feld b-nachweis" aria-labelledby="t-nachweis">
     <div class="innen">
       <h2 id="t-nachweis">Tax, audits and data protection</h2>
+      <div class="drei paar">
+        <div><h3>Process documentation that stays current</h3><p>Ablago records its own setup. When something important changes, it creates a new version. Earlier versions stay in the archive, and every month adds a record of evidence. You only describe what people do, such as the routines in your office. The Compliance package takes care of this.</p></div>
+        <div><h3>Data requests from customers and staff</h3><p>Someone asks what you have stored about them? Ablago gathers the documents and reminds you of the deadline. You check them and redact what concerns others. Then everything goes out as one package, with a password if you like. When the person collects it through the link, the time is recorded as proof. <a href="https://help.ablago.app/admin/aktuell/en/datenschutz/#auskunft-erteilen">How a request works</a></p></div>
+      </div>
       <div class="zwei">
-        <div><h3>What Ablago brings</h3><ul><li><b>Archive mode:</b> receipts cannot be deleted until their retention period ends.</li><li><b>History:</b> every folder records who changed what and when.</li><li><b>E-invoices:</b> XRechnung and ZUGFeRD are read, the original is kept.</li><li><b>Account assignment:</b> cost centre and ledger account are on the invoice.</li><li><b>Process documentation:</b> a template you only need to complete.</li><li><b>Data protection:</b> subject access requests under Art. 15 GDPR and a template for your deletion policy.</li></ul></div>
+        <div><h3>What Ablago brings</h3><ul><li><b>Archive mode:</b> receipts cannot be deleted until their retention period ends.</li><li><b>History:</b> every folder records who changed what and when.</li><li><b>E-invoices:</b> XRechnung and ZUGFeRD are read, the original is kept.</li><li><b>Account assignment:</b> cost centre and ledger account are on the invoice, the tax code is on every line item.</li><li><b>Deletion policy:</b> Ablago generates it from your folder types and retention periods. You add the rest.</li></ul></div>
         <div><h3>What Ablago does not do</h3><ul><li><b>No bookkeeping:</b> posting and reporting happen in your own software or at your tax adviser.</li><li><b>No GoBD certificate:</b> there is no official one for software under these German rules. Ablago supports you, but your own process matters too.</li><li><b>No ready-made package for staff files:</b> that is still missing today.</li><li><b>No support with fixed response times:</b> Ablago is a small open source project.</li></ul></div>
       </div>
     </div>
@@ -127,7 +132,9 @@
         <div><dt>Administration</dt><dd>Separate administration rights per area. Administration mode ends after 15 minutes without activity, sensitive changes need a fresh sign-in.</dd></div>
         <div><dt>Traceability</dt><dd>A history per folder and a central log. Entries about access in administration mode cannot be deleted.</dd></div>
         <div><dt>Encryption</dt><dd>Backups, password fields and stored credentials are encrypted. <a href="https://help.ablago.app/admin/aktuell/en/verschluesselung/">What exactly?</a></dd></div>
-        <div><dt>Backup</dt><dd>On a schedule, with a check and an emergency sheet. Stored files can be checked for changes by checksum (SHA-256).</dd></div>
+        <div><dt>Backup</dt><dd>On a schedule and encrypted, with an emergency sheet. Stored files can be checked for changes by checksum (SHA-256).</dd></div>
+        <div><dt>Backup test</dt><dd>Every week Ablago restores the latest backup as a test, all by itself. So you know that it can be restored. If a test fails, you get an email. <a href="https://help.ablago.app/admin/aktuell/en/wiederherstellen/#probe-wiederherstellung">Test restore</a></dd></div>
+        <div><dt>Back to work quickly</dt><dd>If the server fails, you start the container on another device and restore the backup. You don't have to rebuild the server first. How long it takes depends on the size of the backup. <a href="https://help.ablago.app/admin/aktuell/en/wiederherstellen/#neues-nas-alte-sicherung">How to move</a></dd></div>
         <div><dt>Data leaving</dt><dd>No telemetry. Connections to the internet only if you allow them. <a href="https://help.ablago.app/admin/aktuell/en/was-ablago-darf/">What Ablago may do</a></dd></div>
         <div><dt>Runtime</dt><dd>The service runs without root or administrator rights, in the container and on Windows.</dd></div>
         <div><dt>Development</dt><dd>Open source code. Every change goes through code analysis and dependency checks, images also through a vulnerability scan. Images carry signed provenance and a bill of materials (SBOM). <a href="https://github.com/motom001/dms/blob/main/SECURITY.en.md">Security policy</a></dd></div>
@@ -181,7 +188,7 @@
         <div><h3>What does it really cost?</h3><p>The software costs nothing. You pay for the server or the cloud provider and for the time to set it up and look after it.</p></div>
         <div><h3>How much work is the introduction?</h3><p>To begin with, plan one process, two people and two weeks of trying it out. The <a href="https://help.ablago.app/admin/aktuell/en/betrieb/">guide to introducing Ablago</a> goes through the steps.</p></div>
         <div><h3>Does our Microsoft 365 mailbox work?</h3><p>Yes. Ablago fetches post from Microsoft 365, Google Workspace and any other IMAP mailbox. For Microsoft 365, your IT sets up an app registration once.</p></div>
-        <div><h3>What about our own invoices?</h3><p>You file outgoing invoices in the same way, with open, paid and overdue. You keep writing them in your own software.</p></div>
+        <div><h3>What about our own invoices?</h3><p>You file outgoing invoices in the same way and see what is open, paid or overdue. You keep writing them in your own software.</p></div>
         <div><h3>Is there an interface to DATEV?</h3><p>No, there is no direct interface to this German accounting software. Receipts go to your tax adviser in one email, or they get their own access.</p></div>
         <div><h3>What happens to our old files?</h3><p>You do not have to catch up on everything. Start with what comes in new and scan old papers when you need them. Ablago cannot take over an existing folder structure automatically yet.</p></div>
         <div><h3>Who is behind it?</h3><p>A small open source project, maintained by one person in their spare time. If they drop out, your installation keeps running: source code and data formats are open, and you can export everything at any time.</p></div>
