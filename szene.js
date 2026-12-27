@@ -1,4 +1,4 @@
-/* „Ablago holt die Post“: die gezeichnete Szene im Abschnitt „Ablegen“ der Startseiten.
+/* „Ablago holt die Post“: die gezeichnete Szene im Abschnitt „Ablegen“ der privaten Seite.
    Sie hängt nur von der Zeit ab: zeichne(t) stellt jeden Augenblick her, deshalb lässt sie sich anhalten und wiederholen.
    Alle Texte stehen in der Seite (TEXT.szene), dazu die Breite der Markerstriche, weil sie zum Wort passen muss.
    Ohne JavaScript und bei „Bewegung reduzieren“ erzählt die Liste .erzaehlt dasselbe in Worten. */
@@ -16,6 +16,7 @@ const weich=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, linear=x=>x, feder=x=>1+2.2*
 function spur(t,p,f=weich){if(t<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(t<p[i][0]){const [a,v]=p[i-1],[b,w]=p[i];return v+(w-v)*f((t-a)/(b-a))}return p[p.length-1][1]}
 const da=(t,a,d=.35)=>Math.max(0,Math.min(1,(t-a)/d));
 
+const PLAY='<svg viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/></svg>', PAUSE='<svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>';
 const REIHEN=[
   '<circle r="19" fill="#E0A24A"/><circle r="15" fill="#F7D774"/><g fill="#B3261C"><circle cx="-6" cy="-5" r="3.500"/><circle cx="6" cy="-3" r="3.500"/><circle cx="-1" cy="7" r="3.500"/></g>',
   '<path d="M-19-10H10L20 0 10 10H-19z" fill="#D8372B"/><text x="-4" y="7" font-size="19" font-weight="800" text-anchor="middle" fill="#fff">%</text>',
@@ -71,12 +72,12 @@ function bauSzene(w){
   <g class="stift"><path class="schaft" stroke="#26303B" stroke-width="15" stroke-linecap="round"/><path class="spitze" stroke="#FFE45C" stroke-width="15" stroke-linecap="round"/></g>
   <g class="vorn"><path d="M1905 462H2235V622H1905z" fill="#F7DC6F"/><path d="M1905 462H2235" stroke="#1A2433" stroke-opacity=".12" stroke-width="3"/><text x="1925" y="500" font-size="22">${S.mappenwort}</text><text x="1925" y="546" class="tit mname" font-size="${passt(S.mappe,38,13)}"></text><g class="mbild"></g></g>
   <g class="zettel2">${MARKEN.slice(0,4).map((m,i)=>`<g class="zl" data-y="${96+i*87}"><rect width="226" height="76" fill="${m.f}"/><text x="16" y="28" font-size="20">${S.zettel[i][0]}</text><text x="16" y="60" font-size="${passt(S.zettel[i][1],28,15)}" font-weight="700">${S.zettel[i][1]}</text></g>`).join('')}</g><g class="ziel"></g>
-  </svg><div class="blase" aria-hidden="true"></div>`;
+  </svg><div class="blase" aria-hidden="true"><span></span><b class="pause"><i></i>${S.angehalten}<u>${PLAY}${S.spielen}</u></b></div>`;
 }
 
 function Szene(w,sagt){
   bauSzene(w);
-  const q=s=>w.querySelector(s), svg=q('svg'), blase=q('.blase'), ich=q('.ich'), T=(el,s)=>el.setAttribute('transform',s);
+  const q=s=>w.querySelector(s), svg=q('svg'), blase=q('.blase'), spruch=q('.blase span'), ich=q('.ich'), T=(el,s)=>el.setAttribute('transform',s);
   const el={bl:q('.beinl'),br:q('.beinr'),al:q('.arml'),ar:q('.armr'),pu:q('.pupillen'),au:q('.augen'),pa:q('.blaetter2')};
   const striche=[...w.querySelectorAll('.strich')], zettel=[...w.querySelectorAll('.zl')], reihen=[...w.querySelectorAll('.reihe')], bilder=[...w.querySelectorAll('.rbild')];
   let antwort='ja', satz='', gemalt='';
@@ -84,7 +85,7 @@ function Szene(w,sagt){
   const X=t=>spur(t,[[0,1020],[1.5,746],[9.500,746],[11.400,985],[20.600,985],[22.300,1800]],x=>x<.12?x*x*4.700:x>.88?1-(1-x)*(1-x)*4.700:.0677+(x-.12)*1.1376);
   const Y=t=>spur(t,[[1.5,620],[2.400,306],[3.900,306],[4.200,376],[5.300,376],[5.600,446],[6.700,446],[7,516],[8.700,516],[9.200,620]]);
   function arm(e,links,winkel){const ruhe=links?118.400:61.600,r=winkel==null?0:((winkel-ruhe+540)%360)-180;T(e,`rotate(${r} ${links?23:97} 76)`);const a=(ruhe+r)*Math.PI/180;return [(links?23:97)+27.300*Math.cos(a),76+27.300*Math.sin(a)]}
-  function zeichne(T0){
+  function zeichne(T0,pause){
     const t=T0<VON?T0:T0<VON+LANG?VON:T0-LANG, extra=T0>=VON&&T0<VON+LANG;
     const nach=T0>FRAGE, x=X(t), y=Y(t), vx=Math.abs(X(t+.03)-X(t-.03))/.06, vy=Math.abs(Y(t+.03)-Y(t-.03))/.06, geht=Math.min(1,vx/140), klettert=Math.min(1,vy/90);
     const huepf=geht*Math.abs(Math.sin(x/26))*13+(nach?Math.abs(Math.sin(da(t,23.100,.900)*Math.PI*2))*34*(t<24?1:0):0), kipp=geht*Math.sin(x/26)*4;
@@ -109,7 +110,8 @@ function Szene(w,sagt){
     q('.stift').style.display=sp?'':'none';
     if(sp){const l=Math.hypot(sp[0]-rx,sp[1]-ry),ex=(sp[0]-rx)/l,ey=(sp[1]-ry)/l;q('.schaft').setAttribute('d',`M${rx-ex*18} ${ry-ey*18}L${sp[0]-ex*30} ${sp[1]-ey*30}`);q('.spitze').setAttribute('d',`M${sp[0]-ex*22} ${sp[1]-ey*22}L${sp[0]-ex*8} ${sp[1]-ey*8}`)}
     /* Blick */
-    let bx=0,by=0;if(t>1.500&&t<8.700){bx=-3.200;by=1.500}else if(sp){bx=3.200;by=(sp[1]-420)/60}else if(extra)bx=3.2;else if(geht>.3)bx=(X(t+.05)>x?3:-3);else if(nach&&t<23)bx=2.500;
+    /* In der Pause schaut er dich an. */
+    let bx=0,by=0;if(pause);else if(t>1.500&&t<8.700){bx=-3.200;by=1.500}else if(sp){bx=3.200;by=(sp[1]-420)/60}else if(extra)bx=3.2;else if(geht>.3)bx=(X(t+.05)>x?3:-3);else if(nach&&t<23)bx=2.500;
     T(el.pu,`translate(${bx} ${by})`);
     /* Mailliste: was er ansieht, wird hell, was er liegen lässt, blass. */
     const bei=[2.400,4.200,5.600,7];
@@ -148,7 +150,7 @@ function Szene(w,sagt){
     svg.setAttribute('viewBox',`${cx-cw/2} ${cy-ch/2} ${cw} ${ch}`);
     /* Sprechblase in echter Schriftgröße, damit sie auch am Handy lesbar bleibt. */
     let s='';WANN.forEach((z,i)=>{if(T0>=z)s=S.saetze[i]});if(nach)DANACH.forEach((z,i)=>{if(T0>=z)s=S[antwort][i]});
-    if(s!==satz){satz=s;blase.textContent=s;blase.classList.remove('neu');void blase.offsetWidth;blase.classList.add('neu');sagt(s)}
+    if(s!==satz){satz=s;spruch.textContent=s;blase.classList.remove('neu');void blase.offsetWidth;blase.classList.add('neu');sagt(s)}
     blase.style.display=s?'':'none';
     if(s){const f=W/cw,amBlatt=!hoch&&t>11.5&&t<20.1;blase.style.maxWidth=amBlatt?`min(330px,${(1068-(cx-cw/2))*f-10}px)`:'';
       const kx=(x-(cx-cw/2))*f,oben=(y-huepf-(traegt?(nach?300:256):132)*G-(cy-ch/2))*f,bw=blase.offsetWidth,bh=blase.offsetHeight;
@@ -188,7 +190,16 @@ const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let t=ruhig?FRAGE:0, antwort='ja', laeuft=false, sichtbar=false, angehalten=false, beantwortet=false, eilBis=0, haltBei=Infinity, vorher=0, rahmen=0;
 /* Vorgelesen wird erst ab der Frage, sonst redet die Szene beim Lesen der Seite dazwischen. */
 const s=Szene(w,x=>{if(t>=WANN[11])sagt.textContent=x});
-const pfeil=document.createElement('div');pfeil.className='szene-pfeil';pfeil.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1A2433"/><path d="M15.500 11.500v17l14-8.500Z" fill="#fff"/></svg>';w.append(pfeil);
+/* Damit man das Anhalten dort sieht, wo man gerade hinschaut: Das Zeichen blitzt an der angetippten Stelle auf, und in der Pause
+   steht der Knopf zum Weiterspielen in der Sprechblase. Der Balken unten zeigt Satz für Satz, wie weit die Szene ist. */
+const blitz=document.createElement('div'), balken=document.createElement('div');
+blitz.className='szene-blitz';balken.className='szene-balken';blitz.setAttribute('aria-hidden','true');balken.setAttribute('aria-hidden','true');
+balken.innerHTML='<i></i>'.repeat(GRENZEN.length-1);w.append(blitz,balken);
+function blitze(e){
+  const r=w.getBoundingClientRect(), hier=e&&e.currentTarget===w&&e.clientX;
+  blitz.innerHTML=angehalten?PAUSE:PLAY;blitz.style.left=(hier?e.clientX-r.left:r.width/2)+'px';blitz.style.top=(hier?e.clientY-r.top:r.height/2)+'px';
+  blitz.classList.remove('an');void blitz.offsetWidth;blitz.classList.add('an');
+}
 const wartet=()=>t>=FRAGE&&!beantwortet, fertig=()=>t>=ENDE;
 /* Der Schritt, in dem t liegt; genau auf der Grenze zählt der Schritt davor, denn sein Satz steht noch da. */
 const schritt=()=>Math.max(0,GRENZEN.findIndex(g=>g>=t-.001)-1);
@@ -199,13 +210,13 @@ function tempo(){
   return i===FRAGT-1||i===GRENZEN.length-2?RUHE:Math.min(RUHE,lang/lesezeit(satz));
 }
 function stand(){
-  s.zeichne(t);
-  const ruht=wartet()||fertig(), hatte=gang.contains(document.activeElement);
+  const ruht=wartet()||fertig(), pause=angehalten&&!laeuft&&!ruht, hatte=gang.contains(document.activeElement);
   gang.classList.toggle('da',!ruht);frage.classList.toggle('da',wartet());
   gang.querySelectorAll('button').forEach(b=>{b.disabled=ruht});frage.querySelectorAll('button').forEach(b=>{b.disabled=!wartet()});
   zurueck.disabled=ruht||t<=(beantwortet?FRAGE+.05:0);
   wort.textContent=angehalten?S.spielen:S.halt;gang.classList.toggle('steht',angehalten);
-  w.classList.toggle('steht',angehalten&&!laeuft&&!ruht);
+  w.classList.toggle('steht',pause);s.zeichne(t,pause);
+  [...balken.children].forEach((x,i)=>x.style.setProperty('--voll',Math.max(0,Math.min(1,(t-GRENZEN[i])/(GRENZEN[i+1]-GRENZEN[i])))));
   nochmal.hidden=!ruht||ruhig&&wartet();
   if(ruht&&hatte)(wartet()?frage.querySelector('button'):nochmal).focus({preventScroll:true});
 }
@@ -219,10 +230,10 @@ function bild(z){
   stand();
 }
 function los(){if(laeuft||!sichtbar||ruhig||wartet()||fertig()||angehalten&&t>=haltBei)return;laeuft=true;vorher=performance.now();if(!rahmen)rahmen=requestAnimationFrame(bild)}
-function umschalten(){
+function umschalten(e){
   if(ruhig||wartet()||fertig())return;
   angehalten=!angehalten;haltBei=angehalten?t:Infinity;if(angehalten)laeuft=false;
-  stand();los();
+  blitze(e);stand();los();
 }
 frage.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
   beantwortet=true;angehalten=false;haltBei=Infinity;eilBis=0;antwort=b.dataset.antwort;s.setze(antwort);t=ruhig?ENDE:FRAGE+.05;stand();los();(ruhig?nochmal:knopf).focus({preventScroll:true});
@@ -242,6 +253,6 @@ nochmal.addEventListener('click',()=>{
   if(!ruhig)knopf.focus({preventScroll:true});
 });
 new IntersectionObserver(e=>{sichtbar=e[e.length-1].isIntersecting;if(sichtbar)los();else laeuft=false},{threshold:.6}).observe(w);
-new ResizeObserver(()=>s.zeichne(t)).observe(w);
+new ResizeObserver(stand).observe(w);
 feld.hidden=false;stand();
 })();

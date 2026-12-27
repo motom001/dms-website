@@ -40,6 +40,12 @@ LINKS = [
 ]
 ADRESSE = {bereich: {sprache: adresse for sprache, (_, adresse) in je.items()} for bereich, je in LINKS}
 
+# Unterpunkte je Bereich: Datei ab der Wurzel und Beschriftung. Sie stehen im Kopf unter ihrem Eintrag.
+UNTER = {
+    'webseite': {'de': [('index.html', 'Allgemein'), ('privat.html', 'Privat'), ('beruflich.html', 'Beruflich')],
+                 'en': [('en/index.html', 'General'), ('en/personal.html', 'Personal'), ('en/business.html', 'Business')]},
+}
+
 # Seiten der Webseite, die der Fuß nennt: Pfad ab der Wurzel.
 RECHT = {
     'de': [('impressum.html', 'Impressum'), ('datenschutz.html', 'Datenschutz'), ('code-signatur.html', 'Code-Signatur')],
@@ -48,13 +54,13 @@ RECHT = {
 T = {
     'de': dict(nav='Ablago-Seiten', sprache='Sprache', satz='Dokumentenablage für zu Hause und kleine Betriebe.',
                hilfe='Hilfe und Handbuch', katalog='Paketkatalog', code='Quellcode', spenden='Spenden', kontakt='Kontakt',
-               mail='kontakt@ablago.app', luecke='Sicherheitslücke melden:', recht='Rechtliches'),
+               mail='kontakt@ablago.app', luecke='Sicherheitslücke melden:', recht='Rechtliches', unter='Bereiche der Webseite'),
     'en': dict(nav='Ablago sites', sprache='Language', satz='Document filing for home and small businesses.',
                hilfe='Help and manual', katalog='Package catalog', code='Source code', spenden='Donate', kontakt='Contact',
-               mail='contact@ablago.app', luecke='Report a vulnerability:', recht='Legal'),
+               mail='contact@ablago.app', luecke='Report a vulnerability:', recht='Legal', unter='Areas of the website'),
 }
 
-# Zeile unter dem Fuß der Startseiten. Verzeichnisse, die Ablago führen: ein Eintrag je Verzeichnis, das Bild liegt
+# Zeile unter dem Fuß der drei Bereiche (UNTER). Verzeichnisse, die Ablago führen: ein Eintrag je Verzeichnis, das Bild liegt
 # hier im Repository, damit nichts von anderen Anbietern geladen wird.
 ZUSATZ = {
     'de': '''<p>Diese Seite setzt keine Cookies, zählt nicht mit und lädt nichts von anderen Anbietern. Sie liegt bei GitHub Pages; was GitHub dabei verarbeitet, steht unter <a href="datenschutz.html">Datenschutz</a>. <a href="https://github.com/motom001/dms-website">Quellcode der Seite</a>.</p>
@@ -66,6 +72,8 @@ ZUSATZ = {
 # Seiten dieses Repositories: Datei → (Sprache, dieselbe Seite in der anderen Sprache).
 SEITEN = {
     'index.html': ('de', 'en/index.html'),
+    'privat.html': ('de', 'en/personal.html'),
+    'beruflich.html': ('de', 'en/business.html'),
     'impressum.html': ('de', 'en/legal-notice.html'),
     'datenschutz.html': ('de', 'en/privacy.html'),
     'code-signatur.html': ('de', 'en/code-signing.html'),
@@ -79,16 +87,24 @@ def marke(bereich: str, sprache: str, heim: str) -> str:
     return f'<a class="ar-marke" href="{heim}">{ZEICHEN}<span>Ablago{name}</span></a>'
 
 
-def kopf(bereich: str, sprache: str, heim: str, de: str = '{{DE}}', en: str = '{{EN}}', attribute: str = '') -> str:
+def unterpunkte(bereich: str, sprache: str, wurzel: str, seite: str) -> str:
+    links = ''.join(f'<li><a href="{ohne_index(verweis(wurzel, pfad))}"{" aria-current=" + chr(34) + "page" + chr(34) if pfad == seite else ""}>{name}</a></li>'
+                    for pfad, name in UNTER[bereich][sprache])
+    return f'<ul class="ar-unter" aria-label="{T[sprache]["unter"]}">{links}</ul>'
+
+
+def kopf(bereich: str, sprache: str, heim: str, de: str = '{{DE}}', en: str = '{{EN}}', attribute: str = '',
+         wurzel: str = WEB, seite: str = '') -> str:
     fest = '' if bereich == 'hilfe' else ' ar-fest'
+    mit = bereich in UNTER
     links = '\n'.join(
-        f'      <li><a href="{heim if b == bereich else je[sprache][1]}"{" aria-current=" + chr(34) + "true" + chr(34) if b == bereich else ""}>'
-        f'{je[sprache][0]}</a></li>' for b, je in LINKS)
+        f'      <li{" class=" + chr(34) + "ar-ober" + chr(34) if mit and b == bereich else ""}><a href="{heim if b == bereich else je[sprache][1]}"{" aria-current=" + chr(34) + "true" + chr(34) if b == bereich else ""}>'
+        f'{je[sprache][0]}</a>{unterpunkte(b, sprache, wurzel, seite) if mit and b == bereich else ""}</li>' for b, je in LINKS)
     if sprache == 'de':
         schalter = f'<span aria-current="true">DE</span><a href="{en}" hreflang="en" lang="en" title="English">EN</a>'
     else:
         schalter = f'<a href="{de}" hreflang="de" lang="de" title="Deutsch">DE</a><span aria-current="true">EN</span>'
-    return f'''<header class="ar-kopf{fest}" lang="{sprache}"{attribute}>
+    return f'''<header class="ar-kopf{" ar-mit-unter" if mit else ""}{fest}" lang="{sprache}"{attribute}>
   <nav class="ar-innen" aria-label="{T[sprache]['nav']}">
     {marke(bereich, sprache, heim)}
     <ul class="ar-links">
@@ -138,18 +154,18 @@ def eigene_seiten() -> dict[Path, str]:
     ergebnis = {}
     for datei, (sprache, andere) in SEITEN.items():
         wurzel = '../' if sprache == 'en' else ''
-        start = datei.endswith('index.html')
+        bereich = datei in [pfad for pfad, _ in UNTER['webseite'][sprache]]
         ziel = ohne_index(verweis(wurzel, andere))
         text = (WURZEL / datei).read_text(encoding='utf-8')
-        heim = '#oben' if start else './'
-        text = einsetzen(text, 'kopf', kopf('webseite', sprache, heim, ziel, ziel), datei)
-        text = einsetzen(text, 'fuss', fuss('webseite', sprache, heim, ZUSATZ[sprache] if start else '', wurzel, datei), datei)
+        heim = '#oben' if datei.endswith('index.html') else './'
+        text = einsetzen(text, 'kopf', kopf('webseite', sprache, heim, ziel, ziel, wurzel=wurzel, seite=datei), datei)
+        text = einsetzen(text, 'fuss', fuss('webseite', sprache, heim, ZUSATZ[sprache] if bereich else '', wurzel, datei), datei)
         ergebnis[WURZEL / datei] = text
     # Die Fehlerseite gilt für jede Adresse: absolute Pfade, beide Sprachen; ihr Skript zeigt die passende.
     text = (WURZEL / '404.html').read_text(encoding='utf-8')
     je = [(sprache, heim, f' data-sprache="{sprache}"' + (' hidden' if sprache == 'en' else ''))
           for sprache, heim in (('de', '/'), ('en', '/en/'))]
-    text = einsetzen(text, 'kopf', '\n'.join(kopf('webseite', s, h, '/', '/en/', a) for s, h, a in je), '404.html')
+    text = einsetzen(text, 'kopf', '\n'.join(kopf('webseite', s, h, '/', '/en/', a, '/') for s, h, a in je), '404.html')
     text = einsetzen(text, 'fuss', '\n'.join(fuss('webseite', s, h, '', '/', attribute=a) for s, h, a in je), '404.html')
     ergebnis[WURZEL / '404.html'] = text
     return ergebnis

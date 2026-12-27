@@ -1,4 +1,4 @@
-/* Verhalten der Startseiten, ohne die Szene bei „Ablegen“ (szene.js). Alle Texte stehen in den Seiten selbst: im HTML und in `var TEXT` am Ende der Seite.
+/* Verhalten der privaten Seite, ohne die Szene bei „Ablegen“ (szene.js). Alle Texte stehen in den Seiten selbst: im HTML und in `var TEXT` am Ende der Seite.
    Ohne JavaScript bleibt alles lesbar: Der Tisch ist voll, jede Mappe liegt offen. */
 (function(){
   'use strict';
@@ -77,7 +77,7 @@
     leiste.setAttribute('role','tablist');
     var knoepfe=mappen.map(function(m,i){
       var k=d.createElement('button');
-      k.type='button';k.id='reiter-'+m.dataset.lage;k.textContent=m.dataset.name;k.className='f'+(i%4+1);
+      k.type='button';k.id='reiter-'+m.dataset.lage;k.textContent=m.dataset.name;
       k.setAttribute('role','tab');k.setAttribute('aria-controls',m.id);
       m.setAttribute('role','tabpanel');m.setAttribute('aria-labelledby',k.id);
       $('h3.name',m).remove();
@@ -98,7 +98,12 @@
         knoepfe[j].setAttribute('aria-selected',String(j===i));knoepfe[j].tabIndex=j===i?0:-1;
       });
     }
-    waehle(0);
+    /* Ein Verweis wie privat.html#mappe-auto öffnet gleich die passende Mappe. */
+    function ausAdresse(){
+      var i=mappen.findIndex(function(m){return '#'+m.id===location.hash});
+      waehle(Math.max(0,i));if(i>=0)leiste.scrollIntoView();
+    }
+    ausAdresse();addEventListener('hashchange',function(){if(/^#mappe-/.test(location.hash))ausAdresse()});
   })();
 
   /* ---------- Das Jahr: Kalender und Erinnerungen ---------- */
@@ -154,6 +159,21 @@
         k.addEventListener('click',function(){waehle(k)});t.parentNode.replaceChild(k,t);knoepfe.push(k);
       });
     }).catch(function(){});
+  })();
+
+  /* ---------- In echt: Ein Tipp auf das Bild zeigt es groß, mit einem Knopf zurück ---------- */
+  (function(){
+    if(!window.HTMLDialogElement)return;
+    var a=$('.gross'), sicht=d.createElement('dialog'), form=d.createElement('form'), zu=d.createElement('button');
+    sicht.className='gross-sicht';sicht.setAttribute('aria-label',$('img',a).alt);
+    form.method='dialog';zu.className='knopf';zu.textContent=T.schliessen;form.appendChild(zu);sicht.appendChild(form);d.body.appendChild(sicht);
+    a.addEventListener('click',function(e){
+      if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+      e.preventDefault();
+      var bild=$('img',sicht)||sicht.appendChild(d.createElement('img'));
+      bild.src=$('img',a).currentSrc||$('img',a).src;bild.alt=$('img',a).alt;
+      sicht.showModal();
+    });
   })();
 
   /* ---------- Loslassen: der Aktenvernichter ---------- */

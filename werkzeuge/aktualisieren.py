@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Hält die Startseite auf dem Stand von Ablago – ohne Baustufe für die Seite selbst.
+Hält die private Seite auf dem Stand von Ablago – ohne Baustufe für die Seite selbst.
 
 **Lebenslagen** („Was trifft auf dich zu?“): Die Seite spricht in Lebenslagen („Ich habe ein Auto“), nicht in
-Paketen. Was Ablago in jeder Lage tut, steht als Text in index.html und en/index.html (die Mappen mit `data-lage`). Darunter
+Paketen. Was Ablago in jeder Lage tut, steht als Text in privat.html und en/personal.html (die Mappen mit `data-lage`). Darunter
 nennt ein Nebensatz die Pakete, die der Einrichtungsassistent dafür holt. Welche das sind, steht unten in LAGEN;
 die Namen kommen aus dem Paketkatalog (`katalog.json`), auf Englisch aus EN, bis der Katalog selbst Englisch kann.
-Das Ergebnis steht zwischen `/* pakete:anfang */` und `/* pakete:ende */` in index.html und en/index.html.
+Das Ergebnis steht zwischen `/* pakete:anfang */` und `/* pakete:ende */` in privat.html und en/personal.html.
 
 Aufruf:
   python3 werkzeuge/aktualisieren.py [--katalog <datei oder URL>]
@@ -14,7 +14,7 @@ Aufruf:
 Ohne --katalog nimmt das Werkzeug den veröffentlichten Katalog. Nach einem neuen oder umbenannten Paket einmal
 laufen lassen und das Ergebnis als Pull Request einreichen. Fehlt ein Paket im Katalog, bricht es ab.
 
-Die Bildschirmfotos der Startseite kommen direkt aus dem Handbuch (help.ablago.app, ebenfalls GitHub Pages)
+Die Bildschirmfotos der Webseite kommen direkt aus dem Handbuch (help.ablago.app, ebenfalls GitHub Pages)
 und sind damit immer so aktuell wie das Handbuch.
 """
 import argparse
@@ -35,8 +35,6 @@ LAGEN = {
     'kinder': ['aemter', 'gesundheit'],
     'haus': ['haus', 'vertraege', 'rechnung_bestellung'],
     'vermieten': ['vermietung', 'vertraege', 'rechnung_bestellung'],
-    'selbstaendig': ['rechnung_bestellung', 'kontierung', 'pdfa'],
-    'betrieb': ['rechnung_bestellung', 'kontierung', 'compliance'],
     'papier': ['texterkennung', 'trennblatt', 'leerseiten'],
 }
 
@@ -99,7 +97,7 @@ def block(pakete: dict, sprache: str) -> str:
 def pakete_schreiben(katalog: dict) -> list[str]:
     pakete = {p['id']: p for p in katalog['pakete']}
     geaendert = []
-    for datei, sprache in (('index.html', 'de'), ('en/index.html', 'en')):
+    for datei, sprache in (('privat.html', 'de'), ('en/personal.html', 'en')):
         pfad = WURZEL / datei
         alt = pfad.read_text(encoding='utf-8')
         if not MARKE.search(alt):

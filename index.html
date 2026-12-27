@@ -9,8 +9,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:title" content="Ablago">
-<meta property="og:description" content="Irgendwo hier liegt deine Kündigungsfrist. Ablago findet sie, legt den Brief ab und meldet sich rechtzeitig.">
+<meta property="og:title" content="Ablago – Dokumentenablage für zu Hause und kleine Betriebe">
+<meta property="og:description" content="Alle Papiere an einem Ort, auf deinem eigenen Gerät. Für zu Hause und für den Betrieb.">
 <meta property="og:image" content="https://ablago.app/bilder/teilen-de.jpg">
 <meta property="og:url" content="https://ablago.app/">
 <link rel="canonical" href="https://ablago.app/">
@@ -20,21 +20,20 @@
 <link rel="preload" href="schriften/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="rahmen.css">
 <link rel="stylesheet" href="start.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="bereiche.css">
+<script>
+  /* Alte Verweise auf Abschnitte, die jetzt auf den Unterseiten stehen. */
+  if(/^#mappe-(selbstaendig|betrieb)$/.test(location.hash))location.replace('beruflich.html');
+  else if(/^#(lebenslagen|ansehen|mappe-.+)$/.test(location.hash))location.replace('privat.html'+location.hash);
+</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="s-werke" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#0B6E63"/><path d="M23 5 10 23h8l-3 12 15-19h-9Z" fill="#fff"/></symbol>
-<symbol id="s-klammer" viewBox="0 0 64 28"><path d="M12 8h38a6.5 6.5 0 0 1 0 13H13a9 9 0 0 1 0-18h34" fill="none" stroke="#0006" stroke-width="3" transform="translate(1 2)"/><path d="M12 8h38a6.5 6.5 0 0 1 0 13H13a9 9 0 0 1 0-18h34" fill="none" stroke="#7C8896" stroke-width="3.4" stroke-linecap="round"/><path d="M12 7.4h38a6.5 6.5 0 0 1 6 4" fill="none" stroke="#E4E9EE" stroke-width="1.1"/></symbol>
-<symbol id="s-spiel" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#E8A33D"/><path d="M15.500 11.500v17l14-8.500Z" fill="#1A2433"/></symbol>
-<symbol id="s-kasten" viewBox="0 0 34 34"><rect x="3" y="5" width="26" height="26" fill="#fff" stroke="#1A2433" stroke-width="2.500"/><path d="M8 17c3 3 4 6 5 9C17 16 23 8 32 2" fill="none" stroke="#22409A" stroke-width="3.400" stroke-linecap="round"/></symbol>
-</defs></svg>
 <!-- kopf:anfang (werkzeuge/rahmen.py) -->
-<header class="ar-kopf ar-fest" lang="de">
+<header class="ar-kopf ar-mit-unter ar-fest" lang="de">
   <nav class="ar-innen" aria-label="Ablago-Seiten">
     <a class="ar-marke" href="#oben"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="21"/><path d="M12 60H28c4 8 11 12 20 12s16-4 20-12H84v16a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6Z" fill="#FFFFFF"/><g transform="rotate(-12 48 32)"><rect x="33" y="12" width="30" height="40" rx="4" fill="#E8A33D"/></g></svg><span>Ablago</span></a>
     <ul class="ar-links">
-      <li><a href="#oben" aria-current="true">Webseite</a></li>
+      <li class="ar-ober"><a href="#oben" aria-current="true">Webseite</a><ul class="ar-unter" aria-label="Bereiche der Webseite"><li><a href="./" aria-current="page">Allgemein</a></li><li><a href="privat.html">Privat</a></li><li><a href="beruflich.html">Beruflich</a></li></ul></li>
       <li><a href="https://help.ablago.app/installieren/aktuell/">Installieren</a></li>
       <li><a href="https://help.ablago.app/">Hilfe</a></li>
       <li><a href="https://cdn.ablago.app/">Videos</a></li>
@@ -46,226 +45,45 @@
 </header>
 <!-- kopf:ende -->
 
-<main id="oben">
-  <section class="tisch">
+<main id="oben" class="allg">
+  <section class="a-kopf">
     <div class="innen">
-      <div class="sagt">
-        <h1 aria-live="polite">Irgendwo hier liegt deine Kündigungsfrist.</h1>
-        <p class="dazu">Ablago ist eine digitale Ablage für Post, Verträge und Rechnungen, ein Dokumentenmanagementsystem (DMS) für zu Hause. Es liest mit, schlägt die richtige Mappe vor und meldet sich, bevor es zu spät ist.</p>
-        <ul class="haken">
-          <li>Post wird erkannt</li>
-          <li>Fristen im Blick</li>
-          <li>Bleibt bei dir</li>
-          <li>Kostenlos und offen</li>
-        </ul>
-        <div class="tun">
-          <button class="knopf" id="aufraeumen" type="button" hidden>Aufräumen lassen</button>
-          <a class="still" href="#startklar">Ablago installieren</a>
-        </div>
-      </div>
+      <h1>Alle Papiere an einem Ort. Auf deinem eigenen Gerät.</h1>
+      <p class="dazu">Ablago ist eine digitale Ablage für Post, Verträge und Rechnungen, ein Dokumentenmanagementsystem (DMS). Es erkennt, was hereinkommt, schlägt die passende Mappe vor und meldet sich, bevor Fristen ablaufen. Kostenlos und quelloffen.</p>
     </div>
-    <div class="stapel" role="img" aria-label="Ein Schreibtisch voller Papier: Briefe, ein Kassenbon, Umschläge, ein Werbezettel, eine Kinderzeichnung und eine Tasse Kaffee. Mittendrin liegt der Brief der Stadtwerke mit der Kündigungsfrist 30. September 2027.">
-      <svg class="tasse" viewBox="0 0 150 150"><ellipse cx="78" cy="86" rx="60" ry="58" fill="#0004"/><path d="M112 34c20-16 34 2 18 20" fill="none" stroke="#E9E4DA" stroke-width="12" stroke-linecap="round"/><circle cx="70" cy="74" r="56" fill="#F6F2EA"/><circle cx="70" cy="74" r="47" fill="#D8D1C4"/><circle cx="70" cy="76" r="45" fill="#4A2A17"/><path d="M36 62a38 38 0 0 1 40-23" fill="none" stroke="#8A5A38" stroke-width="5" stroke-linecap="round"/></svg>
-      <div class="ding papier umschlag gelb" data-ziel="3" style="--x:3%;--y:57%;--r:-14deg"><b>Bescheid</b></div>
-      <div class="ding papier amt" data-ziel="0" style="--x:52%;--y:47%;--r:9deg"><b>Betriebskostenabrechnung</b><br>Lindenstraße 23, 2. OG links<i></i><i style="--w:86%"></i><i style="--w:94%"></i><i style="--w:70%"></i><br>Nachzahlung: 212,40 €<i style="--w:60%"></i><i style="--w:80%"></i></div>
-      <div class="ding papier brief" data-ziel="brief" style="--x:27%;--y:20%;--r:-7deg">
-        <div class="kopf"><div class="firma">Stadtwerke<br>Musterstadt</div><div class="firma"><svg><use href="#s-werke"/></svg></div></div>
-        Lena Becker<br>Lindenstraße 23
-        <b class="betreff">Ihr Stromvertrag SV-4711</b>
-        Guten Tag Lena Becker,<i></i><i style="--w:92%"></i><i style="--w:64%"></i>
-        <p style="margin-top:1em">Ihr Abschlag beträgt 98,00 € im Monat. Kündigen können Sie <mark>bis zum 30.09.2027</mark>.</p><i style="--w:88%"></i><i style="--w:46%"></i>
-      </div>
-      <div class="ding papier durchschlag" data-ziel="1" style="--x:63%;--y:14%;--r:13deg"><b>Werkstattauftrag</b><table><tr><td>Bremsen vorn</td><td>189,–</td></tr><tr><td>HU fällig: März</td><td></td></tr><tr><td>Öl</td><td>64,–</td></tr><tr><td></td><td></td></tr></table></div>
-      <div class="ding papier umschlag" data-ziel="2" style="--x:14%;--y:5%;--r:5deg"><span>Lena Becker<br>Lindenstraße 23</span></div>
-      <div class="ding papier kinderbild" data-ziel="wand" style="--x:57%;--y:-4%;--r:-9deg"><svg viewBox="0 0 190 140" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect width="190" height="140" fill="#FFFDF6"/><path d="M4 122c20-7 34 6 54-1s40 5 62-1 40 4 66-2M8 130c30-6 50 4 84-2s60 4 90-1" stroke="#4FA350" stroke-width="5"/><circle cx="160" cy="28" r="14" stroke="#F0A81E" stroke-width="6"/><path d="M160 3v5M137 13l5 5M134 34l7-1M142 50l5-5M165 54l-1-6M181 45l-5-4" stroke="#F0A81E" stroke-width="4"/><path d="M52 118 54 66l54-2 1 54M46 68l34-32 36 30" stroke="#C93A32" stroke-width="5"/><path d="M72 118l1-28 17-1v29M62 76h12v9H62ZM90 76h11v8H90Z" stroke="#2A62B8" stroke-width="4"/><path d="M134 118V92M134 100l-10-5M134 100l10-7M134 78a7 7 0 1 0 .1 0M20 118V96M20 103l-8-5M20 103l9-5M20 84a6 6 0 1 0 .1 0" stroke="#5B3A8C" stroke-width="4"/></svg></div>
-      <div class="ding papier flyer" data-ziel="weg" style="--x:74%;--y:33%;--r:-6deg">2 Pizzen<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="#E0A24A"/><circle cx="30" cy="30" r="24" fill="#F7D774"/><g fill="#B3261C"><circle cx="21" cy="20" r="5"/><circle cx="39" cy="24" r="5"/><circle cx="26" cy="39" r="5"/><circle cx="42" cy="41" r="4"/></g><path d="M30 30 58 22M30 30l8 28" stroke="#D8372B" stroke-width="2"/></svg>1 Preis<small>nur diese Woche</small></div>
-      <div class="ding papier bon" data-ziel="0" style="--x:9%;--y:31%;--r:-17deg"><p>ELEKTRO MUSTER<br>Musterstadt</p><hr><div><span>Waschmasch.</span></div><div><span></span><span>549,00</span></div><div class="verblasst"><span>Garantie +</span><span>79,00</span></div><hr><div class="verblasst"><b>Summe</b><b>628,00</b></div><p class="verblasst">14.12.2024<br>Vielen Dank!</p></div>
-      <div class="ding zettel" data-ziel="3" style="--x:36%;--y:46%;--r:5deg"><span>Strom kündigen!! Bis wann??</span></div>
-      <ul class="mappen"><li><b>Wohnung</b></li><li><b>Auto</b></li><li><b>Kinder</b></li><li><b>Ämter</b></li></ul>
+    <div class="tueren">
+      <a class="tuer t-privat" href="privat.html">
+        <span class="t-bild" aria-hidden="true">
+          <span class="papier u1"></span>
+          <span class="papier u2"><b>Ihr Stromvertrag</b><i></i><i style="--w:86%"></i><i style="--w:62%"></i><span><mark>Kündigen bis 30.09.2027</mark></span><i style="--w:90%"></i></span>
+          <span class="papier u3"><b>Werkstattauftrag</b><em>HU fällig: März</em></span>
+          <span class="u4">Strom kündigen!!</span>
+        </span>
+        <span class="t-text"><b>Für zu Hause</b><span>Miete, Auto, Kinder, Haus: was im Schrank liegt und im Postfach ankommt.</span><u>Zur privaten Nutzung</u></span>
+      </a>
+      <a class="tuer t-beruf" href="beruflich.html">
+        <span class="t-bild" aria-hidden="true"><span class="liste"><span class="z kopfz"><span>Rechnung</span><span>Fällig</span><span>Betrag</span></span><span class="z"><span>Nordwald Holzhandel</span><span>02.11.</span><span>1.409,55 €</span></span><span class="z"><span>Wartung Kreissäge</span><span>14.11.</span><span>312,00 €</span></span><span class="z"><span>Haftpflicht Betrieb</span><span>15.01.</span><span>684,20 €</span></span><span class="z"><span>Sägeblätter</span><span>bezahlt</span><span>228,90 €</span></span></span></span>
+        <span class="t-text"><b>Für den Betrieb</b><span>Rechnungen, Rechte, Vertretung, Nachweise: für Selbständige und Betriebe.</span><u>Zur beruflichen Nutzung</u></span>
+      </a>
     </div>
   </section>
 
-  <section class="feld ablegen" aria-labelledby="t-ablegen">
+  <section class="feld a-tut" aria-labelledby="t-tut">
     <div class="innen">
-      <h2 id="t-ablegen">Ablegen</h2>
-      <p class="dazu">Ablago holt die Post, liest sie und weiß, in welche Mappe sie gehört. Du schaust kurz drüber und sagst: stimmt.</p>
-      <ol class="erzaehlt">
-        <li>Ablago schaut im Postfach nach Absendern, die du genannt hast. Die Rechnung von Elektro Muster nimmt es mit, Werbung und Opas Brief lässt es liegen.</li>
-        <li>Es liest das Blatt und streicht an, was wichtig ist: Rechnung, Elektro Muster, 549 Euro, zahlen bis 28. Februar.</li>
-        <li>Es geht um die Waschmaschine. Für die gibt es schon eine Mappe, da gehört die Rechnung hin.</li>
-        <li>Du schaust kurz drüber und sagst: stimmt.</li>
-      </ol>
-    </div>
-    <div class="szene" role="img" aria-label="Gezeichnete Szene: Ablago, eine kleine blaue Mappe mit Augen, holt eine Rechnung aus dem Postfach, streicht das Wichtige an und bringt sie in die Mappe „Waschmaschine“."></div>
-    <div class="szene-boden">
-      <div class="innen">
-        <div class="szene-steuer" hidden>
-          <p class="szene-sagt nurvorlesen" aria-live="polite"></p>
-          <div class="szene-gang">
-            <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4v16L6 12z"/></svg>Zurück</button>
-            <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="an" d="M6 4h4.500v16H6zM13.500 4H18v16h-4.500z"/><path class="aus" d="M6 3v18l15-9z"/></svg><span>Anhalten</span></button>
-            <button type="button">Weiter<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l12-8z"/></svg></button>
-          </div>
-          <div class="szene-frage" role="group" aria-label="Hast du das so gemeint?"><button class="knopf dunkel" type="button" data-antwort="ja">Stimmt, ablegen</button><button class="still" type="button" data-antwort="nein">Lieber in die Mappe „Wohnung“</button></div>
-          <button class="szene-nochmal still" type="button" hidden>Noch mal von vorn</button>
-        </div>
-        <div class="wege">
-          <div><h3>Fotografieren</h3><p>Brief auf den Tisch, Handy drüber, fertig.</p></div>
-          <div><h3>Scannen</h3><p>Auch einen ganzen Stapel auf einmal.</p></div>
-          <div><h3>Abholen lassen</h3><p>Du nennst die Absender, Ablago holt deren Post aus deinem Postfach.</p></div>
-        </div>
+      <h2 id="t-tut">Was Ablago dir abnimmt</h2>
+      <div class="drei">
+        <div><h3>Ablegen</h3><p>Fotografieren, scannen oder aus dem Postfach holen. Ablago liest das Blatt, schlägt die Mappe vor und übernimmt Betrag und Datum. Du bestätigst.</p></div>
+        <div><h3>Wiederfinden</h3><p>Die Suche liest auch gescanntes Papier. Mappen verweisen aufeinander: Vom Vertrag kommst du zur Rechnung und zum Vertragspartner.</p></div>
+        <div><h3>Erinnern</h3><p>Kündigungsfristen, Garantien und Aufgaben stehen unter „Zu erledigen“. Auf Wunsch kommt morgens eine Zusammenfassung per E-Mail.</p></div>
       </div>
+      <figure class="a-bild"><picture><source media="(prefers-color-scheme: dark)" srcset="https://help.ablago.app/benutzer/aktuell/bilder/readme-dunkel.png"><img src="https://help.ablago.app/benutzer/aktuell/bilder/readme.png" width="1536" height="864" alt="Die Ablage von Ablago am Computer: links die Ansichten, in der Mitte die Liste, rechts die geöffnete Mappe mit dem Stromvertrag, Beispieldaten" loading="lazy"></picture><figcaption>So sieht Ablago im Browser aus: links die Ansichten, in der Mitte die Liste, rechts die geöffnete Mappe. Alle Daten sind erfunden.</figcaption></figure>
     </div>
   </section>
 
-  <section class="feld behalten" id="lebenslagen" aria-labelledby="t-behalten">
-    <div class="innen">
-      <h2 id="t-behalten">Behalten</h2>
-      <p class="dazu">Alles, was zu einer Sache gehört, liegt in einer Mappe. Zieh die heraus, die nach deinem Leben klingt.</p>
-      <div class="register">
-        <div class="reiter" aria-label="Lebenslagen"></div>
-        <article class="mappe f1" id="mappe-miete" data-lage="miete" data-name="Ich wohne zur Miete">
-          <h3 class="name">Ich wohne zur Miete</h3>
-          <ul class="blaetter">
-            <li class="papier"><h3>Mietvertrag und Nebenkosten</h3><p>Mietvertrag, Mieterhöhung und Betriebskostenabrechnungen liegen beisammen. Die Nachzahlung vom letzten Jahr findest du sofort.</p></li>
-            <li class="papier"><h3>Verträge und Versicherungen</h3><p>Handy, Strom, Hausrat: Ablago rechnet aus, bis wann du kündigen kannst, und erinnert dich rechtzeitig.</p></li>
-            <li class="papier"><h3>Garantie und Kassenbon</h3><p>Der Kassenbon der Waschmaschine ist abgelegt, bevor er verblasst. Bevor die Garantie endet, sagt Ablago Bescheid.</p></li>
-          </ul>
-        </article>
-        <article class="mappe f2" id="mappe-auto" data-lage="auto" data-name="Ich habe ein Auto">
-          <h3 class="name">Ich habe ein Auto</h3>
-          <ul class="blaetter">
-            <li class="papier"><h3>HU nicht verpassen</h3><p>Ablago kennt den Termin der Hauptuntersuchung und erinnert dich rechtzeitig.</p></li>
-            <li class="papier"><h3>Alles zum Auto an einem Ort</h3><p>Fahrzeugbrief, Versicherung und Werkstattrechnungen hängen am Auto.</p></li>
-            <li class="papier"><h3>Prüfbericht per QR-Code</h3><p>Den Code auf dem HU-Bericht liest Ablago selbst und holt den Bericht auf Knopfdruck.</p></li>
-          </ul>
-        </article>
-        <article class="mappe f3" id="mappe-arbeit" data-lage="arbeit" data-name="Ich bin angestellt">
-          <h3 class="name">Ich bin angestellt</h3>
-          <ul class="blaetter">
-            <li class="papier"><h3>Arbeit beisammen</h3><p>Arbeitsvertrag, Lohnabrechnungen und Betriebsrente liegen in einer Mappe.</p></li>
-            <li class="papier"><h3>Für die Steuererklärung</h3><p>Lohnsteuerbescheinigung, Spendenquittungen und Jahresbelege der Bank landen im richtigen Steuerjahr.</p></li>
-            <li class="papier"><h3>Krankmeldung und Vorsorge</h3><p>Krankschreibungen und Termine beim Betriebsarzt sind abgelegt und schnell gefunden.</p></li>
-          </ul>
-        </article>
-        <article class="mappe f4" id="mappe-kinder" data-lage="kinder" data-name="Wir haben Kinder">
-          <h3 class="name">Wir haben Kinder</h3>
-          <ul class="blaetter">
-            <li class="papier"><h3>Urkunden griffbereit</h3><p>Geburtsurkunde, Ausweise und Schulbescheinigungen findest du, wenn ein Amt danach fragt.</p></li>
-            <li class="papier"><h3>Bescheide mit Frist</h3><p>Kommt ein Bescheid, etwa zum Kindergeld, merkt sich Ablago die Einspruchsfrist.</p></li>
-            <li class="papier"><h3>U-Heft und Impfungen</h3><p>Arztbriefe, U-Heft und Impfungen jedes Kindes in seiner Mappe.</p></li>
-          </ul>
-        </article>
-        <article class="mappe f1" id="mappe-haus" data-lage="haus" data-name="Wir haben ein Haus">
-          <h3 class="name">Wir haben ein Haus</h3>
-          <ul class="blaetter">
-            <li class="papier"><h3>Wartungen im Blick</h3><p>Heizung, Schornstein und Rauchmelder: Ablago erinnert, bevor die nächste Wartung fällig ist.</p></li>
-            <li class="papier"><h3>Zählerstände</h3><p>Strom, Gas und Wasser ablesen und den Verbrauch über die Jahre sehen.</p></li>
-            <li class="papier"><h3>Handwerker und Garantien</h3><p>Rechnungen und Garantien hängen am Haus und an der Heizung, zu der sie gehören.</p></li>
-          </ul>
-        </article>
-        <article class="mappe f2" id="mappe-vermieten" data-lage="vermieten" data-name="Ich vermiete">
-          <h3 class="name">Ich vermiete</h3>
-          <ul class="blaetter">
-            <li class="papier"><h3>Nebenkosten je Wohnung</h3><p>Betriebskostenabrechnungen je Wohnung, mit Frist bis zur Abrechnung.</p></li>
-            <li class="papier"><h3>Mietverträge und Fristen</h3><p>Mieterhöhung und Kündigung: Ablago rechnet die Fristen aus.</p></li>
-            <li class="papier"><h3>Ausgaben je Objekt</h3><p>Rechnungen ordnest du der Wohnung zu, für die sie angefallen sind.</p></li>
-          </ul>
-        </article>
-        <article class="mappe f3" id="mappe-selbstaendig" data-lage="selbstaendig" data-name="Ich bin selbständig">
-          <h3 class="name">Ich bin selbständig</h3>
-          <ul class="blaetter">
-            <li class="papier"><h3>Rechnungen im Griff</h3><p>Eingehend und ausgehend, mit offen, bezahlt und überfällig, die Umsatzsteuer nach Sätzen aufgeteilt.</p></li>
-            <li class="papier"><h3>Gleich richtig kontiert</h3><p>Kostenstellen und Sachkonten, damit die Buchhaltung weiß, wohin eine Rechnung gehört.</p></li>
-            <li class="papier"><h3>Archiv für Jahre</h3><p>Eine Archivfassung als PDF/A zu jedem Beleg, auch in vielen Jahren noch lesbar.</p></li>
-          </ul>
-        </article>
-        <article class="mappe f4" id="mappe-betrieb" data-lage="betrieb" data-name="Ich habe einen Betrieb">
-          <h3 class="name">Ich habe einen Betrieb</h3>
-          <ul class="blaetter">
-            <li class="papier"><h3>Jeder sieht, was ihn angeht</h3><p>Du legst je Person oder Gruppe fest, wer Verträge und Rechnungen sieht, ändert oder nur liest.</p></li>
-            <li class="papier"><h3>Aufgaben weitergeben</h3><p>Eine Rechnung prüfen lassen, eine Frist abgeben: Im Urlaub übernimmt die Vertretung.</p></li>
-            <li class="papier"><h3>Wissen, wie ihr arbeitet</h3><p>Beschreibt einmal eure Abläufe. Ablago hält jeden Monat fest, was eingerichtet ist und was passiert ist.</p></li>
-          </ul>
-        </article>
-        <article class="mappe f1" id="mappe-papier" data-lage="papier" data-name="Ich habe viel Papier">
-          <h3 class="name">Ich habe viel Papier</h3>
-          <ul class="blaetter">
-            <li class="papier"><h3>Ganze Stapel auf einmal</h3><p>Briefe in einem Rutsch scannen, Trennblätter teilen sie in einzelne Post.</p></li>
-            <li class="papier"><h3>Leere Rückseiten erkannt</h3><p>Beim beidseitigen Scannen markiert Ablago leere Seiten.</p></li>
-            <li class="papier"><h3>Suche im gescannten Text</h3><p>Ablago liest den Text auf jedem Scan, du findest jedes Wort wieder.</p></li>
-          </ul>
-        </article>
-      </div>
-      <div class="kette-text">
-        <h3>Ein Griff, und alles hängt dran</h3>
-        <p>Mappen verweisen aufeinander, so wie im echten Leben. Öffnest du das Haus, findest du die Heizung. An der Heizung hängt der Wartungsvertrag, am Vertrag die Rechnung. Kein Blatt liegt doppelt.</p>
-      </div>
-      <ol class="kette">
-        <li class="f4"><span>Immobilie</span><b>Unser Haus</b><svg aria-hidden="true"><use href="#s-klammer"/></svg></li>
-        <li class="f1"><span>Wartung</span><b>Heizung</b><svg aria-hidden="true"><use href="#s-klammer"/></svg></li>
-        <li class="f2"><span>Vertrag</span><b>Wartungsvertrag</b><svg aria-hidden="true"><use href="#s-klammer"/></svg></li>
-        <li class="f3"><span>Rechnung</span><b>Wartung 2026</b></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="feld jahr" aria-labelledby="t-jahr">
-    <div class="innen">
-      <h2 id="t-jahr">Dreh mal am Jahr</h2>
-      <p class="dazu">Die Kündigungsfrist aus dem Brief hast du längst vergessen. Darfst du auch. Schieb das Datum weiter und schau, wann Ablago sich meldet.</p>
-      <div class="jahr-reihe">
-        <div class="kalender" aria-hidden="true"><div class="blatt"><span>August</span><b>31</b><span>Dienstag</span></div></div>
-        <div>
-          <div class="meldung" aria-live="polite"><p id="meldung-1">Stromvertrag kündigen?</p><p id="meldung-2">Die Frist endet am 30. September. Ein neuer Tarif wäre jetzt noch drin.</p></div>
-          <input id="tag" type="range" min="1" max="365" value="243" aria-label="Tag im Jahr 2027">
-          <ul class="monate" aria-hidden="true"><li>J</li><li>F</li><li>M</li><li>A</li><li>M</li><li>J</li><li>J</li><li>A</li><li>S</li><li>O</li><li>N</li><li>D</li></ul>
-          <div class="tun"><button class="knopf dunkel" id="weiter" type="button">Bis zur nächsten Erinnerung blättern</button></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="feld echt" id="ansehen" aria-labelledby="t-echt">
-    <div class="innen">
-      <h2 id="t-echt">Und so sieht das in echt aus</h2>
-      <p class="dazu">Da ist er wieder, unser Stromvertrag. <span data-bereich="links">Links wählst du</span>, <span data-bereich="mitte">in der Mitte siehst du die Liste</span>, <span data-bereich="rechts">rechts liegt die offene Mappe</span>. Am Handy steht alles untereinander.</p>
-      <div class="zeigen">
-        <figure><a class="gross" href="https://help.ablago.app/benutzer/aktuell/bilder/readme.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://help.ablago.app/benutzer/aktuell/bilder/readme-dunkel.png"><img src="https://help.ablago.app/benutzer/aktuell/bilder/readme.png" width="1536" height="864" alt="Die Ablage von Ablago am Computer: links die Ansichten, in der Mitte die Liste, rechts die geöffnete Mappe mit dem Stromvertrag, Beispieldaten" loading="lazy"></picture></a><figcaption>Links eine Ansicht wählen, in der Liste eine Mappe anklicken: Sie öffnet sich rechts.</figcaption></figure>
-        <figure class="handy"><a href="https://help.ablago.app/benutzer/aktuell/bilder/anstehend-handy.png"><img src="https://help.ablago.app/benutzer/aktuell/bilder/anstehend-handy.png" width="390" height="844" alt="Zu erledigen als Monat am Handy" loading="lazy"></a><figcaption>Deine Fristen als Monat, am Handy.</figcaption></figure>
-      </div>
-      <div class="videos">
-        <a href="https://cdn.ablago.app/#einrichten/play"><svg aria-hidden="true"><use href="#s-spiel"/></svg><span><b>Ablago einrichten</b><span>Vom ersten Aufruf bis zur fertigen Ablage.</span></span></a>
-        <a href="https://cdn.ablago.app/#neue-post-ablegen/play"><svg aria-hidden="true"><use href="#s-spiel"/></svg><span><b>Neue Post ablegen</b><span>Eine Werkstattrechnung kommt rein und findet ihre Mappe.</span></span></a>
-        <a href="https://cdn.ablago.app/#zu-erledigen/play"><svg aria-hidden="true"><use href="#s-spiel"/></svg><span><b>Zu erledigen abarbeiten</b><span>Einmal durch, und Erledigtes verschwindet.</span></span></a>
-      </div>
-      <p>Ablago arbeitet auch mit anderen zusammen: Homey und Home Assistant lassen bei neuer Post eine Lampe leuchten, Thunderbird legt E-Mails mit einem Klick ab. <a href="https://github.com/motom001/dms-clients#readme">Alle Verbindungen</a></p>
-      <p class="klein">Bilder und Videos zeigen erfundene Beispieldaten. <a href="https://cdn.ablago.app/">Alle Videos</a> · <a href="https://help.ablago.app/benutzer/aktuell/kann/">Alles, was Ablago kann</a></p>
-    </div>
-  </section>
-
-  <section class="feld loslassen" aria-labelledby="t-loslassen">
-    <div class="innen">
-      <h2 id="t-loslassen">Loslassen</h2>
-      <p class="dazu">Der schönste Teil. Was sicher abgelegt ist, muss oft nicht mehr im Schrank stehen. Such dir etwas aus und steck es in den Aktenvernichter.</p>
-      <div class="wolf-reihe">
-        <div>
-          <ul class="auswahl">
-            <li><button type="button" data-sagt="Weg damit. Werbung braucht keine Mappe.">Pizza-Flyer<small>„nur diese Woche“, von vor drei Wochen</small></button></li>
-            <li><button type="button" data-sagt="Weg. Der Scan bleibt in deiner Mappe.">Kontoauszug von 2019<small>gescannt und abgelegt</small></button></li>
-            <li><button type="button" data-halt data-sagt="Halt! Original behalten. Es liegt im roten Ordner.">Geburtsurkunde<small>gibt es nur einmal</small></button></li>
-            <li><button type="button" data-sagt="Weg. Hat sich richtig gut angefühlt.">Gebrauchsanweisung vom Toaster<small>in 14 Sprachen</small></button></li>
-          </ul>
-          <p class="klein">Ablago merkt sich auch, wo ein Original im Schrank liegt, und löscht deine Dokumente nie von allein. Was du auf Papier aufheben solltest, steht in der Hilfe: <a href="https://help.ablago.app/benutzer/aktuell/original/">Original behalten oder vernichten?</a></p>
-        </div>
-        <div class="wolf">
-          <div class="schlitz" aria-hidden="true"></div>
-          <div class="maschine"><p role="status">Bereit. Was darf weg?</p></div>
-          <div class="reste" aria-hidden="true"></div>
-          <div class="streifen" aria-hidden="true"></div>
-          <div class="korb" aria-hidden="true"></div>
-        </div>
-      </div>
+  <section class="feld a-beides" aria-labelledby="t-beides">
+    <div class="innen beides">
+      <h2 id="t-beides">Privat und beruflich? Geht in einer Ablage.</h2>
+      <div><p>Wer selbständig ist, hat den Mietvertrag und die Kundenrechnung oft auf demselben Tisch. Ablago ist in beiden Fällen dasselbe Programm. Ansichten und Rechte trennen, was getrennt gehört.</p><p>Bei der Einrichtung sagst du, wofür du Ablago nutzt. Danach siehst du nur die Bereiche, die du dafür brauchst. Alles Weitere schaltest du später dazu.</p></div>
     </div>
   </section>
 
@@ -284,20 +102,65 @@
     </div>
   </section>
 
-  <section class="feld schluss" id="startklar" aria-labelledby="start">
-    <div class="innen schluss-reihe">
-      <p class="akrostichon"><span><b>A</b>blegen</span><span><b>B</b>ehalten</span><span><b>L</b>oslassen</span><span><b>A</b>blago</span><span><b>G</b>ibt</span><span><b>O</b>rdnung</span></p>
-      <div class="laufzettel">
-        <h2 id="start">Laufzettel bis zur ersten Mappe</h2>
-        <ol>
-          <li><svg aria-hidden="true"><use href="#s-kasten"/></svg><div><h3>Gerät aussuchen</h3><p>Ein Netzwerkspeicher (NAS), ein Mini-PC oder ein Raspberry Pi 4 oder 5 genügt. <a href="https://help.ablago.app/installieren/aktuell/plattformen/">Geprüfte Plattformen</a></p></div></li>
-          <li><svg aria-hidden="true"><use href="#s-kasten"/></svg><div><h3>Installieren</h3><p>Aus dem App-Store deines Heimservers (umbrelOS, ZimaOS, CasaOS), mit einer Vorlage für dein NAS oder mit Docker Compose.</p></div></li>
-          <li><svg aria-hidden="true"><use href="#s-kasten"/></svg><div><h3>Sagen, was dich betrifft</h3><p>Miete, Auto, Kinder: Der Einrichtungsassistent holt dazu die passenden Mappen.</p></div></li>
-        </ol>
+  <section class="feld a-start" id="startklar" aria-labelledby="start">
+    <div class="innen">
+      <h2 id="start">In drei Schritten zur ersten Mappe</h2>
+      <ol class="schritte">
+        <li><h3>Gerät aussuchen</h3><p>Zum Ausprobieren genügt dein Windows-PC. Soll die ganze Familie an Ablago, brauchst du ein Gerät, das immer an ist: einen Netzwerkspeicher (NAS), einen Mini-PC oder einen Raspberry Pi. <a href="https://help.ablago.app/installieren/aktuell/plattformen/">Geprüfte Geräte</a></p></li>
+        <li><h3>Installieren</h3><p>Unter Windows wie jedes andere Programm, nur für dich und ohne Adminrechte. Für ein NAS oder einen Heimserver führt dich die Anleitung Schritt für Schritt. Kennt sich jemand in der Familie mit so einem Gerät aus, hol ihn oder sie dazu.</p></li>
+        <li><h3>Sagen, was dich betrifft</h3><p>Miete, Auto, Kinder oder Betrieb: Der Einrichtungsassistent holt dazu die passenden Mappen.</p></li>
+      </ol>
+      <div class="tun"><a class="knopf dunkel" href="https://help.ablago.app/installieren/aktuell/">Zur Installationsanleitung</a><a class="still" href="https://help.ablago.app/installieren/aktuell/windows-programm/">Auf dem eigenen Windows-PC ausprobieren</a><a class="still" href="beruflich.html#installation">Für den Betrieb: Windows Server, Docker, Linux</a></div>
+      <div class="a-hinweise">
         <p class="klein">Du lebst nicht in Deutschland oder bekommst Post aus zwei Ländern? Der <a href="laender.html">Länder-Reisepass</a> zeigt, was Ablago wo schon versteht.</p>
-        <a class="knopf dunkel" href="https://help.ablago.app/installieren/aktuell/">Zur Installationsanleitung</a>
         <p class="klein">Erst mal nur schauen? Auf Wunsch startest du mit <a href="https://help.ablago.app/admin/aktuell/demodaten/">Demo-Daten</a> einer erfundenen Familie. Ein Klick, und sie sind wieder weg.</p>
         <p class="klein">Die Windows-Programme sind noch nicht signiert, deshalb warnt Windows beim Installieren vor einem unbekannten Herausgeber. Mehr dazu: <a href="code-signatur.html">Code-Signatur (<span lang="en">Code signing policy</span>)</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feld a-name" id="name" aria-labelledby="t-name">
+    <div class="innen">
+      <div class="name-reihe">
+        <p class="akrostichon"><span><b>A</b>blegen</span><span><b>B</b>ehalten</span><span><b>L</b>oslassen</span><span><b>A</b>blago</span><span><b>G</b>ibt</span><span><b>O</b>rdnung</span></p>
+        <div><h2 id="t-name">Woher kommt der Name Ablago?</h2><p class="dazu">In Ablago steckt die Ablage. Und jeder der sechs Buchstaben kann für etwas stehen, das uns wichtig ist. Wir haben angefangen zu sammeln und konnten nicht mehr aufhören.</p></div>
+      </div>
+      <div class="sammlung">
+        <div class="wort-de" lang="de">
+          <h3>Auf Deutsch</h3>
+          <ul class="worte">
+          <li><b>A</b>ufatmen, <b>B</b>eruhigt <b>L</b>oslassen – <b>A</b>blago <b>G</b>ibt <b>O</b>rdnung</li>
+          <li><b>A</b>bends <b>B</b>leibt <b>L</b>uft – <b>A</b>blago <b>G</b>ibt <b>O</b>rdnung</li>
+          <li><b>A</b>lles <b>B</b>leibt <b>L</b>okal – <b>A</b>uffindbar, <b>G</b>esichert, <b>O</b>ffen</li>
+          <li><b>A</b>lle <b>B</b>elege <b>L</b>anden <b>A</b>n <b>G</b>enau einem <b>O</b>rt</li>
+          <li><b>A</b>rchiv <b>B</b>ei dir – <b>L</b>okal, <b>A</b>bofrei, <b>G</b>esichert, <b>O</b>ffen</li>
+          <li><b>A</b>uto, <b>B</b>ank, <b>L</b>ohnzettel – <b>A</b>lles <b>G</b>ut <b>O</b>rganisiert</li>
+          <li><b>A</b>ngebote, <b>B</b>estellungen, <b>L</b>ieferscheine – <b>A</b>lles <b>G</b>riffbereit <b>O</b>rganisiert</li>
+          <li><b>A</b>rztbriefe, <b>B</b>escheide, <b>L</b>easingverträge – <b>A</b>lles <b>G</b>riffbereit, <b>O</b>rdentlich</li>
+          <li><b>A</b>lles <b>B</b>eisammen – <b>L</b>okal, <b>A</b>ufgeräumt, <b>G</b>eschützt, <b>O</b>ffen</li>
+          <li><b>A</b>lle <b>B</b>riefe <b>L</b>ückenlos <b>A</b>bgelegt, <b>G</b>ut <b>O</b>rganisiert</li>
+          <li><b>A</b>bofrei, <b>B</b>odenständig, <b>L</b>okal, <b>A</b>ufgeräumt, <b>G</b>esichert, <b>O</b>ffen</li>
+          <li><b>A</b>lle <b>B</b>elege <b>L</b>angfristig <b>A</b>rchiviert, <b>G</b>arantiert <b>O</b>ffen</li>
+          <li><b>A</b>rbeit <b>B</b>leibt <b>L</b>eicht – <b>A</b>blago <b>G</b>ibt <b>O</b>rdnung</li>
+          <li><b>A</b>bgelegt heißt: <b>B</b>equem, <b>L</b>eicht <b>A</b>uffindbar, <b>G</b>ut <b>O</b>rganisiert</li>
+          <li><b>A</b>m <b>B</b>esten <b>L</b>okal – <b>A</b>uffindbar, <b>G</b>esichert, <b>O</b>ffen</li>
+          <li><b>A</b>kten, <b>B</b>elege, <b>L</b>ieferscheine – <b>A</b>bgelegt, <b>G</b>efunden, <b>O</b>rdentlich</li>
+          </ul>
+        </div>
+        <div class="wort-en" lang="en">
+          <h3><span lang="de">Und auf Englisch</span></h3>
+          <ul class="worte">
+          <li><b>A</b>ll <b>B</b>ills, <b>L</b>etters <b>A</b>nd <b>G</b>uarantees <b>O</b>rganized</li>
+          <li><b>A</b>rchive, <b>B</b>reathe, <b>L</b>et go – <b>A</b>ll <b>G</b>ets <b>O</b>rganized</li>
+          <li><b>A</b>lways <b>B</b>acked-up, <b>L</b>ocal, <b>A</b>ccessible, <b>G</b>uarded, <b>O</b>pen</li>
+          <li><b>A</b>ll <b>B</b>ills &amp; <b>L</b>etters – <b>A</b>utomatically <b>G</b>etting <b>O</b>rganized</li>
+          <li><b>A</b>uto, <b>B</b>ank, <b>L</b>ease – <b>A</b>ll <b>G</b>ently <b>O</b>rganized</li>
+          <li><b>A</b>blago <b>B</b>rings <b>L</b>asting <b>A</b>nd <b>G</b>entle <b>O</b>rder</li>
+          <li><b>A</b>lways <b>B</b>y your side – <b>L</b>ocal, <b>A</b>ccessible, <b>G</b>uarded, <b>O</b>pen</li>
+          <li><b>A</b>ll <b>B</b>usiness <b>L</b>etters – <b>A</b>rchived, <b>G</b>uarded, <b>O</b>rganized</li>
+          <li><b>A</b>ll <b>B</b>ills <b>L</b>and <b>A</b>t a <b>G</b>lance, <b>O</b>rganized</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -320,49 +183,5 @@
 </footer>
 <!-- fuss:ende -->
 
-<script>
-  /* pakete:anfang */
-  var pakete={
-    miete:["Haushalt","Verträge","Rechnungen und Bestellungen"],
-    auto:["Fahrzeuge","Fahrzeuge – Abruf beim KBA","Barcodes"],
-    arbeit:["Haushalt","Finanzen","Gesundheit"],
-    kinder:["Ämter & Papiere","Gesundheit"],
-    haus:["Haus","Verträge","Rechnungen und Bestellungen"],
-    vermieten:["Vermietung","Verträge","Rechnungen und Bestellungen"],
-    selbstaendig:["Rechnungen und Bestellungen","Kontierung","PDF/A"],
-    betrieb:["Rechnungen und Bestellungen","Kontierung","Compliance"],
-    papier:["Texterkennung (Deutsch und Englisch)","Trennblatt","Leerseiten"]
-  };
-  /* pakete:ende */
-  var TEXT={
-    aufraeumen:"Aufräumen lassen", nochmal:"Wieder durcheinanderbringen",
-    gefunden:"30.\u00a0September. Da steht es doch.", selbst:"Selbst gefunden! Alle Achtung.",
-    szene:{
-      saetze:["Ich schau mal in dein Postfach.","Pizza? Steht nicht auf meiner Liste.","Werbung. Bleibt, wo sie ist.","Von Opa! Den liest du selbst.","Elektro Muster, da bist du ja. Du kommst mit!","Mal sehen, was das ist …",
-        "Da steht „Rechnung“. Also ist es eine.","Von Elektro Muster, 549 Euro.","Zahlen bis 28. Februar. Merke ich mir.","Und es geht um die Waschmaschine!","Für die gibt es schon eine Mappe. Da gehört sie hin.","Schau mal bitte: Hast du das so gemeint?"],
-      ja:["Prima, dann ab zur Waschmaschine!","Abgelegt. Ich melde mich, bevor sie fällig ist."],
-      nein:["Ach so, zur Wohnung! Mach ich.","Abgelegt. Ich melde mich, bevor sie fällig ist."],
-      posteingang:"Posteingang",
-      mails:[["Pizza Blitz","2 Pizzen, 1 Preis!"],["Schnäppchen-Post","Nur heute: alles −70 %"],["Opa Karl","Kommt ihr Sonntag?"],["Elektro Muster","Ihre Rechnung"],["Sportverein","Hallenzeiten im Januar"]],
-      zettel:[["Was","Rechnung"],["Von wem","Elektro Muster"],["Betrag","549,00 €"],["Zahlen bis","28. Februar"]],
-      striche:[[-120,146],[-120,158],[26,98],[-58,104],[-120,192]],
-      ware:"Waschmaschine", preis:"549,00", summe:"Summe", bitte:"Bitte zahlen Sie", bis:"bis zum", stempel:"Abgelegt",
-      kommtIn:"Kommt in Mappe", mappenwort:"Mappe", mappe:"Waschmaschine", kurz:"Wasch…", andere:"Wohnung", dritte:"Auto", garantie:"Garantie", anleitung:"Anleitung",
-      halt:"Anhalten", spielen:"Abspielen"
-    },
-    vor:"Dafür schlägt der Einrichtungsassistent die Pakete ", und:" und ", nach:" vor. Kennen musst du sie nicht.",
-    ruhe:"Nichts zu tun.",
-    quartal:["Bleib drin, koch dir einen Tee.","Geh raus, die Bäume blühen.","Hol dir ein Eis.","Lass einen Drachen steigen."],
-    termine:[
-      ["02-15","03-31","Das Auto muss zur HU.","Die Hauptuntersuchung ist im März fällig. Der letzte Bericht hängt gleich dran."],
-      ["05-10","05-24","Zeit für die Heizung.","Die jährliche Wartung steht an. Die Nummer vom Heizungsbauer steht in der Mappe."],
-      ["08-31","09-30","Stromvertrag kündigen?","Die Frist endet am 30. September. Ein neuer Tarif wäre jetzt noch drin."],
-      ["11-20","12-14","Schleudert die Waschmaschine noch?","Am 14. Dezember endet die Garantie. Der Kassenbon liegt bereit, gut lesbar."]
-    ],
-    laeuft:"Rrrrrrrrrrt …"
-  };
-</script>
-<script src="start.js"></script>
-<script src="szene.js"></script>
 </body>
 </html>

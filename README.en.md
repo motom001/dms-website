@@ -14,6 +14,16 @@ Source of the website of **Ablago**, the document archive for homes and small bu
 - **GitHub Pages**, as the host, processes technically necessary data such as the IP address. The page says so openly.
 - **Accessible** and **light/dark** following the device setting.
 
+## Three areas
+
+| Area | For | Look |
+|---|---|---|
+| **General** (`index.html`, `en/index.html`) | everyone who meets Ablago for the first time | calm, white and blue |
+| **Personal** (`privat.html`, `en/personal.html`) | households and families | colourful and playful |
+| **Business** (`beruflich.html`, `en/business.html`) | self-employed people, companies and their IT | factual: straight edges, one colour, no handwriting |
+
+The sub-items in the header live in `werkzeuge/rahmen.py` (`UNTER`). Numbers and promises on the business page come from the manual and the load test; when something changes there, please update it here.
+
 ## Logo and colours
 
 The folder [`marke/`](marke/README.en.md) holds all logo files, colours and usage rules. All other Ablago repositories take them from there.
@@ -24,7 +34,7 @@ Website, help, videos and catalog show the same header and footer. Links, texts 
 
 ## Status
 
-Live at **https://ablago.app** (German) and **https://ablago.app/en/** (English), with legal notice, privacy policy, code signing policy (for signing the Windows programs through SignPath Foundation) and `/.well-known/security.txt`, each in German and English. The package names per life situation come from the catalog (`werkzeuge/aktualisieren.py`), the screenshots from the manual. Planned: pages per audience.
+Live at **https://ablago.app** (German) and **https://ablago.app/en/** (English), with legal notice, privacy policy, code signing policy (for signing the Windows programs through SignPath Foundation) and `/.well-known/security.txt`, each in German and English. The package names per life situation come from the catalog (`werkzeuge/aktualisieren.py`), the screenshots from the manual.
 
 ## License
 

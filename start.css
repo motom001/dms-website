@@ -1,4 +1,4 @@
-/* Gestaltung der Startseiten (index.html, en/index.html).
+/* Gestaltung der privaten Seite (privat.html, en/personal.html) und Grundlage für die beiden anderen Bereiche (bereiche.css).
    Idee: ein Schreibtisch voller Post. Papier wandert durch die Seite: finden, ablegen, behalten, erinnern, loslassen.
    Farben: das Ablago-Blau und der Bernstein aus dem Logo, dazu die Farben von Durchschlagpapier (weiß, rosa, gelb, grün).
    Papier bleibt auch im Dunkeln hell, nur der Tisch darunter wird dunkler. */
@@ -10,7 +10,7 @@
   --blau:#1F4E79; --blau-tief:#163A5B; --bernstein:#E8A33D;
   --papier:#FDFCF8; --rosa:#F4B9C4; --gelb:#F7DC6F; --gruen:#A9D3B0; --himmel:#AFD0EA;
   --tinte:#1A2433; --tinte-leise:#4A5668; --marker:#FFE45C; --rot:#C2302B;
-  --tisch:#1F4E79; --feld-ablegen:#E8A33D; --feld-behalten:#FFFFFF; --feld-loslassen:#F4B9C4; --feld-vertrag:#FDFCF8; --feld-schluss:#1F4E79;
+  --papiergrund:#FFFFFF; --tisch:#1F4E79; --feld-ablegen:#E8A33D; --feld-behalten:#F6EFE2; --mappe:#E3C48D; --mappe-hinten:#D3B37A; --feld-loslassen:#F4B9C4; --feld-vertrag:#FDFCF8; --feld-schluss:#1F4E79;
   --text:#1A2433; --text-leise:#4A5668; --auf-bernstein:#1A2433; --auf-rosa:#1A2433;
   --text-schrift:'Source Sans 3','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --titel:'Barlow Condensed','Arial Narrow','Roboto Condensed',Impact,sans-serif;
@@ -18,16 +18,16 @@
   --maschine:'Courier Prime','Courier New',monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  color-scheme:dark; --tisch:#12304C; --feld-ablegen:#6B4410; --feld-behalten:#141A22; --feld-loslassen:#5C2B36; --feld-vertrag:#1B222C; --feld-schluss:#12304C;
+  color-scheme:dark; --papiergrund:#141A22; --tisch:#12304C; --feld-ablegen:#6B4410; --feld-behalten:#1E1A14; --mappe:#C9A970; --mappe-hinten:#9F8555; --feld-loslassen:#5C2B36; --feld-vertrag:#1B222C; --feld-schluss:#12304C;
   --text:#E6ECF3; --text-leise:#A7B3C2; --auf-bernstein:#FFF3DF; --auf-rosa:#FFE9ED; --papier:#F1EEE6}}
 :root[data-theme="dark"]{
-  color-scheme:dark; --tisch:#12304C; --feld-ablegen:#6B4410; --feld-behalten:#141A22; --feld-loslassen:#5C2B36; --feld-vertrag:#1B222C; --feld-schluss:#12304C;
+  color-scheme:dark; --papiergrund:#141A22; --tisch:#12304C; --feld-ablegen:#6B4410; --feld-behalten:#1E1A14; --mappe:#C9A970; --mappe-hinten:#9F8555; --feld-loslassen:#5C2B36; --feld-vertrag:#1B222C; --feld-schluss:#12304C;
   --text:#E6ECF3; --text-leise:#A7B3C2; --auf-bernstein:#FFF3DF; --auf-rosa:#FFE9ED; --papier:#F1EEE6}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--feld-behalten);color:var(--text);font:400 18px/1.5 var(--text-schrift);overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--papiergrund);color:var(--text);font:400 18px/1.5 var(--text-schrift);overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
 a{color:inherit;text-underline-offset:3px}
@@ -51,7 +51,7 @@ h3{font-size:21px;line-height:1.25;font-weight:700}
 mark{background:linear-gradient(var(--marker),var(--marker)) no-repeat 0 60%/100% 88%;color:inherit;padding:.05em .15em;margin:0 -.15em}
 
 /* ---------- 1 Der Tisch ---------- */
-.tisch{background:var(--tisch);color:#fff;position:relative;overflow:hidden;min-height:min(880px,calc(100svh - 62px))}
+.tisch{background:var(--tisch);color:#fff;position:relative;overflow:hidden;min-height:min(840px,calc(100svh - 108px))}
 .tisch>.innen{position:relative;z-index:200;min-height:inherit;display:flex;align-items:center;pointer-events:none}
 .sagt{width:47%;padding-block:48px 72px}
 .sagt>*{pointer-events:auto}
@@ -118,7 +118,7 @@ main .sagt h1{font-size:clamp(48px,7.1vw,96px);min-height:2.76em}
 .ablegen{--boden:#C47F1F;--fig:#2F70A8;--fig2:#163A5B;--glied:#163A5B;--schuh:#E8A33D;padding-bottom:0}
 .szene{position:relative;height:clamp(440px,50vw,680px);margin-top:20px;overflow:hidden}
 html:not(.js) .szene{display:none}
-.szene svg{display:block;width:100%;height:100%;font-family:var(--text-schrift);fill:#1A2433}
+.szene>svg{display:block;width:100%;height:100%;font-family:var(--text-schrift);fill:#1A2433}
 .szene .tit{font-family:var(--titel);font-weight:800}
 .szene .boden{fill:var(--boden)}.szene .leiste{fill:#FDFCF8}
 .reihe{transition:opacity .4s}.reihe .rflaeche{fill:transparent}.reihe.an .rflaeche{fill:#DCE6EE}.reihe.treffer .rflaeche{fill:var(--marker)}.rbild{transition:transform .2s}
@@ -128,7 +128,20 @@ html:not(.js) .szene{display:none}
 @keyframes plopp{from{transform:scale(.7);opacity:0}}
 .szene-boden{background:var(--boden);padding-block:20px clamp(56px,8vw,104px)}
 .js .szene{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.szene-pfeil{position:absolute;left:12px;top:12px;display:none;pointer-events:none}.steht>.szene-pfeil{display:block}.szene-pfeil svg{display:block;width:56px;height:56px}
+.blase .pause{display:none;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;margin:9px -6px 0;font-weight:600;font-size:16px}
+.steht>.blase{padding:12px 16px;box-shadow:0 0 0 4px var(--bernstein),0 8px 20px -8px #0008}
+.steht>.blase .pause{display:flex}
+.steht>.blase{max-width:min(440px,calc(100% - 20px))}
+.pause i{width:13px;height:16px;margin-right:-4px;border:solid;border-width:0 4.5px}
+.pause u{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 16px 4px 12px;border-radius:6px;background:var(--bernstein);font-weight:700;text-decoration:none}
+.pause svg,.szene-blitz svg{width:20px;height:20px;fill:currentColor}
+.szene-blitz{position:absolute;z-index:2;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#1A2433d9;color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none}
+.szene .szene-blitz svg{width:46px;height:46px;fill:#fff}
+.szene-blitz.an{animation:blitz .8s ease-out}
+@keyframes blitz{0%{opacity:0;transform:scale(.6)}20%,55%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.35)}}
+.szene-balken{position:absolute;inset:auto 0 0;display:flex;gap:4px;pointer-events:none}
+.szene-balken i{flex:1;height:6px;background:linear-gradient(#1A2433 0 0) 0/calc(var(--voll,0)*100%) 100% no-repeat #1a243340;transition:height .2s}
+.steht>.szene-balken i{height:12px}
 .szene-steuer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;min-height:64px}
 .szene-gang,.szene-frage{grid-area:1/1;display:flex;flex-wrap:wrap;gap:12px;align-items:center;visibility:hidden;opacity:0;transition:opacity .3s}
 .szene-frage{gap:8px 22px}
@@ -146,23 +159,22 @@ html:not(.js) .erzaehlt{padding-bottom:48px}
 .erzaehlt{counter-reset:schritt;display:grid;gap:8px;margin-top:28px;font-size:20px}
 .erzaehlt li{counter-increment:schritt}.erzaehlt li::before{content:counter(schritt) ". ";font-weight:700}
 @media (prefers-reduced-motion:no-preference){.js .erzaehlt{display:none}}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ablegen{--boden:#4A2E09}:root:not([data-theme="light"]) .szene .leiste{fill:#9A6F33}}
-:root[data-theme="dark"] .ablegen{--boden:#4A2E09}:root[data-theme="dark"] .szene .leiste{fill:#9A6F33}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ablegen{--boden:#4A2E09}:root:not([data-theme="light"]) .szene-balken i{background-image:linear-gradient(#F0B254 0 0);background-color:#ffffff40}:root:not([data-theme="light"]) .szene .leiste{fill:#9A6F33}}
+:root[data-theme="dark"] .ablegen{--boden:#4A2E09}:root[data-theme="dark"] .szene-balken i{background-image:linear-gradient(#F0B254 0 0);background-color:#ffffff40}:root[data-theme="dark"] .szene .leiste{fill:#9A6F33}
 @media (max-width:860px){.szene{height:clamp(420px,118vw,620px)}}
 .wege{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;margin-top:clamp(36px,5vw,56px)}
 .wege h3+p{margin-top:4px}
 @media (max-width:860px){.wege{grid-template-columns:minmax(0,1fr)}}
 
-/* ---------- 3 Behalten ---------- */
+/* ---------- 3 Behalten: Packpapier und weiße Blätter, mehr Farben braucht es hier nicht ---------- */
 .behalten{background:var(--feld-behalten)}
 .register{margin-top:clamp(36px,5vw,60px)}
 .reiter{display:flex;padding-inline:12px;position:relative}
-.reiter button{flex:1 1 0;min-width:0;min-height:56px;border:0;border-radius:10px 10px 0 0;background:var(--f);color:#1A2433;font-weight:700;font-size:16px;line-height:1.1;padding:8px 6px 14px;margin:8px -3px 0;cursor:pointer;box-shadow:0 -1px 5px #0003;position:relative;transition:margin .15s}
+.reiter button{flex:1 1 0;min-width:0;min-height:56px;border:0;border-radius:10px 10px 0 0;background:var(--mappe-hinten);color:#1A2433;font-weight:700;font-size:16px;line-height:1.1;padding:8px 6px 14px;margin:8px -3px 0;cursor:pointer;box-shadow:0 -1px 5px #0003;position:relative;transition:margin .15s}
 .reiter button:hover{margin-top:3px}
-.reiter button[aria-selected="true"]{z-index:3;margin-top:0}
+.reiter button[aria-selected="true"]{z-index:3;margin-top:0;background:var(--mappe)}
 .reiter button:focus-visible{z-index:4}
-.f1{--f:var(--gelb)}.f2{--f:var(--gruen)}.f3{--f:var(--rosa)}.f4{--f:var(--himmel)}
-.mappe{background:var(--f);color:#1A2433;border-radius:10px;padding:clamp(20px,3.4vw,44px);position:relative;z-index:3;box-shadow:0 18px 40px -20px #0008;margin-top:-6px}
+.mappe{background:var(--mappe);color:#1A2433;border-radius:10px;padding:clamp(20px,3.4vw,44px);position:relative;z-index:3;box-shadow:0 18px 40px -20px #0008;margin-top:-6px}
 .mappe[hidden]{display:none}
 .blaetter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .blaetter li{padding:26px 24px 34px;min-height:210px;transform:rotate(-1.1deg)}
@@ -178,7 +190,7 @@ html:not(.js) .erzaehlt{padding-bottom:48px}
 .kette-text h3{font:800 clamp(34px,4.6vw,56px)/.96 var(--titel)}
 .kette-text p{margin-top:14px}
 .kette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;margin-top:44px}
-.kette li{background:var(--f);color:#1A2433;border-radius:0 8px 8px 8px;padding:20px 18px 22px;position:relative;min-height:122px;box-shadow:0 10px 20px -12px #0008}
+.kette li{background:var(--mappe);color:#1A2433;border-radius:0 8px 8px 8px;padding:20px 18px 22px;position:relative;min-height:122px;box-shadow:0 10px 20px -12px #0008}
 .kette li::before{content:"";position:absolute;left:0;top:-13px;width:44%;height:14px;background:inherit;border-radius:7px 7px 0 0}
 .kette span{display:block;font-size:16px}
 .kette b{font-size:21px;line-height:1.2;display:block}
@@ -227,6 +239,9 @@ html:not(.js) .erzaehlt{padding-bottom:48px}
 .zeigen{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;align-items:end;margin-top:clamp(36px,5vw,56px)}
 .zeigen figcaption{font-size:16px;margin-top:12px;color:#D5E1EC}
 .echt .dazu{color:#E3EAF2}
+.gross-sicht{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0F151D;overflow:auto;overscroll-behavior:contain}
+.gross-sicht img{display:block;width:max(100%,1100px);height:auto}
+.gross-sicht form{position:sticky;top:0;left:0;width:100vw;padding:10px 16px;background:#0F151D;z-index:1}
 .einblick-flaeche{position:absolute;inset:0;overflow:hidden;border-radius:8px;pointer-events:none}
 .einblick-rahmen{position:absolute;border-radius:6px;box-shadow:0 0 0 4px var(--bernstein),0 0 0 9999px #0a121caa;transition:all .3s}
 .einblick-rahmen[hidden]{display:none}
@@ -290,19 +305,11 @@ button.bereich[aria-pressed="true"]{background:var(--marker);color:#1A2433;text-
 @media (max-width:700px){.paragrafen li{grid-template-columns:2em minmax(0,1fr)}.paragrafen p{grid-column:2}}
 
 /* ---------- 8 Schluss ---------- */
-.schluss{background:var(--feld-schluss);color:#fff}
-.schluss-reihe{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,96px);align-items:center}
+.p-ende{background:var(--feld-schluss);color:#fff}
+.p-weiter{margin-top:32px}
 .akrostichon{font:800 clamp(56px,8.6vw,112px)/.86 var(--titel);letter-spacing:-.01em}
 .akrostichon span{display:block}
 .akrostichon b{color:var(--bernstein)}
-.laufzettel{background:var(--gelb);color:#1A2433;padding:clamp(24px,3.6vw,44px);box-shadow:0 24px 44px -18px #0009;transform:rotate(1.2deg)}
-main .laufzettel h2{font-size:clamp(38px,5vw,60px)}
-.laufzettel ol{margin:22px 0 26px;border-top:2px solid}
-.laufzettel li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:2px solid}
-.laufzettel li svg{width:34px;height:34px;margin-top:2px}
-.laufzettel li p{font-size:17px;margin-top:2px}
-.laufzettel .klein{margin-top:18px}
-@media (max-width:860px){.schluss-reihe{grid-template-columns:minmax(0,1fr)}.akrostichon{font-size:clamp(64px,19vw,120px)}.laufzettel{transform:none}}
 .verzeichnisse{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:16px}
 .verzeichnisse span{font-weight:700;color:var(--text)}
 .verzeichnisse img{display:block;height:22px;width:auto}
