@@ -2,6 +2,7 @@
    Allgemein ist die ruhige Eingangstür: Weiß und Blau. Beruflich ist sachlich: gerade Kanten, keine Handschrift, kein
    Kippen, eine Farbe. Verspielt und bunt ist nur die private Seite, sie braucht diese Datei nicht. */
 .drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 44px;margin-top:clamp(28px,4vw,44px)}
+@media(min-width:861px){.drei.paar{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px}}
 .drei p{margin-top:8px}
 
 /* Allgemein: weiß und blau, eine Schriftgröße ruhiger als die private Seite */
@@ -60,6 +61,8 @@ main.beruf h2{font:700 clamp(28px,3vw,38px)/1.15 var(--text-schrift);letter-spac
 .weg>.klein{margin-top:10px;color:var(--l)}
 .rollen{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
 .rollen button{min-height:46px;padding:8px 18px;border:1px solid var(--li);border-radius:6px;background:none;cursor:pointer}
+/* hält die Breite für die fette Schrift frei, damit die Knöpfe beim Wählen nicht rutschen */
+.rollen button::after{content:attr(data-name);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:700}
 .rollen button[aria-pressed="true"]{background:#1F4E79;border-color:#1F4E79;color:#fff;font-weight:700}
 .rechteliste{margin-top:20px;border-top:2px solid var(--t)}
 .rechteliste li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--li)}
@@ -102,9 +105,13 @@ main.allg #start{font-size:clamp(30px,3.6vw,44px)}
 .akte+.akte{margin-top:14px}
 .weg-knoepfe:not([hidden])+.weg-schritte .akte{border-top:0;margin:0}
 .weg-knoepfe:not([hidden])+.weg-schritte h3,.rollen:not([hidden])+.rollen-tafeln h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.akte-sagt{border-top:1px solid var(--li);padding-top:14px;min-height:6.2em}
-.rolle+.rolle{margin-top:36px}
-.rechte-satz{margin-top:16px;min-height:4.6em;max-width:44em}
+.akte-sagt{border-top:1px solid var(--li);padding-top:14px}
+/* Alle Tafeln liegen im selben Feld: Die höchste gibt die Höhe vor, beim Wählen springt nichts. */
+.uebereinander{display:grid;grid-template-columns:minmax(0,1fr)}.uebereinander>*{grid-area:1/1}
+.uebereinander>[hidden]{display:block!important;visibility:hidden}
+/* Abstand nur, wenn ohne JavaScript alle Rollen untereinander stehen */
+.rollen[hidden]+.rollen-tafeln .rolle+.rolle{margin-top:36px}
+.rechte-satz{margin-top:16px;max-width:44em}
 .b-fehlt,.b-sicher,.b-it{background:var(--g2)}
 .b-sprung{border-bottom:1px solid var(--li)}
 .b-sprung ul{display:flex;flex-wrap:wrap;gap:0 28px;padding-block:8px}
