@@ -19,9 +19,13 @@ Quellcode der Startseite von **Ablago**, der Dokumentenablage für zu Hause und 
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Startseite (Deutsch) |
-| `en/index.html` | Startseite (Englisch) |
-| `start.css`, `start.js` | Gestaltung und Verhalten beider Startseiten; alle Texte stehen in den Seiten selbst |
+| `index.html`, `en/index.html` | Allgemein: was Ablago ist, die Wege zu Privat und Beruflich, Grundsätze, erste Schritte, Herkunft des Namens |
+| `privat.html`, `en/personal.html` | Privat: der Schreibtisch voller Post |
+| `beruflich.html`, `en/business.html` | Beruflich: Anwendungsfälle, Rechte, Sicherheit, Größe, Installation |
+| `start.css` | Grundlage aller drei Bereiche und Gestaltung der privaten Seite |
+| `bereiche.css` | Gestaltung von Allgemein und Beruflich |
+| `start.js`, `szene.js` | Verhalten der privaten Seite; alle Texte stehen in den Seiten selbst |
+| `beruflich.js` | Verhalten der beruflichen Seite: Weg einer Rechnung, Rolle wählen |
 | `schriften/` | Schriften aller Seiten mit ihren Lizenzen (alle SIL Open Font License 1.1) |
 | `impressum.html`, `datenschutz.html`, `code-signatur.html` | Impressum, Datenschutz und Code-Signatur (Deutsch) |
 | `en/legal-notice.html`, `en/privacy.html`, `en/code-signing.html` | dieselben Seiten auf Englisch |
@@ -34,10 +38,20 @@ Quellcode der Startseite von **Ablago**, der Dokumentenablage für zu Hause und 
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Symbole für Browser und Handy |
 | `bilder/` | Bilder der Startseite |
 | `bilder/verzeichnisse/` | Abzeichen der Verzeichnisse, die Ablago führen (Zeile „Zu finden bei“ ganz unten); hier gespeichert, damit nichts von anderen Anbietern geladen wird |
-| `werkzeuge/aktualisieren.py` | Schreibt zu jeder Lebenslage („Ich habe ein Auto“) die Namen der passenden Pakete aus dem Paketkatalog in beide Startseiten (nach neuen oder umbenannten Paketen einmal laufen lassen) |
+| `werkzeuge/aktualisieren.py` | Schreibt zu jeder Lebenslage („Ich habe ein Auto“) die Namen der passenden Pakete aus dem Paketkatalog in die private Seite, Deutsch und Englisch (nach neuen oder umbenannten Paketen einmal laufen lassen) |
 | `marke/` | **Logo und Farben für alle Repositories** – Dateien, Regeln und Rechte, siehe [marke/README.md](marke/README.md) |
 
-## Die Idee der Startseite
+## Drei Bereiche
+
+| Bereich | Für wen | Aussehen |
+|---|---|---|
+| **Allgemein** | alle, die Ablago zum ersten Mal sehen | ruhig, weiß und blau |
+| **Privat** | Haushalte und Familien | bunt und verspielt |
+| **Beruflich** | Selbständige, Betriebe und ihre IT | sachlich: gerade Kanten, eine Farbe, keine Handschrift |
+
+Die Unterpunkte im Kopf stehen in `werkzeuge/rahmen.py` (`UNTER`). Zahlen und Zusagen auf der beruflichen Seite kommen aus dem Handbuch und dem Lasttest; ändert sich dort etwas, bitte hier nachziehen.
+
+## Die Idee der privaten Seite
 
 Ein Schreibtisch voller Post. Ein Brief der Stadtwerke wandert durch die ganze Seite: Er liegt im Stapel, wird **abgelegt**, **behalten**, meldet sich übers Jahr und das Papier darf am Ende **losgelassen** werden. Der Brief zeigt denselben Vertrag wie das Bildschirmfoto aus dem Handbuch (Stromvertrag, 98 €, Kündigung bis 30.09.2027). Ändern sich die Beispieldaten dort, bitte den Brief anpassen.
 
@@ -58,7 +72,7 @@ Mit `--pruefen` vergleicht das Werkzeug nur und meldet Abweichungen. Die Teile i
 
 ## Stand
 
-Online unter **https://ablago.app** (Deutsch) und **https://ablago.app/en/** (Englisch), mit Impressum, Datenschutz, Code-Signatur (für die Signatur der Windows-Programme über die SignPath Foundation) und `/.well-known/security.txt`. Die Paketnamen je Lebenslage kommen aus dem Katalog (`werkzeuge/aktualisieren.py`), die Bildschirmfotos aus dem Handbuch. Geplant: Unterseiten je Zielgruppe.
+Online unter **https://ablago.app** (Deutsch) und **https://ablago.app/en/** (Englisch), mit Impressum, Datenschutz, Code-Signatur (für die Signatur der Windows-Programme über die SignPath Foundation) und `/.well-known/security.txt`. Die Paketnamen je Lebenslage kommen aus dem Katalog (`werkzeuge/aktualisieren.py`), die Bildschirmfotos aus dem Handbuch.
 
 ## Lizenz
 
