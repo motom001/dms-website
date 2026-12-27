@@ -111,8 +111,12 @@
   <section class="feld b-nachweis" aria-labelledby="t-nachweis">
     <div class="innen">
       <h2 id="t-nachweis">Tax, audits and data protection</h2>
+      <div class="drei paar">
+        <div><h3>Process documentation that stays current</h3><p>Ablago records its own setup. When something important changes, it creates a new version. Earlier versions stay in the archive, and every month adds a record of evidence. You only describe what people do, such as the routines in your office. The Compliance package takes care of this.</p></div>
+        <div><h3>Data requests from customers and staff</h3><p>Someone asks what you have stored about them? Ablago gathers the documents and reminds you of the deadline. You check them and redact what concerns others. Then everything goes out as one package, with a password if you like. When the person collects it through the link, the time is recorded as proof. <a href="https://help.ablago.app/admin/aktuell/en/datenschutz/#auskunft-erteilen">How a request works</a></p></div>
+      </div>
       <div class="zwei">
-        <div><h3>What Ablago brings</h3><ul><li><b>Archive mode:</b> receipts cannot be deleted until their retention period ends.</li><li><b>History:</b> every folder records who changed what and when.</li><li><b>E-invoices:</b> XRechnung and ZUGFeRD are read, the original is kept.</li><li><b>Account assignment:</b> cost centre and ledger account are on the invoice.</li><li><b>Process documentation:</b> a template you only need to complete.</li><li><b>Data protection:</b> subject access requests under Art. 15 GDPR and a template for your deletion policy.</li></ul></div>
+        <div><h3>What Ablago brings</h3><ul><li><b>Archive mode:</b> receipts cannot be deleted until their retention period ends.</li><li><b>History:</b> every folder records who changed what and when.</li><li><b>E-invoices:</b> XRechnung and ZUGFeRD are read, the original is kept.</li><li><b>Account assignment:</b> cost centre and ledger account are on the invoice, the tax code is on every line item.</li><li><b>Deletion policy:</b> Ablago generates it from your folder types and retention periods. You add the rest.</li></ul></div>
         <div><h3>What Ablago does not do</h3><ul><li><b>No bookkeeping:</b> posting and reporting happen in your own software or at your tax adviser.</li><li><b>No GoBD certificate:</b> there is no official one for software under these German rules. Ablago supports you, but your own process matters too.</li><li><b>No ready-made package for staff files:</b> that is still missing today.</li><li><b>No support with fixed response times:</b> Ablago is a small open source project.</li></ul></div>
       </div>
     </div>
@@ -128,7 +132,9 @@
         <div><dt>Administration</dt><dd>Separate administration rights per area. Administration mode ends after 15 minutes without activity, sensitive changes need a fresh sign-in.</dd></div>
         <div><dt>Traceability</dt><dd>A history per folder and a central log. Entries about access in administration mode cannot be deleted.</dd></div>
         <div><dt>Encryption</dt><dd>Backups, password fields and stored credentials are encrypted. <a href="https://help.ablago.app/admin/aktuell/en/verschluesselung/">What exactly?</a></dd></div>
-        <div><dt>Backup</dt><dd>On a schedule, with a check and an emergency sheet. Stored files can be checked for changes by checksum (SHA-256).</dd></div>
+        <div><dt>Backup</dt><dd>On a schedule and encrypted, with an emergency sheet. Stored files can be checked for changes by checksum (SHA-256).</dd></div>
+        <div><dt>Backup test</dt><dd>Every week Ablago restores the latest backup as a test, all by itself. So you know that it can be restored. If a test fails, you get an email. <a href="https://help.ablago.app/admin/aktuell/en/wiederherstellen/#probe-wiederherstellung">Test restore</a></dd></div>
+        <div><dt>Back to work quickly</dt><dd>If the server fails, you start the container on another device and restore the backup. You don't have to rebuild the server first. How long it takes depends on the size of the backup. <a href="https://help.ablago.app/admin/aktuell/en/wiederherstellen/#neues-nas-alte-sicherung">How to move</a></dd></div>
         <div><dt>Data leaving</dt><dd>No telemetry. Connections to the internet only if you allow them. <a href="https://help.ablago.app/admin/aktuell/en/was-ablago-darf/">What Ablago may do</a></dd></div>
         <div><dt>Runtime</dt><dd>The service runs without root or administrator rights, in the container and on Windows.</dd></div>
         <div><dt>Development</dt><dd>Open source code. Every change goes through code analysis and dependency checks, images also through a vulnerability scan. Images carry signed provenance and a bill of materials (SBOM). <a href="https://github.com/motom001/dms/blob/main/SECURITY.en.md">Security policy</a></dd></div>
